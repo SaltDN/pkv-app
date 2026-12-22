@@ -432,6 +432,7 @@
   .field textarea.raw { background: var(--soft); }
   .field textarea.mono { font: 13px/1.45 ui-monospace, Consolas, monospace; }
   .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .form-actions { flex-wrap: wrap; }
   .note { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
   /* Hướng dẫn nhanh */
   .help h4 { margin: 16px 0 6px; font-size: 14px; }
@@ -475,6 +476,24 @@
   .check { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: 13px; cursor: pointer; }
   .check input { margin-top: 3px; width: 16px; height: 16px; flex: none; }
   .check .hint { color: var(--faint); }
+  .mg-sel.wide { width: 100%; }
+  .preview .dups { margin-top: 8px; padding: 7px 10px; background: var(--soft); border-radius: 8px; overflow-wrap: anywhere; }
+  .preview li { overflow-wrap: anywhere; }
+  .boot { position: fixed; inset: 0; z-index: 90; background: var(--bg); display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; text-align: center; padding: 20px; color: var(--muted); }
+  /* Tài liệu gốc */
+  .att { margin-top: 14px; }
+  .att-i { border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+  .att-n { font-size: 14px; display: flex; gap: 6px; align-items: baseline; min-width: 0; }
+  .att-n span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .att-n small { color: var(--faint); white-space: nowrap; }
+  .att-b { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 7px; }
+  .att-b .btn { justify-content: center; min-height: 40px; padding: 6px 0; gap: 2px; font-size: 12px; text-decoration: none; color: var(--text); }
+  .att-b .att-del { color: #991b1b; }
+  .att-add summary { cursor: pointer; font-size: 13px; color: var(--muted); padding: 8px 0; min-height: 36px; }
+  .att-add summary b { color: var(--accent); }
+  .att-pick { width: 100%; justify-content: center; min-height: 44px; white-space: normal; overflow-wrap: anywhere; }
+  .att-link { display: flex; gap: 6px; margin: 8px 0; }
+  .att-link input { flex: 1; min-width: 0; border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; font-size: 16px; }
   .preview { margin-top: 10px; font-size: 13px; color: var(--muted); }
   .preview.bad { color: var(--danger); }
   .preview ul { margin: 6px 0 0; padding-left: 18px; }
@@ -517,6 +536,8 @@
     .back { white-space: nowrap; flex: none; }
     .acts { flex: 0 1 auto; min-width: 0; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
     .acts button { padding: 6px 7px; }
+    .st-topic { grid-template-columns: minmax(0, 1fr); gap: 8px; }   /* quy tắc 4 cột khai báo sau nên phải ghi đè ở đây */
+    .st-topic .btn { justify-self: start; }
   }
 </style>
 </head>
@@ -639,10 +660,12 @@
 </div>
 
 <!-- Cài đặt kết nối -->
+<div class="boot" id="booting">Đang mở kho ghi chú…</div>
+
 <div class="modal" id="settingsModal" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsHead">
     <div class="sheet-head">
-      <h3 id="settingsHead">Kết nối GitHub</h3>
+      <h3 id="settingsHead">Cài đặt kết nối</h3>
       <button class="x" type="button" id="closeSettings" aria-label="Đóng">&times;</button>
     </div>
     <p class="note">Mỗi thiết bị nhập một lần. Thông tin chỉ lưu trong trình duyệt của thiết bị đó, không nằm trong code. Dữ liệu đẩy lên kho riêng (private), được mã hóa nếu bạn đã đặt mật khẩu khóa. Chưa cần dùng thì cứ bỏ qua, ghi chú vẫn lưu trên máy này.</p>
@@ -679,6 +702,14 @@
         <button type="submit" class="btn primary">Lưu &amp; đồng bộ</button>
       </div>
     </form>
+    <div class="mg-sec">
+      <h4>Tài liệu gốc (Google Drive), không bắt buộc</h4>
+      <p class="note">Triển khai <code>pkv_drive_bridge.gs</code> (xem HUONG_DAN.md), rồi dán địa chỉ Web App và khóa truy cập. Chỉ lưu trên máy này, mỗi thiết bị nhập một lần.</p>
+      <div class="field"><label for="drvUrl">Địa chỉ Web App</label><input id="drvUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div class="field"><label for="drvKey">Khóa truy cập</label><input id="drvKey" type="password" autocomplete="off"></div>
+      <div class="form-actions"><button type="button" class="btn" id="drvTest">Kiểm tra</button><button type="button" class="btn primary" id="drvSave">Lưu</button></div>
+      <p class="note" id="drvMsg" role="status"></p>
+    </div>
   </div>
 </div>
 
@@ -818,12 +849,17 @@
     <div class="field">
       <textarea id="importText" class="mono" rows="9" placeholder='[ { "topic": "...", "title": "...", "takeaway": "- ...", "raw_excerpt": "...", "source": "...", "tags": "..." } ]'></textarea>
     </div>
+    <div class="field">
+      <label for="fixTopic">Gán chuyên đề cố định <span class="hint">(tùy chọn, áp dụng cho cả lô)</span></label>
+      <select id="fixTopic" class="mg-sel wide"></select>
+    </div>
     <label class="check">
       <input type="checkbox" id="overwrite">
       <span>Ghi đè ghi chú trùng <span class="hint">(cùng tiêu đề + nguồn). Giữ ngày tạo, thay nội dung bằng bản mới và gắn lại thẻ “chưa duyệt”. Ghi chú giống hệt thì không đổi.</span></span>
     </label>
     <div id="importPreview" class="preview"></div>
     <div class="form-actions">
+      <button type="button" class="btn" id="pasteBtn">📋 Dán nhanh</button>
       <button type="button" class="btn" id="pickFile">Chọn file…</button>
       <button type="button" class="btn primary" id="doImport" disabled>Nhập</button>
     </div>
@@ -864,6 +900,7 @@
 </div>
 
 <input type="file" id="importFile" accept="application/json,.json" hidden>
+<input type="file" id="attFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.gif,.webp,.heic" hidden>
 <div id="toast" hidden></div>
 
 <script>
@@ -882,7 +919,7 @@
   const lsGet = (k, def) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
 
-  let notes = lsGet(LS_NOTES, []);           // gồm cả ghi chú đã xóa mềm (deleted=true)
+  let notes = [];                            // gồm cả ghi chú đã xóa mềm (deleted=true); nạp từ IndexedDB trong boot()
   let dirty = new Set(lsGet(LS_DIRTY, []));   // id ghi chú đổi từ lần đồng bộ trước ('__review' = lịch ôn đổi)
   let cfg = lsGet(LS_GH, { token: '', user: '', repo: '', path: 'data.json' });   // kết nối GitHub (token nằm trong máy này)
   const ui = lsGet(LS_UI, { topicsHidden: false });   // tùy chọn giao diện nhớ giữa các lần mở
@@ -893,7 +930,90 @@
   const $ = id => document.getElementById(id);
 
   function persist() {
-    if (!lsSet(LS_NOTES, notes) || !lsSet(LS_DIRTY, [...dirty])) toast('Không lưu được vào bộ nhớ trình duyệt (đầy hoặc bị chặn).');
+    if (!ready) return;   // chưa nạp xong kho thì tuyệt đối không ghi đè
+    saveNotes();
+    if (!lsSet(LS_DIRTY, [...dirty])) toast('Không lưu được vào bộ nhớ trình duyệt (đầy hoặc bị chặn).');
+  }
+
+  // ---------- Kho ghi chú trong IndexedDB ----------
+  // Ghi chú (phần nặng nhất) nằm trong IndexedDB để không bị giới hạn ~5 MB; cài đặt, lịch rèn luyện, thống kê vẫn ở localStorage.
+  // LS_STORE = 'idb' đánh dấu máy này đã chuyển kho. Bản localStorage cũ được giữ thêm một lần mở làm bản dự phòng rồi mới xóa.
+  const DB_NAME = 'pkv_data', LS_STORE = 'pkv_store';
+  let ready = false, storeMode = 'idb', dbConn = null;
+  function openDb() {
+    if (dbConn) return Promise.resolve(dbConn);
+    return new Promise((res, rej) => {
+      if (!window.indexedDB) return rej(new Error('no-idb'));
+      const r = indexedDB.open(DB_NAME, 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onsuccess = () => {
+        dbConn = r.result;
+        dbConn.onversionchange = () => { dbConn.close(); dbConn = null; };
+        dbConn.onclose = () => { dbConn = null; };
+        res(dbConn);
+      };
+      r.onerror = () => rej(r.error);
+    });
+  }
+  async function dbRun(mode, fn) {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        const db = await openDb();
+        return await new Promise((res, rej) => {
+          const t = db.transaction('kv', mode);
+          const q = fn(t.objectStore('kv'));
+          t.oncomplete = () => res(q.result);
+          t.onerror = t.onabort = () => rej(t.error || new Error('abort'));
+        });
+      } catch (e) {
+        if (attempt) throw e;
+        dbConn = null;   // kết nối bị trình duyệt đóng khi ở nền (hay gặp trên điện thoại): mở lại và thử thêm một lần
+      }
+    }
+  }
+  const dbGet = k => dbRun('readonly', st => st.get(k));
+  const dbPut = (k, v) => dbRun('readwrite', st => st.put(v, k));
+  const lsDel = k => { try { localStorage.removeItem(k); } catch (e) { /* bỏ qua */ } };
+
+  let saveChain = Promise.resolve();
+  function saveNotes() {
+    if (storeMode === 'ls') {
+      if (!lsSet(LS_NOTES, notes)) toast('Không lưu được vào bộ nhớ trình duyệt (đầy hoặc bị chặn).');
+      return;
+    }
+    saveChain = saveChain.then(() => dbPut('notes', notes)).catch(() => toast('Không lưu được ghi chú vào kho trên máy. Hãy xuất sao lưu JSON ngay.'));
+  }
+
+  const sameSet = (a, b) => a.length === b.length && a.every((n, i) => n.id === b[i].id && n.updated_at === b[i].updated_at);
+  // Trả về false khi máy đã chuyển kho mà không mở được IndexedDB: lúc đó không được ghi hay đồng bộ gì cả.
+  async function loadStore() {
+    const legacy = lsGet(LS_NOTES, null);
+    const moved = lsGet(LS_STORE, '') === 'idb';
+    const fromLegacy = () => (Array.isArray(legacy) ? legacy : []).map(normalizeNote).filter(n => n.id);
+    try {
+      const saved = await dbGet('notes');
+      if (Array.isArray(saved)) {
+        notes = saved.map(normalizeNote).filter(n => n.id);
+        if (Array.isArray(legacy)) {   // bản dự phòng cũ, hoặc ghi chú viết bằng bản app cũ sau khi quay lại: gộp rồi mới xóa
+          mergeNotes(legacy);
+          await dbPut('notes', notes);
+          if (moved) lsDel(LS_NOTES); else lsSet(LS_STORE, 'idb');
+        }
+      } else {
+        notes = fromLegacy();
+        await dbPut('notes', notes);
+        const back = await dbGet('notes');   // đọc lại để chắc chắn đã chuyển đủ
+        if (!Array.isArray(back) || !sameSet(back, notes)) throw new Error('verify');
+        lsSet(LS_STORE, 'idb');
+        if (moved && !Array.isArray(legacy)) setTimeout(() => toast('Kho ghi chú trên máy đang trống. Hãy đồng bộ GitHub hoặc nhập file sao lưu.'), 800);
+      }
+    } catch (e) {
+      if (moved) return false;
+      storeMode = 'ls';   // trình duyệt không cho dùng IndexedDB: giữ cách lưu cũ
+      notes = fromLegacy();
+    }
+    ready = true;
+    return true;
   }
 
   // ---------- Tiện ích ----------
@@ -1067,11 +1187,10 @@
       const whole = Math.floor(acc);
       if (whole > 0) { acc -= whole; bump('s', whole); timeDirty = true; }
     }
-    if (timeDirty && now - lastMark > 300000) { flushTime(true); checkBadges(); } else if (timeDirty && Math.round(now / 1000) % 30 < 5) flushTime(false);
+    if (timeDirty && now - lastMark > 300000) { flushTime(true); if (ready) checkBadges(); } else if (timeDirty && Math.round(now / 1000) % 30 < 5) flushTime(false);
   }, 5000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { const had = timeDirty; flushTime(true); if (had) scheduleSync(); } });
   addEventListener('pagehide', () => flushTime(true));
-  checkBadges();
 
   // ---------- Chủ đề phân cấp: "Mẹ/Con" (tối đa 2 cấp, chỉ dấu / đầu tiên có nghĩa) ----------
   function normTopicPath(t) {
@@ -1145,16 +1264,29 @@
     return groups;
   }
 
+  // AI đôi khi trả mảng các dòng thay vì một chuỗi có "\n"
+  function asLines(v) { return Array.isArray(v) ? v.map(x => String(x == null ? '' : x)).join('\n') : String(v || ''); }
+  // Tài liệu gốc: chỉ giữ thông tin nhẹ (không bao giờ có nội dung file), đường dẫn https, không trùng mã file
+  function cleanAttachments(a) {
+    if (!Array.isArray(a)) return [];
+    const seen = new Set(), url = u => /^https:\/\//i.test(String(u || '')) ? String(u) : '';
+    return a.filter(x => x && typeof x === 'object').map(x => ({
+      name: String(x.name || 'Tài liệu').slice(0, 200), size: Math.max(0, Math.floor(Number(x.size)) || 0),
+      fileId: String(x.fileId || ''), viewUrl: url(x.viewUrl), downloadUrl: url(x.downloadUrl)
+    })).filter(x => /^[\w-]{10,}$/.test(x.fileId) && !seen.has(x.fileId) && seen.add(x.fileId));
+  }
+
   function normalizeNote(r) {
     const now = new Date().toISOString();
     return {
       id: String(r.id || ''),
       topic: normTopicPath(r.topic),
       title: String(r.title || ''),
-      takeaway: String(r.takeaway || ''),
-      raw_excerpt: String(r.raw_excerpt || ''),
+      takeaway: asLines(r.takeaway),
+      raw_excerpt: asLines(r.raw_excerpt),
       source: String(r.source || ''),
       tags: parseTags(r.tags).join(', '),
+      attachments: cleanAttachments(r.attachments),
       created_at: String(r.created_at || now),
       updated_at: String(r.updated_at || r.created_at || now),
       deleted: r.deleted === true || r.deleted === 'true' || r.deleted === 1 || r.deleted === '1'
@@ -1329,7 +1461,131 @@
       ${n.raw_excerpt ? `<h3 class="sec">Trích dẫn</h3>${excerptHtml(n)}` : ''}
       ${tags ? `<div class="tags"><span class="tags-label">Thẻ:</span>${tags}</div>` : ''}
       ${src ? `<div class="src">${SRC_ICON}<span>${src}</span></div>` : ''}
+      ${attachHtml(n)}
     </div>`;
+  }
+
+  // ---------- Tài liệu gốc trên Google Drive (qua pkv_drive_bridge.gs do bạn tự triển khai) ----------
+  const LS_DRIVE = 'pkv_drive';   // { url, key }: chỉ lưu trên máy, không đồng bộ, không nằm trong file sao lưu
+  const MAX_FILE = 15 * 1024 * 1024;
+  const FILE_EXT = /\.(pdf|docx?|xlsx?|pptx?|jpe?g|png|gif|webp|heic)$/i;
+  let attBusy = null;   // { noteId, name } khi đang tải lên
+  const driveCfg = () => { const d = lsGet(LS_DRIVE, null); return d && d.url && d.key ? d : null; };
+  const fileSize = b => !b ? '' : b < 1024 ? b + ' B' : b < 1048576 ? Math.round(b / 1024) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
+  const driveNoteId = id => String(id).replace(/[^\w-]/g, '_').slice(0, 80);
+
+  function attachHtml(n) {
+    const list = n.attachments || [];
+    const busy = attBusy && attBusy.noteId === n.id;
+    const rows = list.map(a => `<div class="att-i">
+        <div class="att-n">📄 <span>${esc(a.name)}</span>${a.size ? ` <small>${fileSize(a.size)}</small>` : ' <small>link</small>'}</div>
+        <div class="att-b">
+          ${a.viewUrl ? `<a class="btn" href="${esc(a.viewUrl)}" target="_blank" rel="noopener noreferrer">👁️ Xem</a>` : ''}
+          ${a.downloadUrl ? `<a class="btn" href="${esc(a.downloadUrl)}" target="_blank" rel="noopener noreferrer">⬇️ Tải về</a>` : ''}
+          <button type="button" class="btn" data-act="attCopy" data-fid="${esc(a.fileId)}">📋 Chép link</button>
+          <button type="button" class="btn att-del" data-act="attDel" data-fid="${esc(a.fileId)}">🗑️ Xóa</button>
+        </div></div>`).join('');
+    const open = state.attOpen === n.id || busy;
+    return `<section class="att">
+      ${list.length ? `<h3 class="sec">📎 Tài liệu gốc (Google Drive)</h3>${rows}` : ''}
+      <details class="att-add"${open ? ' open' : ''}>
+        <summary data-act="attToggle">${list.length ? '+ Thêm tài liệu' : '📎 Chưa có tài liệu gốc · <b>+ Thêm</b>'}</summary>
+        <button type="button" class="btn att-pick" data-act="attPick"${busy ? ' disabled' : ''}>${busy ? 'Đang tải lên “' + esc(attBusy.name) + '”…' : '+ Chèn file (≤15 MB)'}</button>
+        <p class="note">PDF, Word, Excel, PowerPoint, ảnh. Chỉ tải tài liệu <b>không mật</b>.</p>
+        <div class="att-link">
+          <input type="url" id="attLink" placeholder="Hoặc gắn link Google Drive có sẵn" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button type="button" class="btn" data-act="attLink">Gắn</button>
+        </div>
+        ${driveCfg() ? '<button type="button" class="linkbtn" data-act="attList">↻ Lấy danh sách tệp của thẻ này từ Drive</button>' : ''}
+      </details></section>`;
+  }
+  const findNote = id => notes.find(x => x.id === id && !x.deleted);
+  function refreshAtt(noteId) {
+    const doc = document.querySelector('#detail .doc[data-id]'), n = findNote(noteId);
+    if (doc && n && doc.dataset.id === noteId) { const el = doc.querySelector('.att'); if (el) el.outerHTML = attachHtml(n); }
+  }
+  function saveAttachments(n, list) {
+    n.attachments = list;
+    n.updated_at = new Date().toISOString();
+    dirty.add(n.id); persist(); scheduleSync();
+    refreshAtt(n.id);
+  }
+  // Trả về false nếu tệp đã có trong thẻ (chống đếm trùng theo mã tệp)
+  function addAttachment(noteId, att) {
+    const n = findNote(noteId), a = cleanAttachments([att])[0];
+    if (!n) { toast('Thẻ đã bị xóa; tệp (nếu đã tải lên) vẫn nằm trên Drive.'); return false; }
+    if (!a) return false;
+    if ((n.attachments || []).some(x => x.fileId === a.fileId)) return false;
+    saveAttachments(n, [...(n.attachments || []), a]);
+    return true;
+  }
+  function parseDriveLink(text) {
+    let u;
+    try { u = new URL(String(text).trim()); } catch (e) { return null; }
+    if (u.protocol !== 'https:' || !/^(drive|docs)\.google\.com$/.test(u.hostname)) return null;
+    const m = u.pathname.match(/\/d\/([\w-]{10,})/);
+    const id = m ? m[1] : u.searchParams.get('id');
+    if (!id || !/^[\w-]{10,}$/.test(id)) return null;
+    const kind = u.hostname === 'docs.google.com' ? u.pathname.split('/')[1] : '';
+    const label = { document: 'Google Docs', spreadsheets: 'Google Sheets', presentation: 'Google Slides' }[kind] || 'Tệp Google Drive';
+    const down = kind === 'document' ? `https://docs.google.com/document/d/${id}/export?format=docx`
+      : kind === 'spreadsheets' ? `https://docs.google.com/spreadsheets/d/${id}/export?format=xlsx`
+      : kind === 'presentation' ? `https://docs.google.com/presentation/d/${id}/export/pptx`
+      : `https://drive.google.com/uc?export=download&id=${id}`;
+    return { name: `${label} · ${id.slice(0, 6)}`, size: 0, fileId: id, viewUrl: u.href, downloadUrl: down };
+  }
+  async function driveCall(payload) {
+    const d = driveCfg();
+    if (!d) throw new Error('Chưa cấu hình Google Drive (menu ⋯ → Cài đặt kết nối).');
+    let res, j;
+    // Content-Type text/plain để trình duyệt không gửi preflight, là cách Apps Script chấp nhận yêu cầu từ web khác
+    try { res = await fetch(d.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...payload, key: d.key }) }); }
+    catch (e) { throw new Error('Không kết nối được Web App. Kiểm tra mạng, địa chỉ và quyền truy cập “Anyone”.'); }
+    try { j = await res.json(); } catch (e) { throw new Error('Web App trả về dữ liệu lạ. Kiểm tra địa chỉ /exec và quyền truy cập.'); }
+    if (!j.ok) throw new Error(j.error || 'Google Drive từ chối yêu cầu.');
+    return j;
+  }
+  const readBase64 = file => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => rej(new Error('Không đọc được file.')); r.readAsDataURL(file); });
+  async function uploadAttachment(noteId, file) {
+    if (attBusy) return toast('Đang tải một tệp khác, đợi xong đã.');
+    if (!FILE_EXT.test(file.name)) return toast('Chỉ nhận PDF, Word, Excel, PowerPoint hoặc ảnh.');
+    if (file.size > MAX_FILE) return toast(`Tệp ${fileSize(file.size)} lớn hơn 15 MB.`);
+    if (!file.size) return toast('Tệp rỗng.');
+    if (!driveCfg()) return toast('Chưa cấu hình Google Drive (menu ⋯ → Cài đặt kết nối).');
+    attBusy = { noteId, name: file.name };
+    refreshAtt(noteId);
+    try {
+      const j = await driveCall({ action: 'upload', noteId: driveNoteId(noteId), name: file.name, mimeType: file.type, data: await readBase64(file) });
+      attBusy = null;
+      if (addAttachment(noteId, j.file)) toast('Đã tải lên Drive.');
+    } catch (e) { toast(e.message); }
+    attBusy = null;
+    refreshAtt(noteId);
+  }
+  async function listAttachments(noteId) {
+    try {
+      const j = await driveCall({ action: 'list', noteId: driveNoteId(noteId) });
+      const added = (j.files || []).filter(f => addAttachment(noteId, f)).length;
+      toast(added ? `Đã thêm ${added} tệp từ Drive.` : 'Không có tệp mới trên Drive cho thẻ này.');
+    } catch (e) { toast(e.message); }
+  }
+  async function removeAttachment(noteId, fileId) {
+    const n = findNote(noteId), a = n && (n.attachments || []).find(x => x.fileId === fileId);
+    if (!a) return;
+    const onDrive = a.size > 0 && !!driveCfg();   // tệp tải lên từ app có dung lượng; link gắn tay thì chỉ gỡ khỏi thẻ
+    if (!confirm(onDrive ? `Xóa “${a.name}”?\nTệp trên Drive sẽ vào Thùng rác.` : `Gỡ “${a.name}” khỏi thẻ?\nTệp trên Drive vẫn còn.`)) return;
+    if (onDrive) {
+      try { await driveCall({ action: 'delete', noteId: driveNoteId(noteId), fileId }); }
+      catch (e) { if (!confirm(`Chưa xóa được trên Drive: ${e.message}\nVẫn gỡ khỏi thẻ?`)) return; }
+    }
+    const cur = findNote(noteId);
+    if (cur) saveAttachments(cur, (cur.attachments || []).filter(x => x.fileId !== fileId));
+  }
+  function attachLink(noteId) {
+    const box = $('attLink'), a = parseDriveLink(box.value);
+    if (!a) return toast('Link không đúng. Dán link tệp từ drive.google.com hoặc docs.google.com.');
+    if (!addAttachment(noteId, a)) return toast('Tài liệu này đã có trong thẻ.');
+    toast('Đã gắn link.');
   }
 
   function applyView() {
@@ -1517,7 +1773,7 @@
     return `${hero}${kpis}${cmp}${charts}${badges}
       <h4 class="st-h">Theo chuyên đề</h4>
       ${cards || '<p class="note">Chưa có ghi chú nào.</p>'}
-      <p class="st-note">Dung lượng ghi chú: ${fmtSize(notesBytes)} (khoảng ${Math.max(1, Math.round(notesBytes / 5242880 * 100))}% của 5 MB trên máy này). Thời gian tương tác chỉ tính lúc tab đang mở và bạn có thao tác (im quá 1 phút thì ngừng đếm); số liệu cũ trước khi có tính năng này không có thời gian. Mục tiêu ngày chỉ lưu trên máy này.</p>
+      <p class="st-note">Dung lượng ghi chú: ${fmtSize(notesBytes)} (lưu trong kho IndexedDB của trình duyệt, không còn bị giới hạn khoảng 5 MB). Thời gian tương tác chỉ tính lúc tab đang mở và bạn có thao tác (im quá 1 phút thì ngừng đếm); số liệu cũ trước khi có tính năng này không có thời gian. Mục tiêu ngày chỉ lưu trên máy này.</p>
       ${reviewing ? '<p class="st-note">Chặng là khoảng cách đến lần rèn luyện kế tiếp: “Sau 1 ngày” gồm cả bài mới bật rèn luyện lẫn bài vừa chọn Chưa nhớ. Chỉ bài đã bật rèn luyện mới có lịch. Số lượt chỉ tính từ khi ứng dụng bắt đầu ghi lại.</p>' : ''}`;
   }
 
@@ -1961,7 +2217,7 @@
 
   function render() { pruneReview(); renderNotes(); }
 
-  window.pkv = { parseImport: parseImportData, dueList, streak, gradeReview, get review() { return review; }, get rcount() { return rcount; }, get activity() { return activity; }, shareHtml: buildReadHtml, shareText };   // để kiểm tra bằng Console (F12)
+  window.pkv = { parseImport: parseImportData, get notes() { return notes; }, get ready() { return ready; }, idle: () => saveChain, dueList, streak, gradeReview, get review() { return review; }, get rcount() { return rcount; }, get activity() { return activity; }, shareHtml: buildReadHtml, shareText };   // để kiểm tra bằng Console (F12)
 
   // ---------- Thêm / sửa / xóa ----------
   function openNote(id) {
@@ -2449,7 +2705,7 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
   }
 
   // --- gộp ---
-  function buildPayload() { return { pkv: 'sync', version: 1, saved_at: new Date().toISOString(), notes, review, review_counts: rcount, activity: [...activity].sort(), daily }; }
+  function buildPayload() { return { pkv: 'sync', version: notes.some(n => n.attachments && n.attachments.length) ? 2 : 1, saved_at: new Date().toISOString(), notes, review, review_counts: rcount, activity: [...activity].sort(), daily }; }
   const stable = v => Array.isArray(v) ? '[' + v.map(stable).join(',') + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + stable(v[k])).join(',') + '}' : String(JSON.stringify(v));
   const canon = p => stable({ notes: (p.notes || []).map(normalizeNote).filter(n => n.id).sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0), review: p.review || {}, review_counts: p.review_counts || {}, activity: [...(p.activity || [])].sort(), daily: p.daily || {} });
 
@@ -2459,6 +2715,7 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
       if (!r || typeof r !== 'object') return;
       const rn = normalizeNote(r);
       const l = local.get(rn.id);
+      if (l && !Array.isArray(r.attachments) && l.attachments) rn.attachments = l.attachments;   // bản app cũ không biết trường này: đừng để nó xóa mất
       if (rn.id && (!l || time(rn.updated_at) > time(l.updated_at))) local.set(rn.id, rn);   // xóa mềm cũng là một bản cập nhật
     });
     notes = [...local.values()];
@@ -2491,7 +2748,7 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
         const d = await decodeRemote(remote.text, interactive);
         rp = d.payload; rsalt = d.salt;
         if (rp !== null && !(rp && typeof rp === 'object' && Array.isArray(rp.notes))) throw new Error('bad-remote');
-        if (rp && rp.version > 1) throw new Error('newer-version');
+        if (rp && rp.version > 2) throw new Error('newer-version');
       }
       if (rp) { mergeNotes(rp.notes); mergeProgress(rp); }
       if (rsalt && !cfg.rekey && cfg.encSalt !== rsalt) { cfg.encSalt = rsalt; saveCfg(); }   // máy khác đã đổi khóa: theo khóa đó
@@ -2530,7 +2787,7 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
     if (m === 'no-repo') return ['Không thấy kho', 'Không tìm thấy kho này, hoặc token chưa được cấp quyền cho kho. Kiểm tra tên người dùng, tên kho và Repository access của token.'];
     if (m === 'bad-remote') return ['File GitHub lạ', 'File trên GitHub không đúng định dạng của ứng dụng nên không ghi đè. Đổi đường dẫn file hoặc xóa file đó rồi thử lại.'];
     if (m === 'not-file') return ['Đường dẫn là thư mục', 'Đường dẫn file đang trỏ tới một thư mục. Hãy nhập tên file, ví dụ data.json.'];
-    if (m === 'newer-version') return ['Cần cập nhật app', 'File trên GitHub do phiên bản mới hơn của ứng dụng tạo. Hãy cập nhật index.html.'];
+    if (m === 'newer-version') return ['Cần cập nhật app', 'File trên GitHub do phiên bản mới hơn của ứng dụng tạo. Hãy cập nhật pkv.html.'];
     if (m === 'conflict') return ['Xung đột, thử lại', 'Hai máy đồng bộ cùng lúc. Bấm Đồng bộ thêm một lần nữa.'];
     if (m === 'no-crypto') return ['Không giải mã được', 'Trình duyệt này chưa hỗ trợ mã hóa (cần https hoặc localhost).'];
     if (m === 'no-key') return ['Mất khóa mã hóa', 'Máy này không còn khóa mã hóa. Vào menu → Đổi mật khẩu (có thể đặt lại cùng mật khẩu) rồi đồng bộ lại.'];
@@ -2542,7 +2799,7 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
   }
 
   async function sync(manual) {
-    if (locked) return;
+    if (locked || !ready) return;
     if (!ghReady()) {
       updateIdleStatus();
       if (manual) { toast('Hãy nhập thông tin GitHub để đồng bộ.'); openSettings(); }
@@ -2586,6 +2843,8 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
     $('cfgPath').value = cfg.path || 'data.json';
     $('cfgToken').value = cfg.token || '';
     $('cfgDisconnect').hidden = !ghReady();
+    const d = lsGet(LS_DRIVE, {});
+    $('drvUrl').value = d.url || ''; $('drvKey').value = d.key || ''; $('drvMsg').textContent = '';
     $('settingsModal').hidden = false;
     $('cfgUser').focus();
   }
@@ -2645,8 +2904,15 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
         cut = { kept: part.length, last: String((part[part.length - 1] || {}).title || '').trim() };
       }
     }
-    const arr = Array.isArray(v) ? v : (v && v.notes);
+    let arr = Array.isArray(v) ? v : (v && v.notes);
     if (!Array.isArray(arr)) throw new Error('Cần một mảng ghi chú dạng JSON.');
+    arr = arr.map(r => {
+      if (!r || typeof r !== 'object') return r;
+      const x = { ...r };
+      ['takeaway', 'raw_excerpt'].forEach(f => { if (Array.isArray(x[f])) x[f] = asLines(x[f]); });
+      if (Array.isArray(x.tags)) x.tags = x.tags.join(', ');
+      return x;
+    });
     const obj = v && !Array.isArray(v) ? v : {};
     return { arr, review: obj.review && typeof obj.review === 'object' ? obj.review : null, counts: obj.review_counts && typeof obj.review_counts === 'object' ? obj.review_counts : null, activity: Array.isArray(obj.activity) ? obj.activity : [], daily: obj.daily && typeof obj.daily === 'object' ? obj.daily : null, cut };
   }
@@ -2684,7 +2950,8 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
   // Số trích dẫn NotebookLM hay tự chèn: [1], [12], [1, 2], [1-3]. Không áp dụng cho ô Nguồn (có thể ghi "tr. [12]").
   const CITE_RE = /\s?\[\d+(?:\s*[,\-–]\s*\d+)*\]/g;
 
-  function planImport(arr, overwrite) {
+  // fixed: chuyên đề gán chung cho cả lô ('' = giữ theo JSON)
+  function planImport(arr, overwrite, fixed = '') {
     const byId = new Map(notes.map(n => [n.id, n]));
     const topicOf = new Map();   // norm(chủ đề) -> cách viết đã có, để "dan su" gộp vào "Dân sự"
     const existing = new Map();  // tiêu đề + nguồn -> ghi chú đang có: nhận ra ghi chú trùng khi nhập lại
@@ -2695,7 +2962,7 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
       if (!existing.has(keyOf(n))) existing.set(keyOf(n), n);
       if (n.topic && !topicOf.has(norm(n.topic))) topicOf.set(norm(n.topic), n.topic);
     });
-    const plan = { add: [], update: [], replace: [], dup: 0, same: 0, bad: 0, drafts: 0, cites: 0, nested: 0 };
+    const plan = { add: [], update: [], replace: [], dups: [], dup: 0, same: 0, bad: 0, drafts: 0, cites: 0, nested: 0 };
     const base = Date.now();
     arr.forEach((r, i) => {
       if (!r || typeof r !== 'object' || !String(r.title || '').trim() || !String(r.takeaway || '').trim()) { plan.bad++; return; }
@@ -2712,19 +2979,22 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
       }
       const n = normalizeNote({ ...src, id: hasId ? r.id : 'tmp', created_at: r.created_at || new Date(base - i).toISOString() });
       const typed = n.topic;
-      n.topic = typed ? matchTopic(typed, [...topicOf.values()], true) : 'Chưa phân loại';
-      if (typed && !typed.includes('/') && n.topic.includes('/')) plan.nested++;   // AI chỉ trả tên con: đã xếp vào chủ đề con có sẵn
+      n.topic = fixed || (typed ? matchTopic(typed, [...topicOf.values()], true) : 'Chưa phân loại');
+      if (!fixed && typed && !typed.includes('/') && n.topic.includes('/')) plan.nested++;   // AI chỉ trả tên con: đã xếp vào chủ đề con có sẵn
       if (!topicOf.has(norm(n.topic))) topicOf.set(norm(n.topic), n.topic);
       if (hasId) {                                   // file sao lưu: gộp theo id
         const cur = byId.get(n.id);
+        // file sao lưu cũ chưa có trường tài liệu gốc: giữ nguyên tài liệu đang gắn
+        if (cur && !Array.isArray(r.attachments) && cur.attachments) n.attachments = cur.attachments;
+        if (fixed && n.topic !== typed && (!cur || time(n.updated_at) > time(cur.updated_at))) n.updated_at = new Date().toISOString();
         if (!cur) plan.add.push(n);
         else if (time(n.updated_at) > time(cur.updated_at)) plan.update.push(n);
-        else { plan.dup++; return; }
+        else { plan.dup++; plan.dups.push(n.title); return; }
         byId.set(n.id, n);
         seen.add(keyOf(n));
       } else {                                       // từ Gemini: gắn tag chưa duyệt; trùng thì bỏ qua hoặc ghi đè
         const k = keyOf(n);
-        if (seen.has(k)) { plan.dup++; return; }
+        if (seen.has(k)) { plan.dup++; plan.dups.push(n.title); return; }
         seen.add(k);
         const cur = existing.get(k);
         const withDraft = t => [...new Set([...parseTags(t), DRAFT_TAG])].join(', ');
@@ -2734,11 +3004,11 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
           plan.drafts++;
           plan.add.push(n);
         } else if (!overwrite) {
-          plan.dup++;
+          plan.dup++; plan.dups.push(n.title);
         } else if (['topic', 'title', 'takeaway', 'raw_excerpt', 'source'].every(f => n[f] === cur[f]) && tagKey(n.tags) === tagKey(cur.tags)) {
           plan.same++;                               // giống hệt: không đụng vào (giữ nguyên trạng thái đã duyệt)
         } else {
-          plan.replace.push({ ...n, id: cur.id, created_at: cur.created_at, updated_at: new Date().toISOString(), tags: withDraft(n.tags) });
+          plan.replace.push({ ...n, id: cur.id, created_at: cur.created_at, updated_at: new Date().toISOString(), tags: withDraft(n.tags), attachments: cleanAttachments([...(cur.attachments || []), ...n.attachments]) });
           plan.drafts++;
         }
       }
@@ -2754,7 +3024,7 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
     contText = '';
     try {
       const extra = parseImportData($('importText').value);
-      const plan = planImport(extra.arr, $('overwrite').checked);
+      const plan = planImport(extra.arr, $('overwrite').checked, $('fixTopic').value);
       if (extra.cut) contText = `Tiếp tục từ sau ghi chú “${extra.cut.last || 'cuối cùng ở trên'}”: giữ nguyên phạm vi, quy tắc và định dạng JSON như trên, chỉ trả về phần còn lại dưới dạng một mảng JSON mới hợp lệ (tối đa 5 ghi chú).`;
       const changes = [...plan.add, ...plan.replace, ...plan.update];
       const total = changes.length;
@@ -2763,6 +3033,7 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
       if (plan.update.length) parts.push(`cập nhật ${plan.update.length}`);
       if (plan.same) parts.push(`${plan.same} không đổi`);
       if (plan.dup) parts.push(`bỏ qua ${plan.dup} trùng`);
+      if ($('fixTopic').value) parts.push(`gán chung vào “${prettyTopic($('fixTopic').value)}”`);
       if (plan.bad) parts.push(`loại ${plan.bad} mục thiếu tiêu đề hoặc nội dung cốt lõi`);
       const titles = changes.slice(0, 6).map(n => `<li>${esc(n.title)}</li>`).join('');
       el.innerHTML = (extra.cut ? `<p class="cut"><b>JSON bị cắt dở.</b> Nhận được ${extra.cut.kept} ghi chú hoàn chỉnh, đã bỏ phần dở dang sau “${esc(extra.cut.last || '…')}”. Nhập phần này trước, rồi hỏi AI tiếp phần còn lại. <button type="button" class="linkbtn" id="copyCont">Sao chép câu lệnh tiếp tục</button></p>` : '') +
@@ -2770,7 +3041,8 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
         (plan.drafts ? ` ${plan.drafts} ghi chú sẽ được gắn thẻ “${DRAFT_TAG}”.` : '') +
         (plan.cites ? ` Đã tự bỏ ${plan.cites} số trích dẫn kiểu [1].` : '') +
         (plan.nested ? ` ${plan.nested} ghi chú chỉ có tên chủ đề con nên đã tự xếp vào chuyên đề có sẵn.` : '') +
-        (titles ? `<ul>${titles}${total > 6 ? `<li>… và ${total - 6} ghi chú khác</li>` : ''}</ul>` : '');
+        (titles ? `<ul>${titles}${total > 6 ? `<li>… và ${total - 6} ghi chú khác</li>` : ''}</ul>` : '') +
+        (plan.dups.length ? `<div class="dups"><b>Bị bỏ qua vì trùng (${plan.dups.length}):</b><ul>${plan.dups.slice(0, 8).map(t => `<li>${esc(t)}</li>`).join('')}${plan.dups.length > 8 ? `<li>… và ${plan.dups.length - 8} thẻ khác</li>` : ''}</ul>${$('overwrite').checked ? '' : 'Muốn thay bằng bản mới thì tích “Ghi đè ghi chú trùng”.'}</div>` : '');
       btn.disabled = total === 0;
       if (total) btn.textContent = `Nhập ${total} ghi chú`;
     } catch (e) {
@@ -2783,6 +3055,12 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
     $('menu').open = false;
     $('importText').value = '';
     $('overwrite').checked = false;
+    const opts = ['<option value="">Giữ theo JSON</option>'];
+    [...buildGroups(topicCounts()).values()].sort(byViName).forEach(g => {
+      opts.push(`<option value="${esc(g.name)}">📁 ${esc(g.name)}</option>`);
+      g.kids.sort(byViName).forEach(k => opts.push(`<option value="${esc(k.path)}">&nbsp;&nbsp;&nbsp;&nbsp;📄 ${esc(prettyTopic(k.path))}</option>`));
+    });
+    $('fixTopic').innerHTML = opts.join('');
     previewImport();
     $('importModal').hidden = false;
     $('importText').focus();
@@ -2819,7 +3097,7 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
 
   function applyImport() {
     let plan, extra;
-    try { extra = parseImportData($('importText').value); plan = planImport(extra.arr, $('overwrite').checked); } catch (e) { return previewImport(); }
+    try { extra = parseImportData($('importText').value); plan = planImport(extra.arr, $('overwrite').checked, $('fixTopic').value); } catch (e) { return previewImport(); }
     const cutNote = extra.cut ? ` JSON bị cắt sau “${extra.cut.last || '…'}”: hỏi AI tiếp phần còn lại.` : '';
     const changes = [...plan.update, ...plan.replace, ...plan.add];
     const byId = new Map(notes.map(n => [n.id, n]));
@@ -2863,6 +3141,15 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
   let importTimer;
   $('importText').oninput = () => { clearTimeout(importTimer); importTimer = setTimeout(previewImport, 250); };
   $('overwrite').onchange = previewImport;
+  $('fixTopic').onchange = previewImport;
+  $('pasteBtn').onclick = async () => {
+    let t = '';
+    try { t = await navigator.clipboard.readText(); }
+    catch (e) { $('importText').focus(); return toast('Trình duyệt không cho đọc bộ nhớ tạm. Chạm giữ vào ô rồi chọn Dán.'); }
+    if (!t.trim()) return toast('Bộ nhớ tạm đang trống.');
+    $('importText').value = t;
+    previewImport();
+  };
   $('doImport').onclick = applyImport;
   $('importPreview').addEventListener('click', async e => { if (e.target.id === 'copyCont' && contText) { await copyText(contText); toast('Đã sao chép. Dán vào NotebookLM để lấy phần còn lại.'); } });
   $('statsBtn').onclick = openStats;
@@ -2919,6 +3206,24 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
   $('tagChip').onclick = () => { leaveReview(); state.tag = ''; state.limit = PAGE; renderNotes(); };
   $('hideTopics').onclick = $('showTopics').onclick = toggleTopics;
   $('detail').addEventListener('scroll', updateBar, { passive: true });
+  $('detail').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'attLink') { e.preventDefault(); attachLink(e.target.closest('.doc').dataset.id); } });
+  $('attFile').onchange = e => { const f = e.target.files[0], id = e.target.dataset.note; e.target.value = ''; if (f && id) uploadAttachment(id, f); };
+  $('drvSave').onclick = () => {
+    const url = $('drvUrl').value.trim(), key = $('drvKey').value.trim(), msg = t => { $('drvMsg').textContent = t; };
+    if (!url && !key) { lsDel(LS_DRIVE); renderDetail(); return msg('Đã bỏ cấu hình Google Drive trên máy này.'); }
+    if (!/^(https:\/\/script\.google\.com\/|http:\/\/(localhost|127\.0\.0\.1)[:\/])/.test(url)) return msg('Địa chỉ phải là Web App dạng https://script.google.com/macros/s/…/exec');
+    if (!key) return msg('Hãy nhập khóa truy cập (giá trị PKV_KEY bạn đã đặt trong Apps Script).');
+    lsSet(LS_DRIVE, { url, key });
+    renderDetail();
+    msg('Đã lưu trên máy này. Bấm “Kiểm tra” để thử.');
+  };
+  $('drvTest').onclick = async () => {
+    $('drvSave').click();
+    if (!driveCfg()) return;
+    $('drvMsg').textContent = 'Đang kiểm tra…';
+    try { await driveCall({ action: 'ping' }); $('drvMsg').textContent = 'Kết nối được, khóa đúng.'; }
+    catch (e) { $('drvMsg').textContent = e.message; }
+  };
 
   $('notes').onclick = e => {
     const mo = e.target.closest('[data-act="more"]');
@@ -2961,6 +3266,16 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
     if (act === 'tag') { leaveReview(); state.tag = b.dataset.tag; state.limit = PAGE; return renderNotes(); }
     if (act === 'focus') { state.focus = !state.focus; renderDetail(); return applyView(); }
     const id = b.closest('.doc').dataset.id;
+    if (act === 'attToggle') { state.attOpen = b.parentElement.open ? '' : id; return; }
+    if (act === 'attPick') { $('attFile').dataset.note = id; return $('attFile').click(); }
+    if (act === 'attLink') return attachLink(id);
+    if (act === 'attList') return listAttachments(id);
+    if (act === 'attDel') return removeAttachment(id, b.dataset.fid);
+    if (act === 'attCopy') {
+      const a = ((findNote(id) || {}).attachments || []).find(x => x.fileId === b.dataset.fid);
+      if (a) copyText(a.viewUrl || a.downloadUrl).then(() => toast('Đã chép link.'));
+      return;
+    }
     if (act === 'expand') return toggleExcerpt();
     if (act === 'approve') approveNote(id);
     else if (act === 'unapprove') unapproveNote(id);
@@ -2972,7 +3287,7 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
   };
 
   document.addEventListener('keydown', e => {
-    if (locked) return;
+    if (locked || !ready) return;
     if (e.key === 'Escape' && !$('pwAskModal').hidden) { $('pwAskCancel').click(); return; }
     if (e.key === 'Escape' && !$('helpModal').hidden) { closeHelp(); return; }
     if (e.key === 'Escape' && !$('shareModal').hidden) { closeShare(); return; }
@@ -3109,7 +3424,10 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
     if (ans === null || ans.trim().toUpperCase() !== 'XOA') return;
     try { Object.keys(localStorage).filter(k => k.startsWith('pkv_')).forEach(k => localStorage.removeItem(k)); } catch (e) { /* bỏ qua */ }
     keysForget(); ssSet(false);
-    setTimeout(() => location.reload(), 150);
+    try {
+      const del = indexedDB.deleteDatabase(DB_NAME);
+      del.onsuccess = del.onerror = del.onblocked = () => location.reload();
+    } catch (e) { location.reload(); }
   };
 
   function openLock(mode) {
@@ -3154,8 +3472,15 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
   $('lockNowBtn').onclick = () => { ssSet(false); location.reload(); };
 
   // ---------- Khởi động ----------
-  function boot() {
-    notes = notes.map(normalizeNote).filter(n => n.id);
+  async function boot() {
+    $('booting').hidden = false;
+    if (!(await loadStore())) {
+      $('booting').innerHTML = '<p>Không mở được kho ghi chú trên máy này.<br>Dữ liệu chưa bị thay đổi. Hãy đóng bớt tab rồi tải lại trang.</p><button type="button" class="btn primary" onclick="location.reload()">Tải lại</button>';
+      return;
+    }
+    $('booting').hidden = true;
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});   // xin trình duyệt đừng tự dọn kho
+    checkBadges();
     startGreeting();
     render();
     updateIdleStatus();
