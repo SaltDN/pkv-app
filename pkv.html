@@ -19,7 +19,7 @@
     /* Vai trò */
     --on-accent: #ffffff; --core-bg: #e8f6ec; --quote-bg: #e8f2fd; --quote-bar: #60a5fa;
     /* Ba cột: cột chuyên đề chàm đậm, cột danh sách xanh chàm nhạt, cột đọc xám sáng */
-    --side-bg: #1e1b4b; --side-text: #e0e7ff; --side-faint: #a5b4fc; --side-hover: #312e81; --side-on: #4f46e5;
+    --side-bg: #2d2a63; --side-text: #e2e8f0; --side-faint: #c7d2fe; --side-hover: rgb(255 255 255 / .08); --side-on: rgb(255 255 255 / .17); --side-on-text: #ffffff;
     --list-bg: #e6e9f8; --list-line: #a5b4fc; --list-head: #3730a3; --list-head-text: #e0e7ff; --card-line: #c3cbe0; --read-bg: #f1f3f9; --ink: #111827;
     --btn-bg: var(--surface); --btn-border: #e2e8f0; --btn-border-hover: #cbd5e1; --btn-text: #334155; --btn-hover: #f1f5f9;
     /* Màu chuyên đề: đậm (chữ, viền, chấm) và nền nhạt */
@@ -64,7 +64,7 @@
     --heat-0: #eceff4;
     --indigo-100: #e0e7ff;
     --indigo-200: #c7d2fe;
-    --indigo-25: #f8faff;
+    --indigo-25: #f8faff; --prompt-bg: #f5f7ff;
     --indigo-300: #a5b4fc;
     --indigo-50: #eef2ff;
     --indigo-500: #6366f1;
@@ -92,7 +92,7 @@
     --sky-200: #bae6fd;
     --sky-300: #7dd3fc;
     --sky-700: #0369a1;
-    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc; --slate-100: #f1f5f9;
     --slate-200: #e2e8f0;
     --slate-300: #cbd5e1;
     --slate-400: #94a3b8;
@@ -320,8 +320,10 @@
   .doc-bar.scrolled .bar-title { display: block; }
   .doc-bar.scrolled .sp { display: none; }
   .doc blockquote.clamp { max-height: calc(1.7em * 3 + .7em); overflow: hidden; -webkit-mask-image: linear-gradient(var(--black) 65%, transparent); mask-image: linear-gradient(var(--black) 65%, transparent); }
-  .more-link { background: none; border: 0; padding: 6px 0 0; font-size: 13px; color: var(--accent); }
-  .more-link:hover { text-decoration: underline; }
+  .more-link { margin-top: 8px; background: var(--surface); border: 1px solid var(--indigo-200); border-radius: 8px; padding: 6px 12px; font-size: 13px; color: var(--indigo-700); }
+  .more-link:hover { background: var(--indigo-50); }
+  .more-link:focus { outline: none; }
+  .more-link:focus-visible { outline: 2px solid var(--indigo-300); outline-offset: 2px; }
   .sp { flex: 1; }
   .back { display: none; background: none; border: 0; padding: 6px 0; color: var(--muted); font-size: 14px; }
   .acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; min-width: 0; }
@@ -502,17 +504,18 @@
   .src a { color: inherit; }
   .ico { width: 14px; height: 14px; margin-top: 3px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linejoin: round; }
 
-  /* ---------- Cột chuyên đề nền đậm: đổi màu chữ và dùng sắc sáng cho chấm chuyên đề ---------- */
+  /* ---------- Cột chuyên đề tím chàm dịu: chữ sáng, dùng sắc sáng cho chấm chuyên đề ---------- */
   .col-topics {
     --hue-amber: #fbbf24; --hue-blue: #60a5fa; --hue-red: #f87171; --hue-green: #34d399; --hue-violet: #c4b5fd;
     --hue-pink: #f9a8d4; --hue-cyan: #22d3ee; --hue-orange: #fb923c; --hue-slate: #cbd5e1;
-    scrollbar-color: var(--side-hover) transparent;
+    scrollbar-color: var(--side-on) transparent;
   }
   .col-topics h2, .col-topics .sub-h, .col-topics .count, .col-topics .caret, .col-topics .icon-btn { color: var(--side-faint); }
+  .col-topics .count { font-weight: 600; }
   .col-topics .topic-btn { color: var(--side-text); }
   .col-topics .topic-btn:hover, .col-topics .caret:hover, .col-topics .icon-btn:hover { background: var(--side-hover); color: var(--on-accent); }
-  .col-topics .topic-btn.on { background: var(--side-on); color: var(--on-accent); box-shadow: none; }
-  .col-topics .topic-btn.on .count { color: var(--on-accent); }
+  .col-topics .topic-btn.on { background: var(--side-on); color: var(--side-on-text); box-shadow: none; }
+  .col-topics .topic-btn.on .count { color: var(--side-on-text); }
   .col-topics .topic-btn.on .tdot { box-shadow: 0 0 0 1.5px var(--on-accent); }
 
   /* ---------- Cột đọc: chữ đậm hơn, nút rõ màu, khối nội dung có nền ---------- */
@@ -525,11 +528,71 @@
   .col-detail .acts button:hover { background: var(--indigo-100); }
   .col-detail .acts .ok-btn { background: var(--emerald-700); border-color: var(--emerald-700); color: var(--on-accent); }
   .col-detail .acts .ok-btn:hover { background: var(--emerald-800); }
-  .col-detail .acts .train-btn { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-  .col-detail .acts .train-btn:hover { background: var(--accent-hover); }
+  .col-detail .acts .train-btn { background: var(--indigo-50); border-color: var(--indigo-700); color: var(--indigo-700); }
+  .col-detail .acts .train-btn:hover { background: var(--indigo-100); }
   .col-detail .acts [data-act="unapprove"] { background: var(--yellow-200); border-color: var(--yellow-300); color: var(--yellow-800); }
   .col-detail .acts .danger { background: var(--red-100); border-color: var(--red-200); color: var(--red-800); }
   .col-detail .acts .danger:hover { background: var(--red-200); }
+
+  /* ---------- Màn hình rộng từ 1400px: một cột trải rộng, dải thông tin ngang dưới tiêu đề ---------- */
+  @media (min-width: 1400px) {
+    .col-detail .doc.wide { max-width: 1280px; padding: 0 32px 32px; }
+    .doc.wide .doc-bar { margin: 0 -20px 6px; padding: 8px 20px 0; }
+    .doc.wide .acts { flex: 1; flex-wrap: nowrap; gap: 8px; }
+    .doc.wide .acts button { flex: 1 1 auto; justify-content: center; }
+    .doc.wide .sp { display: none; }
+    .doc.wide .bar-title { flex: 0 1 220px; }
+    .doc.wide .info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .doc.wide .info .doc-meta time { margin-left: 4px; }
+    .doc.wide .info .src, .doc.wide .info .tags { margin: 0; padding: 0; border: 0; }
+    .doc.wide .att-i { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+    .doc.wide .att-b { display: flex; margin: 0; }
+    .doc.wide .att-b .btn { padding: 0 14px; }
+  }
+  /* 1400–1599px: thu hai cột trái một chút để thanh nút nằm gọn một hàng */
+  @media (min-width: 1400px) and (max-width: 1599px) {
+    .app:not(.hide-topics):not(.focus) { grid-template-columns: 240px 300px minmax(0, 1fr); }
+  }
+
+  /* ---------- Điện thoại: tiêu đề hộp thoại ghim trên cùng, nút đóng dễ chạm ---------- */
+  @media (max-width: 767px) {
+    .sheet .sheet-head { position: sticky; top: -18px; z-index: 5; gap: 8px; margin: -18px -18px 8px; padding: 10px 10px 8px 18px; background: var(--surface); border-bottom: 1px solid var(--border); }
+    .sheet .sheet-head .x { flex: none; width: 44px; height: 44px; padding: 0; font-size: 30px; border-radius: 10px; background: var(--soft); color: var(--text); }
+    .back { min-height: 40px; align-items: center; }
+  }
+
+  /* ---------- Hàng chọn prompt trong cửa sổ Nhập ghi chú ---------- */
+  .tabs { display: flex; gap: 4px; margin: 0 0 12px; padding: 4px; border-radius: 10px; background: var(--slate-100); }
+  .tabs button { flex: 1; background: none; border: 0; border-radius: 8px; padding: 8px; min-height: 38px; font-size: 14px; font-weight: 600; color: var(--slate-500); }
+  .tabs button[aria-selected="true"] { background: var(--surface); color: var(--indigo-700); font-weight: 700; box-shadow: 0 1px 3px var(--shadow-doc); }
+  .tabs button:focus { outline: none; }
+  .tabs button:focus-visible { outline: 2px solid var(--indigo-300); outline-offset: 1px; }
+  .prompt-box { background: var(--prompt-bg); border: 1px solid var(--indigo-100); border-radius: 12px; padding: 10px; margin-bottom: 10px; }
+  .prompt-box #pview { margin: 8px 0 0; }
+  .pbar { display: flex; gap: 8px; margin-bottom: 8px; }
+  .pbar .mg-sel { flex: 1; min-width: 0; }
+  .pbar #helpCopy { flex: none; justify-content: center; white-space: nowrap; background: var(--surface); border-color: var(--indigo-200); color: var(--indigo-800); }
+  .pbar #helpCopy:hover { background: var(--indigo-50); }
+  .pbar2 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .pbar2 .seg { display: flex; gap: 6px; }
+  .pbar2 .btn { font-size: 13px; padding: 6px 10px; }
+  .pbar2 .seg .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .pbar2 #pvBtn { margin-left: auto; }
+  .pbar .btn span, .pbar2 .btn span { display: inline; }
+  #pview textarea { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; font: 12.5px/1.45 ui-monospace, Consolas, monospace; resize: vertical; }
+  #paneIn #importText { background: var(--surface); }
+  #paneIn #importText:focus { outline: none; border-color: var(--indigo-500); box-shadow: 0 0 0 3px var(--indigo-100); }
+  #paneIn .form-actions { margin: 16px -18px calc(-18px - env(safe-area-inset-bottom)); padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: var(--slate-50); border-top-color: var(--slate-200); }
+  #paneIn #pasteBtn { background: var(--amber-50); border-color: var(--amber-200); color: var(--amber-800); }
+  #paneIn #pasteBtn:hover { background: var(--amber-100); }
+  @media (max-width: 767px) {
+    .pbar { flex-direction: column; }
+    .pbar .mg-sel { flex: none; min-height: 40px; }
+    .pbar #helpCopy { min-height: 44px; }
+    .pbar2 .seg { flex: 1 1 100%; }
+    .pbar2 .seg .btn { flex: 1; justify-content: center; white-space: normal; min-height: 44px; line-height: 1.25; }
+    .pbar2 #pvBtn { min-height: 40px; }
+  }
 
   /* ---------- Hộp thoại ---------- */
   .modal { position: fixed; inset: 0; z-index: 50; background: var(--scrim); display: flex; align-items: flex-end; justify-content: center; }
@@ -558,8 +621,6 @@
   .help h4 { margin: 16px 0 6px; font-size: 14px; }
   .help ol.steps { margin: 0; padding-left: 22px; font-size: 14px; line-height: 1.55; }
   .help ol.steps li { margin: 4px 0; }
-  .help .seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
-  .help textarea { width: 100%; background: var(--soft); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; font: 12.5px/1.45 ui-monospace, Consolas, monospace; resize: vertical; }
   .preview .cut { margin: 0 0 8px; padding: 7px 10px; background: var(--amber-50); border: 1px solid var(--amber-200); border-radius: 8px; color: var(--amber-800); line-height: 1.45; }
   .preview .cut .linkbtn { color: var(--amber-800); font-weight: 600; }
   .linkbtn { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font: inherit; font-size: 13px; }
@@ -602,6 +663,14 @@
   .boot { position: fixed; inset: 0; z-index: 90; background: var(--bg); display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; text-align: center; padding: 20px; color: var(--muted); }
   /* Tài liệu gốc */
   .att { margin-top: 14px; }
+  .att-add summary:focus { outline: none; }
+  .att-add summary:focus-visible { outline: 2px solid var(--indigo-300); outline-offset: 2px; border-radius: 8px; }
+  @media (min-width: 768px) {
+    .col-detail { padding-bottom: 24px; }
+    .col-detail .doc:has(> .att) { display: flex; flex-direction: column; min-height: 100%; padding-bottom: 20px; }
+    .col-detail .doc > .att { margin-top: auto; padding-top: 14px; }
+    .col-detail .doc > .more-link { align-self: flex-start; }
+  }
   .att-i { border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
   .att-n { font-size: 14px; display: flex; gap: 6px; align-items: baseline; min-width: 0; }
   .att-n span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
@@ -681,13 +750,13 @@
     <button class="btn" id="syncTopBtn" title="Đồng bộ GitHub"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.4M3 12a9 9 0 0 1 15.5-6.4M18.5 2v4h-4M5.5 22v-4h4"/></svg><span>Đồng bộ</span></button>
     <button class="btn" id="statsBtn" title="Thống kê kho tri thức"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Thống kê</span></button>
     <button class="btn" id="quickBtn" title="Ghi nhanh (Alt+Q)"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Ghi nhanh</span></button>
-    <button class="btn primary" id="addBtn" title="Thêm ghi chú (Alt+N)">
+    <button class="btn primary" id="addBtn" title="Thu thập ghi chú (Alt+N)">
       <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Thu thập</span>
     </button>
     <details class="menu" id="menu">
       <summary class="btn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg></summary>
       <div class="menu-pop">
-        <button id="helpBtn"><span class="mi "><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span>Hướng dẫn &amp; prompt mẫu</span></button>
+        <button id="helpBtn"><span class="mi "><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span>Prompt &amp; Hướng dẫn</span></button>
         <hr>
         <div class="menu-label">Dữ liệu</div>
         <button id="importBtn"><span class="mi sky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span><span>Nhập ghi chú</span></button>
@@ -961,14 +1030,42 @@
   </div>
 </div>
 
-<!-- Nhập ghi chú -->
+<!-- Nhập ghi chú + Hướng dẫn: một cửa sổ, hai tab -->
 <div class="modal" id="importModal" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="importHead">
+  <div class="sheet help" role="dialog" aria-modal="true" aria-labelledby="importHead" style="max-width:660px">
     <div class="sheet-head">
       <h3 id="importHead">Nhập ghi chú</h3>
       <button class="x" type="button" id="closeImport" aria-label="Đóng">&times;</button>
     </div>
-    <p class="note">Dán JSON từ Gemini hoặc chọn file sao lưu. App tự bỏ khung <code>```json</code>, loại ghi chú trùng và cho xem trước trước khi nhập. <button type="button" class="linkbtn" id="importHelp">Chưa có JSON? Xem hướng dẫn và prompt mẫu</button></p>
+    <div class="tabs" role="tablist" id="impTabs">
+      <button type="button" role="tab" id="tabIn" data-tab="paneIn" aria-controls="paneIn" aria-selected="true">Nhập JSON &amp; Prompt</button>
+      <button type="button" role="tab" id="tabGuide" data-tab="paneGuide" aria-controls="paneGuide" aria-selected="false">Hướng dẫn nhanh</button>
+    </div>
+    <div id="paneIn" role="tabpanel" aria-labelledby="tabIn">
+    <div class="prompt-box">
+    <div class="pbar">
+      <select id="pType" class="mg-sel" aria-label="Loại nội dung">
+        <option value="law">Pháp luật</option>
+        <option value="book">Sách / Giáo trình</option>
+        <option value="news">Báo chí / Bài viết</option>
+        <option value="report">Báo cáo / Công văn / Tài liệu tổng hợp</option>
+        <option value="mixed">Nội dung tổng hợp / Đa chủ đề (Mọi lĩnh vực)</option>
+      </select>
+      <button type="button" class="btn" id="helpCopy" title="Dán được vào Gemini, ChatGPT hoặc NotebookLM">📋 Sao chép prompt</button>
+    </div>
+    <div class="pbar2">
+      <div class="seg" id="helpStage">
+        <button type="button" class="btn primary" data-s="1">Bước 1 · Khảo sát &amp; Tóm tắt</button>
+        <button type="button" class="btn" data-s="2">Bước 2 · Trích xuất JSON</button>
+      </div>
+      <button type="button" class="btn" id="pvBtn" aria-expanded="false" aria-controls="pview">Xem trước prompt ▾</button>
+    </div>
+    <div id="pview" hidden>
+      <p class="note" id="helpNote" style="margin:0 0 6px"></p>
+      <textarea id="helpPrompt" rows="8" readonly aria-label="Prompt sẽ sao chép"></textarea>
+    </div>
+    </div>
+    <p class="note">Dán JSON từ Gemini, ChatGPT, NotebookLM hoặc chọn file sao lưu. App tự bỏ khung <code>```json</code>, loại ghi chú trùng và cho xem trước trước khi nhập.</p>
     <div class="field">
       <textarea id="importText" class="mono" rows="9" placeholder='[ { "topic": "...", "title": "...", "takeaway": "- ...", "raw_excerpt": "...", "source": "...", "tags": "..." } ]'></textarea>
     </div>
@@ -981,43 +1078,23 @@
       <span>Ghi đè ghi chú trùng <span class="hint">(cùng tiêu đề + nguồn). Giữ ngày tạo, thay nội dung bằng bản mới và gắn lại thẻ “chưa duyệt”. Ghi chú giống hệt thì không đổi.</span></span>
     </label>
     <div id="importPreview" class="preview"></div>
+    <p class="note" style="margin:10px 0 0">Không dùng AI? <button type="button" class="linkbtn" id="manualAdd">Nhập tay một ghi chú</button></p>
     <div class="form-actions">
       <button type="button" class="btn" id="pasteBtn">📋 Dán nhanh</button>
       <button type="button" class="btn" id="pickFile">Chọn file…</button>
       <button type="button" class="btn primary" id="doImport" disabled>Nhập</button>
     </div>
-  </div>
-</div>
-
-<div class="modal" id="helpModal" hidden>
-  <div class="sheet help" role="dialog" aria-modal="true" aria-labelledby="helpHead" style="max-width:660px">
-    <div class="sheet-head"><h3 id="helpHead">Hướng dẫn nhanh</h3><button type="button" class="x" id="helpClose" aria-label="Đóng">&times;</button></div>
-    <h4 style="margin-top:4px">Nạp ghi chú từ NotebookLM, từng bước</h4>
+    </div>
+    <div id="paneGuide" role="tabpanel" aria-labelledby="tabGuide" hidden>
     <ol class="steps">
-      <li>Trong NotebookLM, tạo notebook và thêm nguồn đầy đủ (văn bản luật, sách, bài báo).</li>
-      <li><b>Pháp luật và Sách:</b> chọn <b>Bước 1 · Khảo sát</b> bên dưới, bấm <b>Sao chép prompt</b>, sửa dòng tên văn bản hoặc tài liệu rồi dán vào NotebookLM. Bạn nhận cấu trúc, trọng tâm và danh mục chia thành các <b>lô</b> (mỗi lô tối đa 5 mục, mỗi lô một dòng <b>PHẠM VI</b>), kèm một dòng <b>CHUYÊN ĐỀ</b> dùng cho mọi lô. <b>Báo chí:</b> bỏ qua bước này.</li>
-      <li>Đọc danh mục, bỏ mục không cần. Chọn <b>Bước 2 · Trích xuất JSON</b>, sao chép, thay dòng <b>CHUYÊN ĐỀ</b> và dòng <b>PHẠM VI</b> bằng dòng ở Bước 1 (mỗi lượt <b>một lô</b>), dán vào NotebookLM, rồi bấm <b>Copy</b> khối JSON.</li>
-      <li>Quay lại đây: menu <b>⋯ → Nhập ghi chú</b>, dán vào ô, xem trước dòng “Sẽ thêm N”, bấm <b>Nhập</b>. Nếu JSON bị cắt dở, app vẫn nhập các ghi chú hoàn chỉnh và có nút <b>Sao chép câu lệnh tiếp tục</b>.</li>
+      <li>Mở NotebookLM, Gemini hoặc ChatGPT và gửi tài liệu (tệp, văn bản dán vào hoặc nguồn trong notebook).</li>
+      <li>Ở tab <b>Nhập JSON & Prompt</b>, chọn loại nội dung, chọn <b>Bước 1 · Khảo sát & Tóm tắt</b>, bấm <b>Sao chép prompt</b> rồi dán cho AI. Bạn nhận bản tóm tắt, một dòng <b>CHUYÊN ĐỀ</b> và danh mục chia thành các <b>lô</b> (mỗi lô tối đa 5 mục, mỗi lô một dòng <b>PHẠM VI</b>). Bài ngắn thì có thể bỏ qua bước này.</li>
+      <li>Chọn <b>Bước 2 · Trích xuất JSON</b>, sao chép, thay dòng <b>CHUYÊN ĐỀ</b> và <b>PHẠM VI</b> bằng dòng ở Bước 1 (mỗi lượt <b>một lô</b>), dán cho AI, rồi sao chép khối JSON.</li>
+      <li>Dán vào ô ở tab <b>Nhập JSON & Prompt</b>, xem dòng “Sẽ thêm N”, bấm <b>Nhập</b>. Nếu JSON bị cắt dở, app vẫn nhập các ghi chú hoàn chỉnh và có nút <b>Sao chép câu lệnh tiếp tục</b>.</li>
       <li>Lặp lại Bước 2 cho các lô còn lại.</li>
       <li>Mở mục <b>Chưa duyệt</b>, đọc và đối chiếu nguyên văn, bấm <b>Sửa</b> nếu cần, rồi <b>Duyệt</b> (phím <kbd>D</kbd>).</li>
       <li>Bài nào muốn nhớ lâu thì bấm <b>Bật rèn luyện</b> (phím <kbd>R</kbd>).</li>
     </ol>
-    <p class="note">Mỗi lượt chỉ một lô nhỏ (3 đến 5 mục) để câu trả lời không bị cắt giữa chừng.</p>
-    <h4>Prompt mẫu cho NotebookLM</h4>
-    <div class="seg" id="helpStage">
-      <button type="button" class="btn primary" data-s="1">Bước 1 · Khảo sát</button>
-      <button type="button" class="btn" data-s="2">Bước 2 · Trích xuất JSON</button>
-    </div>
-    <div class="seg" id="helpSeg">
-      <button type="button" class="btn primary" data-k="law">Pháp luật</button>
-      <button type="button" class="btn" data-k="book">Sách</button>
-      <button type="button" class="btn" data-k="news">Báo chí</button>
-    </div>
-    <p class="note" id="helpNote" style="margin:0 0 6px"></p>
-    <textarea id="helpPrompt" rows="9" readonly aria-label="Prompt mẫu"></textarea>
-    <div class="form-actions">
-      <button type="button" class="btn" id="helpToImport">Mở Nhập ghi chú</button>
-      <button type="button" class="btn primary" id="helpCopy">Sao chép prompt</button>
     </div>
   </div>
 </div>
@@ -1401,13 +1478,17 @@
     })).filter(x => /^[\w-]{10,}$/.test(x.fileId) && !seen.has(x.fileId) && seen.add(x.fileId));
   }
 
+  // JSON bị escape hai lần để lại hai ký tự "\n" trong chữ. Chỉ đổi khi ngay sau nó là một dòng mới rõ ràng
+  // (gạch đầu dòng, số thứ tự, nhãn viết hoa) để không phá ghi chú đang nói về chính ký hiệu "\n".
+  const fixBreaks = s => String(s || '').replace(/(?:\\r)?\\n(?=[ \t]*(?:\\[rn]|\r?\n|[-•*]\s|\d{1,2}[.)]\s|[A-ZÀ-Ỹ][A-ZÀ-Ỹ0-9 ]{2,30}:))/g, '\n');
+
   function normalizeNote(r) {
     const now = new Date().toISOString();
     return {
       id: String(r.id || ''),
       topic: normTopicPath(r.topic),
       title: String(r.title || ''),
-      takeaway: asLines(r.takeaway),
+      takeaway: fixBreaks(asLines(r.takeaway)),
       raw_excerpt: asLines(r.raw_excerpt),
       source: String(r.source || ''),
       tags: parseTags(r.tags).join(', '),
@@ -1483,6 +1564,9 @@
     const groups = buildGroups(counts, dueBy);
     const sorted = [...groups.values()].sort((a, b) => a.name.localeCompare(b.name, 'vi'));
     const folded = new Set(ui.collapsed || []);
+    // Hộp thư đến luôn đứng trước các chuyên đề A–Z
+    const inbox = sorted.find(g => g.name.toLowerCase() === INBOX_TOPIC.toLowerCase());
+    if (inbox) sorted.splice(0, 0, ...sorted.splice(sorted.indexOf(inbox), 1));
 
     const badge = d => d ? `<span class="due-badge" title="Bài đến hạn rèn luyện hôm nay">${d} đến hạn</span>` : '';
     const btn = (value, icon, label, count, due) =>
@@ -1492,19 +1576,19 @@
     const act = (kind, icon, label, count, on) =>
       `<button class="topic-btn act-btn ${on ? 'on' : ''}" data-action="${kind}"><span>${icon} ${label}</span><span class="count">${count}</span></button>`;
     // Bộ lọc nhanh nằm cùng hàng với "Tất cả ghi chú": chỉ hiện khi có việc (chưa duyệt / bài đang ôn đến hạn), không có khung nổi bật
-    const quick = (draftN ? row('<span class="caret-sp"></span>', act('draft', '⏳', 'Chưa duyệt', draftN, !state.review && state.tag === DRAFT_TAG)) : '') +
-      (dueN ? row('<span class="caret-sp"></span>', act('review', '🔁', 'Đến hạn', dueN, state.review)) : '');
+    const draftRow = (draftN ? row('<span class="caret-sp"></span>', act('draft', '⏳', 'Chưa duyệt', draftN, !state.review && state.tag === DRAFT_TAG)) : '');
+    const dueRow = (dueN ? row('<span class="caret-sp"></span>', act('review', '🔁', 'Đến hạn', dueN, state.review)) : '');
 
-    const tree = sorted.map(g => {
+    const groupRow = g => {
       if (!g.kids.length) return row('<span class="caret-sp"></span>', btn(g.name, topicDot(g.name), g.name, g.total, g.due), pen(g.name));
       const open = !folded.has(g.name);
       const caret = `<button type="button" class="caret" data-fold="${esc(g.name)}" aria-expanded="${open}" aria-label="${open ? 'Thu gọn' : 'Mở rộng'} ${esc(g.name)}">${open ? '▾' : '▸'}</button>`;
       const kids = (g.own ? row('', btn(g.name + '/', topicDot(g.name, true), 'Tổng quan', g.own, dueBy[g.name] || 0)) : '') +
         g.kids.sort((a, b) => a.name.localeCompare(b.name, 'vi')).map(k => row('', btn(k.path, topicDot(g.name, true), k.name, k.n, k.due), pen(k.path))).join('');
       return row(caret, btn(g.name, topicDot(g.name), g.name, g.total, g.due), pen(g.name)) + (open ? `<div class="tp-kids">${kids}</div>` : '');
-    }).join('');
+    };
 
-    $('topicList').innerHTML = row('<span class="caret-sp"></span>', btn('all', '', 'Tất cả ghi chú', list.length, 0)) + quick + tree;
+    $('topicList').innerHTML = row('<span class="caret-sp"></span>', btn('all', '', 'Tất cả ghi chú', list.length, 0)) + draftRow + (inbox ? groupRow(inbox) : '') + dueRow + sorted.filter(g => g !== inbox).map(groupRow).join('');
 
     $('mobileTopic').innerHTML = `<option value="all">Tất cả (${list.length})</option>` + sorted.map(g => !g.kids.length
       ? `<option value="${esc(g.name)}">${esc(g.name)} (${g.total})</option>`
@@ -1532,7 +1616,7 @@
       return `<div class="ln li ${/^[-•*]$/.test(m[1]) ? 'dash' : 'num'}"><span class="mk">${esc(m[1])}</span><span class="tx">${body}</span></div>`;
     }).join('');
   }
-  const takeHtml = text => linesHtml(text, true);
+  const takeHtml = text => linesHtml(fixBreaks(text), true);
 
   const isDue = n => inReview(n) && review[n.id].due <= today();
 
@@ -1551,6 +1635,8 @@
 
   // Trích dẫn dài thu gọn còn 3 dòng để phần Ý hiểu luôn nằm trọn trong màn hình.
   const expanded = new Set();
+  const WIDE = window.matchMedia('(min-width: 1400px)');
+  WIDE.addEventListener('change', () => { if ($('detail').querySelector('.doc')) renderDetail(); });
   const isLong = s => s.length > 200 || (s.match(/\n/g) || []).length >= 2;
   function excerptHtml(n) {
     const long = isLong(n.raw_excerpt), open = expanded.has(n.id);
@@ -1564,7 +1650,7 @@
     const src = !n.source ? '' : URL_RE.test(n.source.trim())
       ? `<a href="${esc(n.source.trim())}" target="_blank" rel="noopener noreferrer">${esc(n.source.trim())}</a>`
       : esc(n.source);
-    return `<div class="doc" data-id="${esc(n.id)}" style="${hueStyle(n.topic)}">
+    const bar = `
       <div class="doc-bar" id="docBar">
         <button type="button" class="back" data-act="back">&larr; Danh sách</button>
         <span class="bar-title">${esc(n.title)}</span>
@@ -1579,15 +1665,18 @@
           <button type="button" data-act="edit" title="Sửa ghi chú (phím E)"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Sửa</span></button>
           <button type="button" data-act="del" class="danger" title="Xóa ghi chú"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg><span>Xóa</span></button>
         </span>
-      </div>
-      <div class="doc-meta"><span class="pill" style="${hueStyle(n.topic)}"><i class="pd"></i>${esc(prettyTopic(n.topic))}</span>${draft ? '<button type="button" class="badge" data-act="approve" title="Bấm để duyệt (phím D)">Chưa duyệt ✓</button>' : '<span class="badge ok">Đã duyệt ✓</span>'}${draft ? '' : inReview(n) ? `<span class="badge rev" title="Đang rèn luyện; lần kế tiếp vào ngày này">Rèn luyện · ${fmtDay(review[n.id].due)}</span>` : '<span class="badge mute" title="Chưa bật rèn luyện. Bấm Bật rèn luyện (phím R) khi muốn ghi nhớ bài này">Tra cứu</span>'}${parseTags(n.tags).includes(MISSING_TAG) ? '<span class="badge" title="Nguồn không có nguyên văn điều luật">Thiếu nguyên văn</span>' : ''}<time>${fmtDate(n.created_at)}</time></div>
-      <h2>${esc(n.title)}</h2>
-      <div class="take" style="${hueStyle(n.topic)}">${takeHtml(n.takeaway)}</div>
-      ${n.raw_excerpt ? `<h3 class="sec">Trích dẫn</h3>${excerptHtml(n)}` : ''}
-      ${tags ? `<div class="tags"><span class="tags-label">Thẻ:</span>${tags}</div>` : ''}
-      ${src ? `<div class="src">${SRC_ICON}<span>${src}</span></div>` : ''}
-      ${attachHtml(n)}
-    </div>`;
+      </div>`;
+    const meta = `<div class="doc-meta"><span class="pill" style="${hueStyle(n.topic)}"><i class="pd"></i>${esc(prettyTopic(n.topic))}</span>${draft ? '<button type="button" class="badge" data-act="approve" title="Bấm để duyệt (phím D)">Chưa duyệt ✓</button>' : '<span class="badge ok">Đã duyệt ✓</span>'}${draft ? '' : inReview(n) ? `<span class="badge rev" title="Đang rèn luyện; lần kế tiếp vào ngày này">Rèn luyện · ${fmtDay(review[n.id].due)}</span>` : '<span class="badge mute" title="Chưa bật rèn luyện. Bấm Bật rèn luyện (phím R) khi muốn ghi nhớ bài này">Tra cứu</span>'}${parseTags(n.tags).includes(MISSING_TAG) ? '<span class="badge" title="Nguồn không có nguyên văn điều luật">Thiếu nguyên văn</span>' : ''}<time>${fmtDate(n.created_at)}</time></div>`;
+    const title = `<h2>${esc(n.title)}</h2>`;
+    const content = `<div class="take" style="${hueStyle(n.topic)}">${takeHtml(n.takeaway)}</div>
+      ${n.raw_excerpt ? `<h3 class="sec">Trích dẫn</h3>${excerptHtml(n)}` : ''}`;
+    const tagBox = `${tags ? `<div class="tags"><span class="tags-label">Thẻ:</span>${tags}</div>` : ''}`;
+    const srcBox = `${src ? `<div class="src">${SRC_ICON}<span>${src}</span></div>` : ''}`;
+    const open = `<div class="doc${WIDE.matches ? ' wide' : ''}" data-id="${esc(n.id)}" style="${hueStyle(n.topic)}">`;
+    // Màn rộng: nhãn, nguồn, thẻ gom thành một dải ngang dưới tiêu đề. Màn hẹp: giữ thứ tự cũ.
+    return WIDE.matches
+      ? `${open}${bar}${title}<div class="info">${meta}${srcBox}${tagBox}</div>${content}${attachHtml(n)}</div>`
+      : `${open}${bar}${meta}${title}${content}${tagBox}${srcBox}${attachHtml(n)}</div>`;
   }
 
   // ---------- Tài liệu gốc trên Google Drive (qua pkv_drive_bridge.gs do bạn tự triển khai) ----------
@@ -3185,7 +3274,16 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
     }
   }
 
-  function openImport() {
+  function showTab(pane) {
+    document.querySelectorAll('#impTabs button').forEach(b => { const on = b.dataset.tab === pane; b.setAttribute('aria-selected', on); $(b.dataset.tab).hidden = !on; });
+  }
+  function showPreview(open) {
+    $('pview').hidden = !open;
+    $('pvBtn').setAttribute('aria-expanded', open);
+    $('pvBtn').textContent = open ? 'Ẩn prompt ▴' : 'Xem trước prompt ▾';
+  }
+
+  function openImport(preview) {
     $('menu').open = false;
     $('importText').value = '';
     $('overwrite').checked = false;
@@ -3195,40 +3293,146 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
       g.kids.sort(byViName).forEach(k => opts.push(`<option value="${esc(k.path)}">&nbsp;&nbsp;&nbsp;&nbsp;📄 ${esc(prettyTopic(k.path))}</option>`));
     });
     $('fixTopic').innerHTML = opts.join('');
+    showHelpPrompt(helpKind, helpStage);
     previewImport();
+    showTab('paneIn');
+    showPreview(preview === true);
     $('importModal').hidden = false;
-    $('importText').focus();
+    // Chỉ tự đặt con trỏ khi dùng chuột, để điện thoại không bật bàn phím che mất phần prompt
+    if (preview !== true && window.matchMedia('(pointer: fine)').matches) $('importText').focus();
   }
 
   // ---------- Hướng dẫn nhanh + prompt mẫu ----------
-  const HELP_PROMPTS = {"law1": "Chỉ dựa vào các nguồn đã có trong notebook này. Hãy khảo sát văn bản sau để lập danh mục các điều cần ghi nhớ.\n\nVĂN BẢN: [ví dụ: Luật Bảo vệ bí mật nhà nước 2018]\n\nTrả lời bằng tiếng Việt, KHÔNG dùng JSON, ngắn gọn, đúng 4 phần sau và không thêm phần nào khác:\n\n1. TỔNG QUAN VÀ CẤU TRÚC: mục tiêu điều chỉnh (1–2 câu), rồi mỗi chương hoặc nhóm nội dung một dòng (tên chương, phạm vi Điều, nội dung chính).\n2. CHUYÊN ĐỀ: đề xuất ĐÚNG MỘT tên chuyên đề dùng chung cho mọi lô, viết trên một dòng:\n   CHUYÊN ĐỀ: Chuyên đề mẹ / Chủ đề con\n   (ví dụ: \"Kiến thức pháp luật / Bí mật nhà nước\"). Chuyên đề mẹ chọn trong danh sách: [điền các chuyên đề của bạn, ví dụ: Kiến thức pháp luật, Sách, Tin tức]. Chủ đề con ngắn gọn, không chứa dấu /.\n3. TRỌNG TÂM VÀ DỄ VI PHẠM: quy định then chốt, hành vi bị cấm, chế tài, ngoại lệ (mỗi ý một dòng, nêu Điều và Khoản).\n4. DANH MỤC CHIA LÔ: chọn những điều đáng ghi nhớ nhất, theo thứ tự trong văn bản, mỗi lô TỐI ĐA 5 điều. Viết đúng theo mẫu:\n   LÔ 1\n   PHẠM VI: Điều 5, Điều 6, Điều 7 của <tên văn bản> (chủ đề của lô)\n   LÔ 2\n   PHẠM VI: ...\n\nQuy tắc: chỉ dùng nội dung có trong nguồn, không tự thêm điều luật hay ví dụ. KHÔNG chèn ký hiệu trích dẫn kiểu [1], [2], [3]. Nếu nguồn chỉ có bản tóm tắt mà không có toàn văn điều luật, hãy nói rõ ở cuối câu trả lời.", "book1": "Chỉ dựa vào các nguồn đã có trong notebook này. Hãy khảo sát tài liệu sau để lập danh mục các ý cần ghi nhớ.\n\nTÀI LIỆU: [ví dụ: tên cuốn sách hoặc tên báo cáo]\n\nTrả lời bằng tiếng Việt, KHÔNG dùng JSON, ngắn gọn, đúng 4 phần sau và không thêm phần nào khác:\n\n1. TỔNG QUAN VÀ CẤU TRÚC: luận đề xuyên suốt (1–2 câu), rồi mỗi phần hoặc chương một dòng (tên, ý chính).\n2. CHUYÊN ĐỀ: đề xuất ĐÚNG MỘT tên chuyên đề dùng chung cho mọi lô, viết trên một dòng:\n   CHUYÊN ĐỀ: Chuyên đề mẹ / Chủ đề con\n   (ví dụ: \"Sách / Quản trị\"). Chuyên đề mẹ chọn trong danh sách: [điền các chuyên đề của bạn, ví dụ: Kiến thức pháp luật, Sách, Tin tức]. Chủ đề con ngắn gọn, không chứa dấu /.\n3. KHÁI NIỆM VÀ LUẬN ĐIỂM ĐÁNG CHÚ Ý: khái niệm, mô hình, nguyên tắc hành động (mỗi mục một dòng, nêu chương hoặc phần).\n4. DANH MỤC CHIA LÔ: chọn những ý đắt giá nhất, mỗi lô TỐI ĐA 5 ý. Viết đúng theo mẫu:\n   LÔ 1\n   PHẠM VI: Chương 2, khái niệm X; Chương 3, mô hình Y (của <tên tài liệu>)\n   LÔ 2\n   PHẠM VI: ...\n\nQuy tắc: chỉ dùng nội dung có trong nguồn, không tự thêm kiến thức bên ngoài, không bịa số trang. KHÔNG chèn ký hiệu trích dẫn kiểu [1], [2], [3].", "law": "Chỉ dựa vào các nguồn đã có trong notebook này, hãy tạo ghi chú pháp luật cho phạm vi sau.\n\nCHUYÊN ĐỀ: [dán dòng CHUYÊN ĐỀ đã thống nhất ở Bước 1, ví dụ: Kiến thức pháp luật / Bí mật nhà nước]\nPHẠM VI: [dán dòng PHẠM VI của một lô ở Bước 1, ví dụ: Điều 5, Điều 6, Điều 7 của Luật Bảo vệ bí mật nhà nước]\n\nĐỊNH DẠNG TRẢ LỜI (bắt buộc)\n- Chỉ trả về MỘT khối ```json ... ``` duy nhất, bên trong là một mảng JSON hợp lệ. Không lời chào, không giải thích, không viết gì ngoài khối đó (trừ chữ CÒN TIẾP nói ở cuối).\n- KHÔNG chèn ký hiệu trích dẫn kiểu [1], [2], [3] vào bất kỳ trường nào.\n- Dấu nháy kép trong nội dung viết \\\" và xuống dòng viết \\n.\n\nNỘI DUNG\n- Chỉ dùng nội dung có trong nguồn, không dùng kiến thức bên ngoài, không bịa số liệu hay số trang. Không tìm thấy phạm vi này thì trả về [].\n- Mỗi mục ứng với MỘT điều (hoặc một khoản quan trọng nếu điều quá dài). Mỗi lượt tối đa 5 mục.\n\nMỗi mục có đúng 6 trường kiểu chuỗi:\n- \"topic\": giữ ĐÚNG tên ở dòng CHUYÊN ĐỀ phía trên (dạng \"Chuyên đề mẹ / Chủ đề con\"), giống nhau ở mọi mục và mọi lô. Chỉ khi dòng đó chưa điền: chọn chuyên đề mẹ trong danh sách: [điền các chuyên đề của bạn, ví dụ: Kiến thức pháp luật, Sách, Tin tức] và một chủ đề con ngắn gọn.\n- \"title\": dạng \"Điều X – Tên điều\" (hoặc \"Điều X khoản Y – ...\"), tối đa 20 từ.\n- \"takeaway\": ĐÚNG 3 dòng theo khuôn, ngăn cách bằng \\n, giữ nguyên 3 nhãn viết hoa:\n    \"- TỔNG QUAN: mục đích và phạm vi của điều luật, trong 1 câu\"\n    \"- ĐIỂM SÁNG CẦN NHỚ: hành vi bị cấm, điều kiện bắt buộc, thẩm quyền, mốc thời hạn then chốt (ngăn cách bằng dấu chấm phẩy)\"\n    \"- VẬN DỤNG: việc người thực thi phải làm hoặc tránh, kèm ngoại lệ, chế tài nếu nguồn có nêu\"\n- \"raw_excerpt\": trích NGUYÊN VĂN câu hoặc khoản then chốt nhất (ngắn gọn, khoảng 1–5 câu), đúng từng chữ từ chính văn bản luật, không tóm tắt, không chép lời bình luận. Nếu nguồn không có toàn văn thì ghi đúng \"[không có nguyên văn trong nguồn]\".\n- \"source\": \"Tên văn bản, số hiệu, Điều X, khoản Y, năm ban hành\". Nguồn không ghi số trang thì ghi tên mục hoặc phần; KHÔNG ghi \"[trang ?]\".\n- \"tags\": 2–4 thẻ ngắn, chữ thường, trong một chuỗi phân tách bằng dấu phẩy, gồm \"pháp luật\" và 1–3 từ khóa nội dung. Không lặp tên chuyên đề, không ghi \"chưa duyệt\" (app tự gắn). Nếu nguồn không cho biết văn bản còn hiệu lực hay không, thêm \"cần kiểm tra hiệu lực\"; nếu thiếu nguyên văn, thêm \"thiếu nguyên văn\" (tính trong tối đa 4 thẻ).\n\nNẾU DÀI QUÁ: khi số mục vượt quá độ dài một lần trả lời, hãy dừng sau mục hoàn chỉnh gần nhất, đóng mảng JSON và khối ```, rồi ghi \"CÒN TIẾP\" ở dòng riêng bên ngoài khối.", "book": "Chỉ dựa vào các nguồn đã có trong notebook này, hãy tạo ghi chú đọc sách cho phạm vi sau.\n\nCHUYÊN ĐỀ: [dán dòng CHUYÊN ĐỀ đã thống nhất ở Bước 1, ví dụ: Sách / Quản trị]\nPHẠM VI: [dán dòng PHẠM VI của một lô ở Bước 1, ví dụ: Chương 3 của cuốn \"Tên sách\", khái niệm X]\n\nĐỊNH DẠNG TRẢ LỜI (bắt buộc)\n- Chỉ trả về MỘT khối ```json ... ``` duy nhất, bên trong là một mảng JSON hợp lệ. Không lời chào, không giải thích, không viết gì ngoài khối đó (trừ chữ CÒN TIẾP nói ở cuối).\n- KHÔNG chèn ký hiệu trích dẫn kiểu [1], [2], [3] vào bất kỳ trường nào.\n- Dấu nháy kép trong nội dung viết \\\" và xuống dòng viết \\n.\n\nNỘI DUNG\n- Chỉ dùng nội dung có trong nguồn, không dùng kiến thức bên ngoài, không bịa số liệu hay số trang. Không tìm thấy phạm vi này thì trả về [].\n- Mỗi mục chứa MỘT ý hoặc khái niệm đáng nhớ. Mỗi lượt tối đa 5 mục.\n\nMỗi mục có đúng 6 trường kiểu chuỗi:\n- \"topic\": giữ ĐÚNG tên ở dòng CHUYÊN ĐỀ phía trên (dạng \"Chuyên đề mẹ / Chủ đề con\"), giống nhau ở mọi mục và mọi lô. Chỉ khi dòng đó chưa điền: chọn chuyên đề mẹ trong danh sách: [điền các chuyên đề của bạn, ví dụ: Kiến thức pháp luật, Sách, Tin tức] và một chủ đề con ngắn gọn.\n- \"title\": ý chính trong một câu ngắn, tối đa 20 từ, không chỉ chép tên chương.\n- \"takeaway\": ĐÚNG 3 dòng theo khuôn, ngăn cách bằng \\n, giữ nguyên 3 nhãn viết hoa:\n    \"- TỔNG QUAN: bản chất ý tưởng của tác giả, trong 1 câu\"\n    \"- ĐIỂM SÁNG CẦN NHỚ: nguyên lý hoặc luận điểm đắt giá nhất\"\n    \"- VẬN DỤNG: cách áp dụng cụ thể, rút ra từ nội dung nguồn (nguồn không nêu thì ghi: không nêu)\"\n- \"raw_excerpt\": MỘT đoạn ngắn (1–3 câu) chép nguyên văn từ nguồn làm bằng chứng.\n- \"source\": \"Tên sách, tác giả, chương/mục, trang\" (lấy đúng thông tin trong nguồn). Nguồn không ghi số trang thì ghi tên mục hoặc phần; KHÔNG ghi \"[trang ?]\".\n- \"tags\": 2–4 thẻ ngắn, chữ thường, trong một chuỗi phân tách bằng dấu phẩy, gồm \"sách\" và 1–3 từ khóa nội dung. Không lặp tên chuyên đề, không ghi \"chưa duyệt\" (app tự gắn).\n\nNẾU DÀI QUÁ: khi số mục vượt quá độ dài một lần trả lời, hãy dừng sau mục hoàn chỉnh gần nhất, đóng mảng JSON và khối ```, rồi ghi \"CÒN TIẾP\" ở dòng riêng bên ngoài khối.", "news": "Chỉ dựa vào các nguồn đã có trong notebook này, hãy tạo ghi chú tin tức cho phạm vi sau.\n\nCHUYÊN ĐỀ: [ví dụ: Tin tức / Kinh tế; để nguyên dòng này nếu muốn AI tự chọn]\nPHẠM VI: [ví dụ: bài \"Tiêu đề bài báo\" / tất cả bài về chủ đề X trong notebook]\n\nĐỊNH DẠNG TRẢ LỜI (bắt buộc)\n- Chỉ trả về MỘT khối ```json ... ``` duy nhất, bên trong là một mảng JSON hợp lệ. Không lời chào, không giải thích, không viết gì ngoài khối đó (trừ chữ CÒN TIẾP nói ở cuối).\n- KHÔNG chèn ký hiệu trích dẫn kiểu [1], [2], [3] vào bất kỳ trường nào.\n- Dấu nháy kép trong nội dung viết \\\" và xuống dòng viết \\n.\n\nNỘI DUNG\n- Chỉ dùng nội dung có trong nguồn, không dùng kiến thức bên ngoài, không bịa số liệu hay số trang. Không tìm thấy phạm vi này thì trả về [].\n- Mỗi bài báo tạo MỘT mục (bài dài, nhiều chủ đề thì tối đa 3 mục). Phân biệt rõ dữ kiện với ý kiến của người được trích dẫn. Mỗi lượt tối đa 5 mục.\n\nMỗi mục có đúng 6 trường kiểu chuỗi:\n- \"topic\": dạng \"Chuyên đề mẹ / Chủ đề con\". Nếu dòng CHUYÊN ĐỀ ở trên đã điền thì giữ đúng tên đó cho mọi mục; nếu chưa, chọn chuyên đề mẹ trong danh sách: [điền các chuyên đề của bạn, ví dụ: Kiến thức pháp luật, Sách, Tin tức] và một chủ đề con ngắn gọn.\n- \"title\": sự việc chính trong một câu ngắn, tối đa 20 từ.\n- \"takeaway\": ĐÚNG 3 dòng theo khuôn, ngăn cách bằng \\n, giữ nguyên 3 nhãn viết hoa:\n    \"- TỔNG QUAN: ai, làm gì, khi nào, con số then chốt (chỉ nêu dữ kiện có trong bài)\"\n    \"- ĐIỂM SÁNG CẦN NHỚ: ý nghĩa chính sách, tác động xã hội, kinh tế mà bài nêu ra\"\n    \"- VẬN DỤNG: việc cần theo dõi hoặc áp dụng theo bài (bài không nói thì ghi: không nêu)\"\n- \"raw_excerpt\": 1–2 câu then chốt chép nguyên văn từ bài.\n- \"source\": \"Tên báo, ngày đăng (dd/mm/yyyy), tên bài hoặc mục, link nếu nguồn có\" (không có ngày thì ghi \"không rõ ngày\"). Nguồn không ghi số trang thì ghi tên mục hoặc phần; KHÔNG ghi \"[trang ?]\".\n- \"tags\": 2–4 thẻ ngắn, chữ thường, trong một chuỗi phân tách bằng dấu phẩy, gồm \"báo chí\" và 1–3 từ khóa nội dung. Không lặp tên chuyên đề, không ghi \"chưa duyệt\" (app tự gắn).\n\nNẾU DÀI QUÁ: khi số mục vượt quá độ dài một lần trả lời, hãy dừng sau mục hoàn chỉnh gần nhất, đóng mảng JSON và khối ```, rồi ghi \"CÒN TIẾP\" ở dòng riêng bên ngoài khối."};
+  // Prompt dựng từ bảng theo loại nội dung; khung chung (định dạng JSON, 6 trường, CÒN TIẾP) chỉ viết một lần.
+  const PROMPT_SOURCE = 'Chỉ dựa vào tài liệu / nội dung tôi cung cấp (tệp đính kèm, văn bản dán vào, nguồn trong notebook hoặc phần trao đổi ở trên)';
+  const PROMPT_TOPICS = '[điền các chuyên đề của bạn, ví dụ: Kiến thức pháp luật, Sách, Tin tức]';
+  const PROMPT_TYPES = {
+    law: {
+      name: 'pháp luật', input: 'VĂN BẢN: [ví dụ: Luật Bảo vệ bí mật nhà nước 2018]', topic: 'Kiến thức pháp luật / Bí mật nhà nước',
+      overview: 'mục tiêu điều chỉnh (1–2 câu), rồi mỗi chương hoặc nhóm nội dung một dòng (tên chương, phạm vi Điều, nội dung chính)',
+      focus: 'TRỌNG TÂM VÀ DỄ VI PHẠM: quy định then chốt, hành vi bị cấm, chế tài, ngoại lệ (mỗi ý một dòng, nêu Điều và Khoản).',
+      pick: 'những điều đáng ghi nhớ nhất, theo thứ tự trong văn bản', scope: 'Điều 5, Điều 6, Điều 7 của <tên văn bản>',
+      per: 'Mỗi mục ứng với MỘT điều (hoặc một khoản quan trọng nếu điều quá dài).',
+      title: 'dạng "Điều X – Tên điều" (hoặc "Điều X khoản Y – ..."), tối đa 20 từ',
+      tl: 'mục đích và phạm vi của điều luật, trong 1 câu',
+      ds: 'hành vi bị cấm, điều kiện bắt buộc, thẩm quyền, mốc thời hạn then chốt (ngăn cách bằng dấu chấm phẩy)',
+      vd: 'việc người thực thi phải làm hoặc tránh, kèm ngoại lệ, chế tài nếu nguồn có nêu',
+      excerpt: 'trích NGUYÊN VĂN khoản then chốt nhất, khoảng 2–5 câu (60–150 từ), đủ bối cảnh để tra cứu lâu dài (khoản đó ngắn hơn thì chép trọn khoản, không chép thêm cho đủ chữ), đúng từng chữ từ chính văn bản luật, không tóm tắt, không chép lời bình luận. Không có toàn văn thì ghi đúng "[không có nguyên văn trong nguồn]"',
+      source: '"Tên văn bản, số hiệu, Điều X, khoản Y, năm ban hành"', tag: 'pháp luật',
+      extra: ' Nếu nguồn không cho biết văn bản còn hiệu lực hay không, thêm "cần kiểm tra hiệu lực"; nếu thiếu nguyên văn, thêm "thiếu nguyên văn" (tính trong tối đa 4 thẻ).'
+    },
+    book: {
+      name: 'đọc sách', input: 'TÀI LIỆU: [ví dụ: tên cuốn sách hoặc giáo trình]', topic: 'Sách / Quản trị',
+      overview: 'mục tiêu và luận đề xuyên suốt (1–2 câu), rồi mỗi phần hoặc chương một dòng (tên, ý chính)',
+      focus: 'KHÁI NIỆM VÀ LUẬN ĐIỂM ĐÁNG CHÚ Ý: khái niệm, mô hình, nguyên tắc hành động (mỗi mục một dòng, nêu chương hoặc phần).',
+      pick: 'những ý đắt giá nhất', scope: 'Chương 2, khái niệm X; Chương 3, mô hình Y (của <tên tài liệu>)',
+      per: 'Mỗi mục chứa MỘT ý hoặc khái niệm đáng nhớ.',
+      title: 'ý chính trong một câu ngắn, tối đa 20 từ, không chỉ chép tên chương',
+      tl: 'bản chất ý tưởng của tác giả, trong 1 câu', ds: 'nguyên lý hoặc luận điểm đắt giá nhất',
+      vd: 'cách áp dụng cụ thể, rút ra từ nội dung nguồn (nguồn không nêu thì ghi: không nêu)',
+      excerpt: 'MỘT đoạn chép nguyên văn từ nguồn làm bằng chứng, khoảng 2–5 câu (60–150 từ), đủ bối cảnh để tra cứu lâu dài',
+      source: '"Tên sách, tác giả, chương/mục, trang" (lấy đúng thông tin trong nguồn)', tag: 'sách', extra: ''
+    },
+    news: {
+      name: 'báo chí', input: 'BÀI VIẾT: [ví dụ: tiêu đề bài báo, hoặc các bài về chủ đề X]', topic: 'Tin tức / Kinh tế',
+      overview: 'vấn đề chính và mục tiêu bài viết (1–2 câu), rồi mỗi phần hoặc bài một dòng (nội dung chính)',
+      focus: 'TRỌNG TÂM CẦN LƯU Ý: dữ kiện, con số, quyết định, tác động; tách rõ dữ kiện với ý kiến (mỗi ý một dòng).',
+      pick: 'những sự việc đáng ghi nhớ nhất', scope: 'bài <Tiêu đề 1>, bài <Tiêu đề 2>',
+      per: 'Mỗi bài báo tạo MỘT mục (bài dài, nhiều chủ đề thì tối đa 3 mục). Phân biệt rõ dữ kiện với ý kiến của người được trích dẫn.',
+      title: 'sự việc chính trong một câu ngắn, tối đa 20 từ',
+      tl: 'ai, làm gì, khi nào, con số then chốt (chỉ nêu dữ kiện có trong bài)', ds: 'ý nghĩa chính sách, tác động xã hội, kinh tế mà bài nêu ra',
+      vd: 'việc cần theo dõi hoặc áp dụng theo bài (bài không nói thì ghi: không nêu)',
+      excerpt: 'đoạn then chốt chép nguyên văn từ bài, khoảng 2–5 câu (60–150 từ), đủ bối cảnh để tra cứu lâu dài',
+      source: '"Tên báo, ngày đăng (dd/mm/yyyy), tên bài hoặc mục, link nếu nguồn có" (không có ngày thì ghi "không rõ ngày")', tag: 'báo chí', extra: ''
+    },
+    report: {
+      name: 'báo cáo, công văn', input: 'TÀI LIỆU: [ví dụ: tên báo cáo, công văn, kế hoạch]', topic: 'Công việc / Báo cáo quý',
+      overview: 'mục đích ban hành (1–2 câu), cơ quan hoặc người gửi và nhận, rồi mỗi phần một dòng (tên phần, nội dung chính)',
+      focus: 'TRỌNG TÂM CẦN LƯU Ý: yêu cầu, nhiệm vụ, đơn vị chịu trách nhiệm, thời hạn, số liệu, vướng mắc và kiến nghị (mỗi ý một dòng, nêu mục).',
+      pick: 'những nội dung cần nhớ hoặc phải thực hiện', scope: 'Mục I, Mục II.1 của <tên tài liệu>',
+      per: 'Mỗi mục chứa MỘT nhiệm vụ, kết luận hoặc nhóm số liệu quan trọng.',
+      title: 'nội dung chính trong một câu ngắn, tối đa 20 từ',
+      tl: 'nội dung và bối cảnh, trong 1 câu', ds: 'yêu cầu, số liệu, thời hạn, đơn vị chịu trách nhiệm (ngăn cách bằng dấu chấm phẩy)',
+      vd: 'việc cần làm hoặc theo dõi theo tài liệu (tài liệu không nêu thì ghi: không nêu)',
+      excerpt: 'đoạn then chốt chép nguyên văn từ tài liệu, khoảng 2–5 câu (60–150 từ), đủ bối cảnh để tra cứu lâu dài',
+      source: '"Loại và tên văn bản, số ký hiệu, cơ quan ban hành, ngày, mục" (thiếu thông tin nào thì bỏ, không tự điền)', tag: 'báo cáo', extra: ''
+    },
+    mixed: {
+      name: 'tổng hợp', input: 'NỘI DUNG: [ví dụ: tài liệu đính kèm, hoặc toàn bộ cuộc trao đổi ở trên]', topic: 'Kiến thức chung / Kỹ năng làm việc',
+      overview: 'mục tiêu (1–2 câu), rồi mỗi mảng nội dung hoặc chủ đề một dòng (tên, ý chính)',
+      focus: 'TRỌNG TÂM CẦN LƯU Ý: kết luận, nguyên tắc, cách làm, cảnh báo, điểm còn bỏ ngỏ (mỗi ý một dòng).',
+      pick: 'những ý đáng ghi nhớ nhất, gom theo chủ đề', scope: 'các ý A, B, C trong phần <tên chủ đề>',
+      per: 'Mỗi mục chứa MỘT ý, kết luận hoặc cách làm đáng nhớ.',
+      title: 'ý chính trong một câu ngắn, tối đa 20 từ',
+      tl: 'bản chất vấn đề, trong 1 câu', ds: 'kết luận, nguyên tắc hoặc số liệu đắt giá nhất',
+      vd: 'cách áp dụng cụ thể, rút ra từ nội dung đã cho (không nêu thì ghi: không nêu)',
+      excerpt: 'đoạn chép nguyên văn từ nội dung đã cho, khoảng 2–5 câu (60–150 từ), đủ bối cảnh để tra cứu lâu dài',
+      source: '"Tên tài liệu hoặc chủ đề trao đổi, mục, ngày nếu có"', tag: 'tổng hợp', extra: ''
+    }
+  };
+  function buildPrompt(kind, stage) {
+    const t = PROMPT_TYPES[kind];
+    if (stage === 1) return `${PROMPT_SOURCE}. Hãy khảo sát và tóm tắt toàn bộ bức tranh nội dung dưới đây để tôi chọn mục cần ghi nhớ. Nếu tôi chưa gửi nội dung, hãy yêu cầu tôi gửi, đừng tự viết.
+
+${t.input}
+
+Trả lời bằng tiếng Việt, KHÔNG dùng JSON, ngắn gọn, đúng 4 phần sau và không thêm phần nào khác:
+
+1. TỔNG QUAN VÀ CẤU TRÚC: ${t.overview}.
+2. CHUYÊN ĐỀ: đề xuất ĐÚNG MỘT tên chuyên đề dùng chung cho mọi lô, viết trên một dòng:
+   CHUYÊN ĐỀ: Chuyên đề mẹ / Chủ đề con
+   (ví dụ: "${t.topic}"). Chuyên đề mẹ chọn trong danh sách: ${PROMPT_TOPICS}; không mục nào hợp thì đề xuất tên mới. Chủ đề con ngắn gọn, không chứa dấu /.
+3. ${t.focus}
+4. DANH MỤC CHIA LÔ: chọn ${t.pick}, mỗi lô TỐI ĐA 5 mục (nội dung ngắn thì một lô là đủ). Viết đúng theo mẫu:
+   LÔ 1
+   PHẠM VI: ${t.scope}
+   LÔ 2
+   PHẠM VI: ...
+
+Quy tắc: chỉ dùng nội dung đã cung cấp, không tự thêm thông tin hay ví dụ, không bịa số trang. KHÔNG chèn ký hiệu trích dẫn kiểu [1], [2], [3].`;
+    return `${PROMPT_SOURCE}, hãy tạo ghi chú ${t.name} cho phạm vi sau.
+
+CHUYÊN ĐỀ: [dán dòng CHUYÊN ĐỀ đã thống nhất ở Bước 1, ví dụ: ${t.topic}]
+PHẠM VI: [dán dòng PHẠM VI của một lô ở Bước 1, ví dụ: ${t.scope}]
+
+ĐỊNH DẠNG TRẢ LỜI (bắt buộc)
+- Chỉ trả về MỘT khối \`\`\`json ... \`\`\` duy nhất, bên trong là một mảng JSON hợp lệ. Không lời chào, không giải thích, không viết gì ngoài khối đó (trừ chữ CÒN TIẾP nói ở cuối).
+- KHÔNG chèn ký hiệu trích dẫn kiểu [1], [2], [3] vào bất kỳ trường nào.
+- Dấu nháy kép trong nội dung viết \\" và xuống dòng viết \\n.
+
+NỘI DUNG
+- Chỉ dùng nội dung đã cung cấp, không dùng kiến thức bên ngoài, không bịa số liệu hay số trang. Không tìm thấy phạm vi này thì trả về [].
+- ${t.per} Mỗi lượt tối đa 5 mục.
+
+Mỗi mục có đúng 6 trường kiểu chuỗi:
+- "topic": giữ ĐÚNG tên ở dòng CHUYÊN ĐỀ phía trên (dạng "Chuyên đề mẹ / Chủ đề con"), giống nhau ở mọi mục và mọi lô. Chỉ khi dòng đó chưa điền: chọn chuyên đề mẹ trong danh sách: ${PROMPT_TOPICS} và một chủ đề con ngắn gọn.
+- "title": ${t.title}.
+- "takeaway": ĐÚNG 3 dòng theo khuôn, ngăn cách bằng \\n, giữ nguyên 3 nhãn viết hoa. Cả 3 dòng khoảng 80–130 từ (mỗi dòng ~20–40 từ), nêu cụ thể số liệu, điều kiện, mốc thời gian hoặc hành động nếu nguồn có; tránh câu cụt chung chung. Nguồn không đủ thì viết ngắn hơn, không tự thêm cho đủ chữ:
+    "- TỔNG QUAN: ${t.tl}"
+    "- ĐIỂM SÁNG CẦN NHỚ: ${t.ds}"
+    "- VẬN DỤNG: ${t.vd}"
+- "raw_excerpt": ${t.excerpt}.
+- "source": ${t.source}. Nguồn không ghi số trang thì ghi tên mục hoặc phần; KHÔNG ghi "[trang ?]".
+- "tags": 2–4 thẻ ngắn, chữ thường, trong một chuỗi phân tách bằng dấu phẩy, gồm "${t.tag}" và 1–3 từ khóa nội dung. Không lặp tên chuyên đề, không ghi "chưa duyệt" (app tự gắn).${t.extra}
+
+NẾU DÀI QUÁ: khi số mục vượt quá độ dài một lần trả lời, hãy dừng sau mục hoàn chỉnh gần nhất, đóng mảng JSON và khối \`\`\`, rồi ghi "CÒN TIẾP" ở dòng riêng bên ngoài khối.`;
+  }
   let helpKind = 'law', helpStage = 1;
-  // Điền sẵn danh sách chuyên đề thật của bạn vào dòng "[điền các chuyên đề của bạn, ...]" (chỉ có ở prompt Bước 2)
-  function helpPromptText(key) {
+  // Điền sẵn danh sách chuyên đề thật của bạn vào prompt
+  function helpPromptText(kind, stage) {
     const names = [...buildGroups(topicCounts()).keys()].sort((a, b) => a.localeCompare(b, 'vi'));
-    return HELP_PROMPTS[key].replace(/\[điền các chuyên đề của bạn[^\]]*\]/, names.length ? names.join(', ') : '[điền các chuyên đề của bạn, ví dụ: Kiến thức pháp luật, Sách, Tin tức]');
+    const text = buildPrompt(kind, stage);
+    return names.length ? text.replace(PROMPT_TOPICS, () => names.join(', ')) : text;
   }
   function showHelpPrompt(kind, stage) {
-    helpKind = kind;
-    helpStage = kind === 'news' ? 2 : stage;   // Báo chí chỉ có một bước
-    document.querySelectorAll('#helpSeg button').forEach(b => b.classList.toggle('primary', b.dataset.k === kind));
-    document.querySelectorAll('#helpStage button').forEach(b => {
-      b.classList.toggle('primary', Number(b.dataset.s) === helpStage);
-      if (b.dataset.s === '1') { b.disabled = kind === 'news'; b.title = kind === 'news' ? 'Báo chí chỉ cần một bước' : ''; }
-    });
-    $('helpPrompt').value = helpPromptText(helpStage === 1 ? kind + '1' : kind);
-    const has = active().length > 0;
-    $('helpNote').textContent = kind === 'news' ? 'Báo chí chỉ cần một bước: sửa dòng PHẠM VI (và CHUYÊN ĐỀ nếu muốn cố định) rồi dán vào NotebookLM.'
-      : helpStage === 1 ? 'Bước 1: sửa dòng ' + (kind === 'law' ? 'VĂN BẢN' : 'TÀI LIỆU') + ' rồi dán vào NotebookLM. Kết quả có một dòng CHUYÊN ĐỀ và danh mục chia lô, mỗi lô một dòng PHẠM VI.'
-      : (has ? 'Bước 2: danh sách chuyên đề đã lấy từ kho của bạn. Thay dòng CHUYÊN ĐỀ và PHẠM VI bằng dòng lấy từ Bước 1.' : 'Bước 2: kho còn trống nên dòng chuyên đề là ví dụ; hãy sửa theo ý bạn, và thay dòng PHẠM VI bằng dòng của một lô ở Bước 1.');
+    helpKind = kind; helpStage = stage;
+    $('pType').value = kind;
+    document.querySelectorAll('#helpStage button').forEach(b => b.classList.toggle('primary', Number(b.dataset.s) === stage));
+    $('helpPrompt').value = helpPromptText(kind, stage);
+    $('helpNote').textContent = stage === 1
+      ? 'Bước 1: sửa dòng đầu vào trong prompt sau khi dán. Kết quả có một dòng CHUYÊN ĐỀ và danh mục chia lô.'
+      : 'Bước 2: sau khi dán, thay dòng CHUYÊN ĐỀ và PHẠM VI bằng dòng lấy từ Bước 1.';
   }
-  function openHelp() {
-    $('menu').open = false;
-    showHelpPrompt(helpKind, helpStage);
-    $('helpModal').hidden = false;
-  }
-  function closeHelp() { $('helpModal').hidden = true; }
-
   function applyImport() {
     let plan, extra;
     try { extra = parseImportData($('importText').value); plan = planImport(extra.arr, $('overwrite').checked, $('fixTopic').value); } catch (e) { return previewImport(); }
@@ -3254,21 +3458,21 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
   }
 
   // ---------- Sự kiện ----------
-  $('addBtn').onclick = () => openNote();
+  $('addBtn').onclick = () => openImport();
   $('syncBtn').onclick = () => { $('menu').open = false; sync(true); };
   $('closeNote').onclick = $('cancelNote').onclick = () => closeNote(true);
   $('noteForm').onsubmit = saveNote;
   $('settingsBtn').onclick = openSettings;
   $('syncStatus').onclick = () => { if (!ghReady()) openSettings(); };
   $('exportBtn').onclick = exportJson;
-  $('importBtn').onclick = openImport;
-  $('helpBtn').onclick = openHelp;
-  $('importHelp').onclick = openHelp;
-  $('helpClose').onclick = closeHelp;
-  $('helpSeg').onclick = e => { const b = e.target.closest('button[data-k]'); if (b) showHelpPrompt(b.dataset.k, helpKind === 'news' ? 1 : helpStage); };
-  $('helpStage').onclick = e => { const b = e.target.closest('button[data-s]'); if (b && !b.disabled) showHelpPrompt(helpKind, Number(b.dataset.s)); };
-  $('helpCopy').onclick = async () => { await copyText($('helpPrompt').value); toast('Đã sao chép prompt. Dán vào NotebookLM và sửa dòng đầu vào cho đúng.'); };
-  $('helpToImport').onclick = () => { closeHelp(); openImport(); };
+  $('importBtn').onclick = () => openImport();
+  $('helpBtn').onclick = () => openImport(true);
+  $('impTabs').onclick = e => { const b = e.target.closest('button[data-tab]'); if (b) showTab(b.dataset.tab); };
+  $('pvBtn').onclick = () => showPreview($('pview').hidden);
+  $('manualAdd').onclick = () => { $('importModal').hidden = true; openNote(); };
+  $('pType').onchange = e => showHelpPrompt(e.target.value, helpStage);
+  $('helpStage').onclick = e => { const b = e.target.closest('button[data-s]'); if (b) showHelpPrompt(helpKind, Number(b.dataset.s)); };
+  $('helpCopy').onclick = async () => { await copyText($('helpPrompt').value); toast('Đã sao chép prompt. Dán vào Gemini, ChatGPT hoặc NotebookLM.'); };
   $('closeImport').onclick = () => { $('importModal').hidden = true; };
   $('pickFile').onclick = () => $('importFile').click();
   $('importFile').onchange = e => { if (e.target.files[0]) readImportFile(e.target.files[0]); e.target.value = ''; };
@@ -3285,7 +3489,7 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
     previewImport();
   };
   $('doImport').onclick = applyImport;
-  $('importPreview').addEventListener('click', async e => { if (e.target.id === 'copyCont' && contText) { await copyText(contText); toast('Đã sao chép. Dán vào NotebookLM để lấy phần còn lại.'); } });
+  $('importPreview').addEventListener('click', async e => { if (e.target.id === 'copyCont' && contText) { await copyText(contText); toast('Đã sao chép. Dán cho AI để lấy phần còn lại.'); } });
   $('statsBtn').onclick = openStats;
   $('closeStats').onclick = () => { $('statsModal').hidden = true; };
   $('reviewChip').onclick = () => { if (state.review) exitReview(); else enterReview('', state.topic === 'all' ? '' : state.topic); };
@@ -3420,15 +3624,47 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
     else if (act === 'share') openShare(id);
   };
 
+  // ---------- Nút Back của trình duyệt/điện thoại: đóng lớp đang mở (hộp thoại, trang đọc trên điện thoại) thay vì rời trang ----------
+  const PHONE = window.matchMedia('(max-width: 767px)');
+  const hide = id => () => { $(id).hidden = true; };
+  const LAYERS = {
+    detail: () => { state.detailOpen = false; applyView(); },
+    noteModal: () => closeNote(true), settingsModal: hide('settingsModal'), pwAskModal: () => $('pwAskCancel').click(),
+    lockModal: () => closeLock(), shareModal: closeShare, quickModal: closeQuick, topicModal: closeTopicMgr,
+    statsModal: hide('statsModal'), warnModal: hide('warnModal'), importModal: hide('importModal')
+  };
+  const layerOpen = id => id === 'detail' ? PHONE.matches && $('app').classList.contains('detail-open') : !$(id).hidden;
+  let layers = [], depth = 0, rewinding = false;   // depth = số mục lịch sử app đã thêm
+  function openLayers() {
+    layers = layers.filter(layerOpen);
+    Object.keys(LAYERS).forEach(id => { if (!layers.includes(id) && layerOpen(id)) { if (id === 'detail') layers.unshift(id); else layers.push(id); } });
+    return layers;
+  }
+  function syncHistory() {
+    if (rewinding) return;
+    const n = openLayers().length;
+    while (depth < n) history.pushState({ pkv: ++depth }, '');
+    if (depth > n) { const d = depth - n; depth = n; rewinding = true; history.go(-d); }
+  }
+  window.addEventListener('popstate', e => {
+    if (rewinding) { rewinding = false; return syncHistory(); }
+    depth = (e.state && e.state.pkv) || 0;
+    openLayers().slice(depth).reverse().forEach(id => LAYERS[id]());
+    syncHistory();   // hộp chưa chịu đóng (vd. bạn chọn giữ nội dung đang nhập) thì thêm lại mục lịch sử
+  });
+  if (history.state && history.state.pkv) history.replaceState(null, '');
+  const layerWatch = new MutationObserver(syncHistory);
+  Object.keys(LAYERS).forEach(id => layerWatch.observe($(id === 'detail' ? 'app' : id), { attributes: true, attributeFilter: [id === 'detail' ? 'class' : 'hidden'] }));
+  PHONE.addEventListener('change', syncHistory);
+
   document.addEventListener('keydown', e => {
     if (locked || !ready) return;
     if (e.key === 'Escape' && !$('pwAskModal').hidden) { $('pwAskCancel').click(); return; }
-    if (e.key === 'Escape' && !$('helpModal').hidden) { closeHelp(); return; }
     if (e.key === 'Escape' && !$('shareModal').hidden) { closeShare(); return; }
     if (e.key === 'Escape' && !$('quickModal').hidden) { closeQuick(); return; }
     if (e.key === 'Escape' && !$('topicModal').hidden) { closeTopicMgr(); return; }
     if (e.key === 'Escape' && !$('lockModal').hidden) { closeLock(); return; }
-    const modalOpen = !$('statsModal').hidden || !$('warnModal').hidden || !$('noteModal').hidden || !$('settingsModal').hidden || !$('importModal').hidden || !$('lockModal').hidden || !$('pwAskModal').hidden || !$('topicModal').hidden || !$('quickModal').hidden || !$('shareModal').hidden || !$('helpModal').hidden;
+    const modalOpen = !$('statsModal').hidden || !$('warnModal').hidden || !$('noteModal').hidden || !$('settingsModal').hidden || !$('importModal').hidden || !$('lockModal').hidden || !$('pwAskModal').hidden || !$('topicModal').hidden || !$('quickModal').hidden || !$('shareModal').hidden;
     if (e.key === 'Escape') {
       if (!$('statsModal').hidden) $('statsModal').hidden = true;
       else if (!$('warnModal').hidden) $('warnModal').hidden = true;
@@ -3470,7 +3706,7 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
     } else if (e.altKey && e.key.toLowerCase() === 'q') {
       e.preventDefault(); openQuick();
     } else if (e.altKey && e.key.toLowerCase() === 'n') {
-      e.preventDefault(); openNote();
+      e.preventDefault(); openImport();
     } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && (ae === document.body || ae.classList.contains('item'))) {
       const model = listModel();
       const list = model.groups ? model.visible : model.list;   // mũi tên bỏ qua các nhóm đã gập
