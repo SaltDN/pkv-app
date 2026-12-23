@@ -731,6 +731,53 @@
     .st-topic { grid-template-columns: minmax(0, 1fr); gap: 8px; }   /* quy tắc 4 cột khai báo sau nên phải ghi đè ở đây */
     .st-topic .btn { justify-self: start; }
   }
+
+  /* ---------- Điện thoại (< 768px): ngăn kéo chuyên đề, màn đọc gọn, form có nút ghim ---------- */
+  .topic-pick { display: none; }
+  .pbar2 .btn .l-short { display: none; }
+  @media (max-width: 767px) {
+    .list-head .topic-select { display: none; }
+    .topic-pick { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; margin-bottom: 8px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font-size: 15px; color: var(--text); text-align: left; overflow-wrap: anywhere; }
+    .topic-pick::after { content: "▾"; color: var(--faint); }
+    .sheet { max-height: 94dvh; }
+    #topicSheet .sheet { max-height: 80dvh; animation: sheet-up .22s ease-out; }
+    .sheet-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 8px 12px; background: none; border: 0; border-radius: 10px; font-size: 15px; text-align: left; }
+    .sheet-row.sub { padding-left: 34px; font-size: 14px; }
+    .sheet-row.on { background: var(--indigo-50); color: var(--indigo-800); font-weight: 700; }
+    .sheet-row .sd { width: 16px; flex: none; display: grid; place-items: center; }
+    .sheet-row .sd .tdot { width: 8px; height: 8px; margin: 0; }
+    .sheet-row .sl { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .sheet-row .count { color: var(--faint); font-size: 13px; }
+
+    body:has(.app.detail-open #docBar) .top { display: none; }
+    body:has(.app.detail-open) .fab { display: none; }
+    body:has(.app.detail-open #docBar) .col-detail { padding-top: calc(12px + env(safe-area-inset-top)); }
+    .doc-bar .back { min-height: 44px; font-weight: 600; color: var(--indigo-700); }
+    .m-acts { display: flex; align-items: center; gap: 8px; flex: none; }
+    .m-acts button, .m-more > summary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; min-width: 44px; padding: 6px 12px; border: 1px solid var(--indigo-200); border-radius: 10px; background: var(--indigo-50); color: var(--indigo-800); font-size: 14px; font-weight: 600; cursor: pointer; }
+    .m-acts button svg { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .m-acts .ok-btn { background: var(--emerald-700); border-color: var(--emerald-700); color: var(--on-accent); }
+    .m-more { position: relative; }
+    .m-more > summary { list-style: none; font-size: 20px; line-height: 1; }
+    .m-more > summary::-webkit-details-marker { display: none; }
+    .m-pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 10; width: 220px; max-height: 70dvh; overflow-y: auto; padding: 6px; background: var(--surface); border: 1px solid var(--card-line); border-radius: 12px; box-shadow: 0 10px 30px var(--shadow-doc), 0 4px 12px var(--shadow-doc); }
+    .m-pop button, .m-pop .focus-btn { display: flex; justify-content: flex-start; width: 100%; min-height: 44px; background: none; border-color: transparent; color: var(--text); font-weight: 500; }
+    .m-pop button:active { background: var(--indigo-50); }
+    .m-pop .danger { color: var(--red-700); }
+    .app.focus .col-detail .doc-meta, .app.focus .col-detail .doc .tags, .app.focus .col-detail .doc .src, .app.focus .col-detail .doc .att { display: none; }
+
+    #noteModal .form-actions { position: sticky; bottom: calc(-18px - env(safe-area-inset-bottom)); z-index: 4; flex-wrap: nowrap; margin: 16px -18px calc(-18px - env(safe-area-inset-bottom)); padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); }
+    #noteModal .form-actions .btn { justify-content: center; min-height: 46px; }
+    #noteModal .form-actions .btn.primary { flex: 1; }
+    body:has(#noteModal:not([hidden])) #toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+    .pbar2 .seg .btn { white-space: nowrap; padding-left: 6px; padding-right: 6px; }
+    .pbar2 .btn .l-full { display: none; }
+    .pbar2 .btn .l-short { display: inline; }
+    .pbar2 #pvBtn { flex: 1 1 100%; justify-content: center; margin-left: 0; }
+  }
+  @keyframes sheet-up { from { transform: translateY(40%); opacity: .4; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { #topicSheet .sheet { animation: none; } }
 </style>
 </head>
 <body>
@@ -794,6 +841,7 @@
   <section class="col-list">
     <div class="list-head">
       <select id="mobileTopic" class="topic-select" aria-label="Chuyên đề"></select>
+      <button type="button" id="topicPick" class="topic-pick" aria-haspopup="dialog"></button>
       <div class="topic-title" id="topicTitle"></div>
       <div class="meta">
         <button type="button" class="icon-btn" id="showTopics" title="Hiện cột chuyên đề" aria-label="Hiện cột chuyên đề"><svg viewBox="0 0 24 24"><path d="m13 17 5-5-5-5M6 17l5-5-5-5"/></svg></button>
@@ -810,6 +858,13 @@
 </main>
 
 <!-- Form thêm / sửa -->
+<div class="modal" id="topicSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="topicSheetHead">
+    <div class="sheet-head"><h3 id="topicSheetHead">Chọn chuyên đề</h3><button type="button" class="x" id="topicSheetClose" aria-label="Đóng">&times;</button></div>
+    <div id="sheetList"></div>
+  </div>
+</div>
+
 <div class="modal" id="noteModal" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="formTitleHead">
     <div class="sheet-head">
@@ -1055,8 +1110,8 @@
     </div>
     <div class="pbar2">
       <div class="seg" id="helpStage">
-        <button type="button" class="btn primary" data-s="1">Bước 1 · Khảo sát &amp; Tóm tắt</button>
-        <button type="button" class="btn" data-s="2">Bước 2 · Trích xuất JSON</button>
+        <button type="button" class="btn primary" data-s="1"><span class="l-full">Bước 1 · Khảo sát &amp; Tóm tắt</span><span class="l-short">Bước 1 · Khảo sát</span></button>
+        <button type="button" class="btn" data-s="2"><span class="l-full">Bước 2 · Trích xuất JSON</span><span class="l-short">Bước 2 · Trích xuất</span></button>
       </div>
       <button type="button" class="btn" id="pvBtn" aria-expanded="false" aria-controls="pview">Xem trước prompt ▾</button>
     </div>
@@ -1594,6 +1649,10 @@
       ? `<option value="${esc(g.name)}">${esc(g.name)} (${g.total})</option>`
       : `<optgroup label="${esc(g.name)}"><option value="${esc(g.name)}">Toàn bộ ${esc(g.name)} (${g.total})</option>${g.own ? `<option value="${esc(g.name + '/')}">Tổng quan (${g.own})</option>` : ''}${g.kids.map(k => `<option value="${esc(k.path)}">${esc(k.name)} (${k.n})</option>`).join('')}</optgroup>`).join('');
     $('mobileTopic').value = state.topic;
+    const draftView = state.tag === DRAFT_TAG && !state.review;
+    const pickName = draftView ? 'Chưa duyệt' : state.topic === 'all' ? 'Tất cả' : prettyTopic(state.topic);
+    const pickN = draftView ? draftN : state.topic === 'all' ? list.length : list.filter(n => inTopic(n, state.topic)).length;
+    $('topicPick').textContent = `${pickName} (${pickN})`;
 
     $('topicOptions').innerHTML = [...new Set([...groups.keys(), ...topics])].map(t => `<option value="${esc(t)}">`).join('');
   }
@@ -1636,6 +1695,8 @@
   // Trích dẫn dài thu gọn còn 3 dòng để phần Ý hiểu luôn nằm trọn trong màn hình.
   const expanded = new Set();
   const WIDE = window.matchMedia('(min-width: 1400px)');
+  const PHONE = window.matchMedia('(max-width: 767px)');
+  PHONE.addEventListener('change', () => { if (ready && !locked) render(); });
   WIDE.addEventListener('change', () => { if ($('detail').querySelector('.doc')) renderDetail(); });
   const isLong = s => s.length > 200 || (s.match(/\n/g) || []).length >= 2;
   function excerptHtml(n) {
@@ -2274,6 +2335,26 @@
     });
   }
 
+  // Điện thoại: thanh trên bài chỉ còn Quay lại, Duyệt (khi chưa duyệt), Sửa và menu ⋯ có chữ
+  function phoneBar(el) {
+    const acts = el.querySelector('.doc-bar .acts');
+    if (!acts) return;
+    const more = document.createElement('details');
+    more.className = 'm-more';
+    more.innerHTML = '<summary aria-label="Thêm thao tác">⋯</summary><div class="m-pop"></div>';
+    [...acts.children].forEach(b => { if (b.dataset.act !== 'edit' && b.dataset.act !== 'approve') more.lastChild.appendChild(b); });
+    acts.appendChild(more);
+    acts.className = 'm-acts';
+  }
+  function closeReading() {
+    state.detailOpen = false;
+    if (PHONE.matches && state.focus) { state.focus = false; renderDetail(); }
+    applyView();
+  }
+  document.addEventListener('click', e => {
+    document.querySelectorAll('.m-more[open]').forEach(d => { if (!d.contains(e.target) || e.target.closest('.m-pop button')) d.open = false; });
+  });
+
   function renderDetail() {
     const n = active().find(x => x.id === state.sel);
     const el = $('detail');
@@ -2287,6 +2368,7 @@
       return;
     }
     el.innerHTML = state.review ? reviewHtml(n) : detailHtml(n);
+    if (PHONE.matches && !state.review) phoneBar(el);
     if (lastDetail !== n.id) el.scrollTop = 0;
     lastDetail = n.id;
     updateBar();
@@ -2305,6 +2387,8 @@
     const map = new Map();
     list.forEach(n => { const k = mode === 'parent' ? splitTopic(n.topic).parent : splitTopic(n.topic).child; if (!map.has(k)) map.set(k, []); map.get(k).push(n); });
     const keys = [...map.keys()].sort((a, b) => a === '' ? -1 : b === '' ? 1 : a.localeCompare(b, 'vi'));   // A→Z như cột trái; Tổng quan đứng đầu
+    // Điện thoại: Hộp thư đến đứng đầu, cùng thứ tự với ngăn kéo chuyên đề và cột chuyên đề trên máy tính
+    if (mode === 'parent' && PHONE.matches) { const i = keys.findIndex(k => k.toLowerCase() === INBOX_TOPIC.toLowerCase()); if (i > 0) keys.unshift(...keys.splice(i, 1)); }
     return keys.map(k => ({ id: state.topic + '|' + k, label: k || 'Tổng quan', hue: mode === 'parent' ? k : state.topic, items: map.get(k) }));
   }
   // Tìm kiếm / lọc thẻ: mở hết các nhóm để thấy kết quả. Còn lại: theo trạng thái đã nhớ, mặc định chỉ nhóm đầu tiên mở.
@@ -3522,6 +3606,40 @@ NẾU DÀI QUÁ: khi số mục vượt quá độ dài một lần trả lời,
 
   $('searchInput').oninput = e => { leaveReview(); state.q = e.target.value; state.limit = PAGE; renderNotes(); };
   $('mobileTopic').onchange = e => { leaveReview(); state.topic = e.target.value; state.limit = PAGE; render(); };
+  function openTopicSheet() {
+    const list = active(), counts = {};
+    list.forEach(n => { counts[n.topic] = (counts[n.topic] || 0) + 1; });
+    const groups = [...buildGroups(counts).values()].sort(byViName);
+    const inbox = groups.find(g => g.name.toLowerCase() === INBOX_TOPIC.toLowerCase());
+    const plain = !state.review && state.tag !== DRAFT_TAG;
+    const row = (attr, dot, label, n, on, sub) => `<button type="button" class="sheet-row${sub ? ' sub' : ''}${on ? ' on' : ''}" ${attr}${on ? ' aria-current="true"' : ''}><span class="sd">${dot}</span><span class="sl">${esc(label)}</span><span class="count">${n}</span></button>`;
+    const topicRow = (value, dot, label, n, sub) => row(`data-topic="${esc(value)}"`, dot, label, n, plain && state.topic === value, sub);
+    const group = g => topicRow(g.name, topicDot(g.name), g.name, g.total) + (g.kids.length
+      ? (g.own ? topicRow(g.name + '/', topicDot(g.name, true), 'Tổng quan', g.own, true) : '') + g.kids.sort(byViName).map(k => topicRow(k.path, topicDot(g.name, true), k.name, k.n, true)).join('')
+      : '');
+    const draftN = list.filter(n => !isApproved(n)).length, dueN = dueList().length;
+    $('sheetList').innerHTML = topicRow('all', '', 'Tất cả', list.length)
+      + (draftN ? row('data-action="draft"', '⏳', 'Chưa duyệt', draftN, !state.review && state.tag === DRAFT_TAG) : '')
+      + (inbox ? group(inbox) : '')
+      + (dueN ? row('data-action="review"', '🔁', 'Đến hạn', dueN, state.review) : '')
+      + groups.filter(g => g !== inbox).map(group).join('');
+    $('topicSheet').hidden = false;
+  }
+  const closeTopicSheet = () => { $('topicSheet').hidden = true; };
+  const pickTopic = t => { leaveReview(); state.topic = t; if (state.tag === DRAFT_TAG) state.tag = ''; state.limit = PAGE; render(); };
+  $('topicPick').onclick = openTopicSheet;
+  $('topicSheetClose').onclick = closeTopicSheet;
+  $('topicSheet').onclick = e => { if (e.target.id === 'topicSheet') closeTopicSheet(); };
+  $('sheetList').onclick = e => {
+    const b = e.target.closest('.sheet-row');
+    if (!b) return;
+    closeTopicSheet();
+    if (b.dataset.action === 'draft') startDrafts();
+    else if (b.dataset.action === 'review') { if (!state.review) enterReview(); }
+    else pickTopic(b.dataset.topic);
+    $('topicPick').closest('.col-list').scrollTop = 0;
+  };
+
   $('topicList').onclick = e => {
     const a = e.target.closest('[data-action]');
     if (a) {
@@ -3539,7 +3657,7 @@ NẾU DÀI QUÁ: khi số mục vượt quá độ dài một lần trả lời,
       return;
     }
     const b = e.target.closest('[data-topic]');
-    if (b) { leaveReview(); state.topic = b.dataset.topic; if (state.tag === DRAFT_TAG) state.tag = ''; state.limit = PAGE; render(); }
+    if (b) pickTopic(b.dataset.topic);
   };
   $('tagChip').onclick = () => { leaveReview(); state.tag = ''; state.limit = PAGE; renderNotes(); };
   $('hideTopics').onclick = $('showTopics').onclick = toggleTopics;
@@ -3594,7 +3712,7 @@ NẾU DÀI QUÁ: khi số mục vượt quá độ dài một lần trả lời,
     const b = e.target.closest('[data-act]');
     if (!b) return;
     const act = b.dataset.act;
-    if (act === 'back') { state.detailOpen = false; return applyView(); }
+    if (act === 'back') return closeReading();
     if (act === 'greet-review') return enterReview();
     if (act === 'greet-draft') return startDrafts();
     if (act === 'flip') return flipCard();
@@ -3625,10 +3743,10 @@ NẾU DÀI QUÁ: khi số mục vượt quá độ dài một lần trả lời,
   };
 
   // ---------- Nút Back của trình duyệt/điện thoại: đóng lớp đang mở (hộp thoại, trang đọc trên điện thoại) thay vì rời trang ----------
-  const PHONE = window.matchMedia('(max-width: 767px)');
   const hide = id => () => { $(id).hidden = true; };
   const LAYERS = {
-    detail: () => { state.detailOpen = false; applyView(); },
+    detail: () => { closeReading(); },
+    topicSheet: () => closeTopicSheet(),
     noteModal: () => closeNote(true), settingsModal: hide('settingsModal'), pwAskModal: () => $('pwAskCancel').click(),
     lockModal: () => closeLock(), shareModal: closeShare, quickModal: closeQuick, topicModal: closeTopicMgr,
     statsModal: hide('statsModal'), warnModal: hide('warnModal'), importModal: hide('importModal')
@@ -3659,12 +3777,13 @@ NẾU DÀI QUÁ: khi số mục vượt quá độ dài một lần trả lời,
 
   document.addEventListener('keydown', e => {
     if (locked || !ready) return;
+    if (e.key === 'Escape' && !$('topicSheet').hidden) { closeTopicSheet(); return; }
     if (e.key === 'Escape' && !$('pwAskModal').hidden) { $('pwAskCancel').click(); return; }
     if (e.key === 'Escape' && !$('shareModal').hidden) { closeShare(); return; }
     if (e.key === 'Escape' && !$('quickModal').hidden) { closeQuick(); return; }
     if (e.key === 'Escape' && !$('topicModal').hidden) { closeTopicMgr(); return; }
     if (e.key === 'Escape' && !$('lockModal').hidden) { closeLock(); return; }
-    const modalOpen = !$('statsModal').hidden || !$('warnModal').hidden || !$('noteModal').hidden || !$('settingsModal').hidden || !$('importModal').hidden || !$('lockModal').hidden || !$('pwAskModal').hidden || !$('topicModal').hidden || !$('quickModal').hidden || !$('shareModal').hidden;
+    const modalOpen = !$('topicSheet').hidden || !$('statsModal').hidden || !$('warnModal').hidden || !$('noteModal').hidden || !$('settingsModal').hidden || !$('importModal').hidden || !$('lockModal').hidden || !$('pwAskModal').hidden || !$('topicModal').hidden || !$('quickModal').hidden || !$('shareModal').hidden;
     if (e.key === 'Escape') {
       if (!$('statsModal').hidden) $('statsModal').hidden = true;
       else if (!$('warnModal').hidden) $('warnModal').hidden = true;
