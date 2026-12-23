@@ -806,7 +806,6 @@
         <button id="helpBtn"><span class="mi "><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span>Prompt &amp; Hướng dẫn</span></button>
         <hr>
         <div class="menu-label">Dữ liệu</div>
-        <button id="importBtn"><span class="mi sky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span><span>Nhập ghi chú</span></button>
         <button id="exportBtn"><span class="mi sky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></span><span>Xuất sao lưu (JSON)</span></button>
         <button id="topicMgrBtn"><span class="mi sky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></svg></span><span>Quản lý chuyên đề</span></button>
         <hr>
@@ -1535,7 +1534,8 @@
 
   // JSON bị escape hai lần để lại hai ký tự "\n" trong chữ. Chỉ đổi khi ngay sau nó là một dòng mới rõ ràng
   // (gạch đầu dòng, số thứ tự, nhãn viết hoa) để không phá ghi chú đang nói về chính ký hiệu "\n".
-  const fixBreaks = s => String(s || '').replace(/(?:\\r)?\\n(?=[ \t]*(?:\\[rn]|\r?\n|[-•*]\s|\d{1,2}[.)]\s|[A-ZÀ-Ỹ][A-ZÀ-Ỹ0-9 ]{2,30}:))/g, '\n');
+  const fixBreaks = s => String(s || '').replace(/(?:\\r)?\\n(?=[ \t]*(?:\\[rn]|\r?\n|[-•*](?:\s|[A-ZÀ-Ỹ]{2})|\d{1,2}[.)]\s|[A-ZÀ-Ỹ][A-ZÀ-Ỹ0-9 ]{2,30}:))/g, '\n')
+    .replace(/^([-•*])(?=\p{Lu}{2})/gmu, '$1 ');   // "-TỔNG QUAN" viết sát -> "- TỔNG QUAN"
 
   function normalizeNote(r) {
     const now = new Date().toISOString();
@@ -3390,6 +3390,7 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
   // Prompt dựng từ bảng theo loại nội dung; khung chung (định dạng JSON, 6 trường, CÒN TIẾP) chỉ viết một lần.
   const PROMPT_SOURCE = 'Chỉ dựa vào tài liệu / nội dung tôi cung cấp (tệp đính kèm, văn bản dán vào, nguồn trong notebook hoặc phần trao đổi ở trên)';
   const PROMPT_TOPICS = '[điền các chuyên đề của bạn, ví dụ: Kiến thức pháp luật, Sách, Tin tức]';
+  const PROMPT_APPLY = 'việc cần theo dõi, bài học kinh nghiệm, điểm cần tham mưu, kiến nghị hoặc chỉ đạo liên quan. Tài liệu không nêu trực tiếp thì rút ra ý nghĩa theo dõi từ bối cảnh văn bản và mở đầu ý đó bằng "(Gợi ý)"; không bịa việc, thời hạn hay chỉ đạo; chỉ ghi "không nêu" khi không rút ra được gì';
   const PROMPT_TYPES = {
     law: {
       name: 'pháp luật', input: 'VĂN BẢN: [ví dụ: Luật Bảo vệ bí mật nhà nước 2018]', topic: 'Kiến thức pháp luật / Bí mật nhà nước',
@@ -3398,10 +3399,10 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
       pick: 'những điều đáng ghi nhớ nhất, theo thứ tự trong văn bản', scope: 'Điều 5, Điều 6, Điều 7 của <tên văn bản>',
       per: 'Mỗi mục ứng với MỘT điều (hoặc một khoản quan trọng nếu điều quá dài).',
       title: 'dạng "Điều X – Tên điều" (hoặc "Điều X khoản Y – ..."), tối đa 20 từ',
-      tl: 'mục đích và phạm vi của điều luật, trong 1 câu',
+      tl: '2–3 câu: mục đích, phạm vi, đối tượng áp dụng và quy định chính của điều luật',
       ds: 'hành vi bị cấm, điều kiện bắt buộc, thẩm quyền, mốc thời hạn then chốt (ngăn cách bằng dấu chấm phẩy)',
       vd: 'việc người thực thi phải làm hoặc tránh, kèm ngoại lệ, chế tài nếu nguồn có nêu',
-      excerpt: 'trích NGUYÊN VĂN khoản then chốt nhất, khoảng 2–5 câu (60–150 từ), đủ bối cảnh để tra cứu lâu dài (khoản đó ngắn hơn thì chép trọn khoản, không chép thêm cho đủ chữ), đúng từng chữ từ chính văn bản luật, không tóm tắt, không chép lời bình luận. Không có toàn văn thì ghi đúng "[không có nguyên văn trong nguồn]"',
+      excerpt: 'trích NGUYÊN VĂN khoản then chốt nhất, khoảng 100–300 từ, đủ bối cảnh để tra cứu lâu dài (điều, khoản ngắn hơn thì chép trọn, không chép thêm cho đủ chữ), đúng từng chữ từ chính văn bản luật, không tóm tắt, không chép lời bình luận. Không có toàn văn thì ghi đúng "[không có nguyên văn trong nguồn]"',
       source: '"Tên văn bản, số hiệu, Điều X, khoản Y, năm ban hành"', tag: 'pháp luật',
       extra: ' Nếu nguồn không cho biết văn bản còn hiệu lực hay không, thêm "cần kiểm tra hiệu lực"; nếu thiếu nguyên văn, thêm "thiếu nguyên văn" (tính trong tối đa 4 thẻ).'
     },
@@ -3412,9 +3413,9 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
       pick: 'những ý đắt giá nhất', scope: 'Chương 2, khái niệm X; Chương 3, mô hình Y (của <tên tài liệu>)',
       per: 'Mỗi mục chứa MỘT ý hoặc khái niệm đáng nhớ.',
       title: 'ý chính trong một câu ngắn, tối đa 20 từ, không chỉ chép tên chương',
-      tl: 'bản chất ý tưởng của tác giả, trong 1 câu', ds: 'nguyên lý hoặc luận điểm đắt giá nhất',
+      tl: '2–3 câu: bối cảnh, bản chất ý tưởng và kết luận của tác giả', ds: 'nguyên lý hoặc luận điểm đắt giá nhất',
       vd: 'cách áp dụng cụ thể, rút ra từ nội dung nguồn (nguồn không nêu thì ghi: không nêu)',
-      excerpt: 'MỘT đoạn chép nguyên văn từ nguồn làm bằng chứng, khoảng 2–5 câu (60–150 từ), đủ bối cảnh để tra cứu lâu dài',
+      excerpt: 'MỘT đoạn chép nguyên văn từ nguồn làm bằng chứng, khoảng 100–300 từ, gồm số liệu và nhận định chính, không cắt còn 1–2 câu (nguồn ngắn hơn thì chép trọn đoạn)',
       source: '"Tên sách, tác giả, chương/mục, trang" (lấy đúng thông tin trong nguồn)', tag: 'sách', extra: ''
     },
     news: {
@@ -3424,21 +3425,22 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
       pick: 'những sự việc đáng ghi nhớ nhất', scope: 'bài <Tiêu đề 1>, bài <Tiêu đề 2>',
       per: 'Mỗi bài báo tạo MỘT mục (bài dài, nhiều chủ đề thì tối đa 3 mục). Phân biệt rõ dữ kiện với ý kiến của người được trích dẫn.',
       title: 'sự việc chính trong một câu ngắn, tối đa 20 từ',
-      tl: 'ai, làm gì, khi nào, con số then chốt (chỉ nêu dữ kiện có trong bài)', ds: 'ý nghĩa chính sách, tác động xã hội, kinh tế mà bài nêu ra',
+      tl: '2–3 câu: ai, làm gì, khi nào, bối cảnh và đánh giá chính của bài (chỉ nêu dữ kiện có trong bài)', ds: 'ý nghĩa chính sách, tác động xã hội, kinh tế mà bài nêu ra',
       vd: 'việc cần theo dõi hoặc áp dụng theo bài (bài không nói thì ghi: không nêu)',
-      excerpt: 'đoạn then chốt chép nguyên văn từ bài, khoảng 2–5 câu (60–150 từ), đủ bối cảnh để tra cứu lâu dài',
+      excerpt: 'đoạn then chốt chép nguyên văn từ bài, khoảng 100–300 từ, gồm số liệu và nhận định chính, không cắt còn 1–2 câu (nguồn ngắn hơn thì chép trọn đoạn)',
       source: '"Tên báo, ngày đăng (dd/mm/yyyy), tên bài hoặc mục, link nếu nguồn có" (không có ngày thì ghi "không rõ ngày")', tag: 'báo chí', extra: ''
     },
     report: {
       name: 'báo cáo, công văn', input: 'TÀI LIỆU: [ví dụ: tên báo cáo, công văn, kế hoạch]', topic: 'Công việc / Báo cáo quý',
       overview: 'mục đích ban hành (1–2 câu), cơ quan hoặc người gửi và nhận, rồi mỗi phần một dòng (tên phần, nội dung chính)',
       focus: 'TRỌNG TÂM CẦN LƯU Ý: yêu cầu, nhiệm vụ, đơn vị chịu trách nhiệm, thời hạn, số liệu, vướng mắc và kiến nghị (mỗi ý một dòng, nêu mục).',
-      pick: 'những nội dung cần nhớ hoặc phải thực hiện', scope: 'Mục I, Mục II.1 của <tên tài liệu>',
-      per: 'Mỗi mục chứa MỘT nhiệm vụ, kết luận hoặc nhóm số liệu quan trọng.',
+      pick: 'những nội dung cần nhớ hoặc phải thực hiện (gom ý liên quan thành một mục)', scope: 'Mục I, Mục II.1 của <tên tài liệu>',
+      per: 'Gom các ý và số liệu liên quan (cùng một nhiệm vụ, lĩnh vực hoặc kết luận) thành MỘT mục có chiều sâu.',
       title: 'nội dung chính trong một câu ngắn, tối đa 20 từ',
-      tl: 'nội dung và bối cảnh, trong 1 câu', ds: 'yêu cầu, số liệu, thời hạn, đơn vị chịu trách nhiệm (ngăn cách bằng dấu chấm phẩy)',
-      vd: 'việc cần làm hoặc theo dõi theo tài liệu (tài liệu không nêu thì ghi: không nêu)',
-      excerpt: 'đoạn then chốt chép nguyên văn từ tài liệu, khoảng 2–5 câu (60–150 từ), đủ bối cảnh để tra cứu lâu dài',
+      tl: '2–3 câu: bối cảnh, mục đích của văn bản hoặc báo cáo và đánh giá, kết luận chính (không chỉ lặp lại tiêu đề)',
+      ds: 'liệt kê đầy đủ số liệu then chốt, tỷ lệ %, tên và số hiệu văn bản dẫn chiếu, kết quả nổi bật, mốc thời gian, đơn vị chịu trách nhiệm (ngăn cách bằng dấu chấm phẩy)',
+      vd: PROMPT_APPLY,
+      excerpt: 'đoạn then chốt chép nguyên văn từ tài liệu, khoảng 100–300 từ, gồm số liệu và nhận định chính, không cắt còn 1–2 câu (nguồn ngắn hơn thì chép trọn đoạn)',
       source: '"Loại và tên văn bản, số ký hiệu, cơ quan ban hành, ngày, mục" (thiếu thông tin nào thì bỏ, không tự điền)', tag: 'báo cáo', extra: ''
     },
     mixed: {
@@ -3446,11 +3448,12 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
       overview: 'mục tiêu (1–2 câu), rồi mỗi mảng nội dung hoặc chủ đề một dòng (tên, ý chính)',
       focus: 'TRỌNG TÂM CẦN LƯU Ý: kết luận, nguyên tắc, cách làm, cảnh báo, điểm còn bỏ ngỏ (mỗi ý một dòng).',
       pick: 'những ý đáng ghi nhớ nhất, gom theo chủ đề', scope: 'các ý A, B, C trong phần <tên chủ đề>',
-      per: 'Mỗi mục chứa MỘT ý, kết luận hoặc cách làm đáng nhớ.',
+      per: 'Gom các ý và số liệu cùng chủ đề thành MỘT mục có chiều sâu.',
       title: 'ý chính trong một câu ngắn, tối đa 20 từ',
-      tl: 'bản chất vấn đề, trong 1 câu', ds: 'kết luận, nguyên tắc hoặc số liệu đắt giá nhất',
-      vd: 'cách áp dụng cụ thể, rút ra từ nội dung đã cho (không nêu thì ghi: không nêu)',
-      excerpt: 'đoạn chép nguyên văn từ nội dung đã cho, khoảng 2–5 câu (60–150 từ), đủ bối cảnh để tra cứu lâu dài',
+      tl: '2–3 câu: bối cảnh, mục đích và đánh giá, kết luận chính (không chỉ lặp lại tiêu đề)',
+      ds: 'liệt kê đầy đủ số liệu then chốt, tỷ lệ %, tên và số hiệu văn bản dẫn chiếu, kết luận, nguyên tắc, kết quả nổi bật, mốc thời gian (ngăn cách bằng dấu chấm phẩy)',
+      vd: PROMPT_APPLY,
+      excerpt: 'đoạn chép nguyên văn từ nội dung đã cho, khoảng 100–300 từ, gồm số liệu và nhận định chính, không cắt còn 1–2 câu (nguồn ngắn hơn thì chép trọn đoạn)',
       source: '"Tên tài liệu hoặc chủ đề trao đổi, mục, ngày nếu có"', tag: 'tổng hợp', extra: ''
     }
   };
@@ -3486,12 +3489,12 @@ PHẠM VI: [dán dòng PHẠM VI của một lô ở Bước 1, ví dụ: ${t.sc
 
 NỘI DUNG
 - Chỉ dùng nội dung đã cung cấp, không dùng kiến thức bên ngoài, không bịa số liệu hay số trang. Không tìm thấy phạm vi này thì trả về [].
-- ${t.per} Mỗi lượt tối đa 5 mục.
+- ${t.per} Không xé vụn một câu hay một số liệu thành mục riêng. Mỗi lượt tối đa 5 mục.
 
 Mỗi mục có đúng 6 trường kiểu chuỗi:
 - "topic": giữ ĐÚNG tên ở dòng CHUYÊN ĐỀ phía trên (dạng "Chuyên đề mẹ / Chủ đề con"), giống nhau ở mọi mục và mọi lô. Chỉ khi dòng đó chưa điền: chọn chuyên đề mẹ trong danh sách: ${PROMPT_TOPICS} và một chủ đề con ngắn gọn.
 - "title": ${t.title}.
-- "takeaway": ĐÚNG 3 dòng theo khuôn, ngăn cách bằng \\n, giữ nguyên 3 nhãn viết hoa. Cả 3 dòng khoảng 80–130 từ (mỗi dòng ~20–40 từ), nêu cụ thể số liệu, điều kiện, mốc thời gian hoặc hành động nếu nguồn có; tránh câu cụt chung chung. Nguồn không đủ thì viết ngắn hơn, không tự thêm cho đủ chữ:
+- "takeaway": ĐÚNG 3 dòng theo khuôn, ngăn cách bằng \\n, giữ nguyên 3 nhãn viết hoa. Cả 3 dòng khoảng 150–250 từ, đủ chiều sâu để đọc lại sau nhiều tháng vẫn hiểu; mỗi nhãn chỉ một dòng (nhiều ý thì ngăn bằng dấu chấm phẩy, không xuống dòng thêm). Nguồn không đủ thì viết ngắn hơn, không tự thêm cho đủ chữ:
     "- TỔNG QUAN: ${t.tl}"
     "- ĐIỂM SÁNG CẦN NHỚ: ${t.ds}"
     "- VẬN DỤNG: ${t.vd}"
@@ -3549,7 +3552,6 @@ NẾU DÀI QUÁ: khi số mục vượt quá độ dài một lần trả lời,
   $('settingsBtn').onclick = openSettings;
   $('syncStatus').onclick = () => { if (!ghReady()) openSettings(); };
   $('exportBtn').onclick = exportJson;
-  $('importBtn').onclick = () => openImport();
   $('helpBtn').onclick = () => openImport(true);
   $('impTabs').onclick = e => { const b = e.target.closest('button[data-tab]'); if (b) showTab(b.dataset.tab); };
   $('pvBtn').onclick = () => showPreview($('pview').hidden);
