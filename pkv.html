@@ -13,9 +13,101 @@
 <style>
   :root {
     color-scheme: light;
-    --bg: #f5f6f8; --surface: #ffffff; --text: #1f2937; --muted: #6b7280; --faint: #9ca3af;
+    --bg: #f5f6f8; --surface: #ffffff; --text: #1f2937; --muted: #4b5563; --faint: #64748b;
     --border: #e5e7eb; --accent: #4f46e5; --accent-hover: #4338ca; --accent-soft: #f3f4ff;
     --soft: #f3f4f6; --sel: #ffffff; --panel: #f8fafc; --hover: #eef1f5; --body: #475569; --danger: #dc2626; --ok: #059669; --warn: #d97706;
+    /* Vai trò */
+    --on-accent: #ffffff; --core-bg: #e8f6ec; --quote-bg: #e8f2fd; --quote-bar: #60a5fa;
+    /* Ba cột: cột chuyên đề chàm đậm, cột danh sách xanh chàm nhạt, cột đọc xám sáng */
+    --side-bg: #1e1b4b; --side-text: #e0e7ff; --side-faint: #a5b4fc; --side-hover: #312e81; --side-on: #4f46e5;
+    --list-bg: #e6e9f8; --list-line: #a5b4fc; --list-head: #3730a3; --list-head-text: #e0e7ff; --card-line: #c3cbe0; --read-bg: #f1f3f9; --ink: #111827;
+    --btn-bg: var(--surface); --btn-border: #e2e8f0; --btn-border-hover: #cbd5e1; --btn-text: #334155; --btn-hover: #f1f5f9;
+    /* Màu chuyên đề: đậm (chữ, viền, chấm) và nền nhạt */
+    --hue-amber: #92400e; --hue-amber-bg: #fffbeb;
+    --hue-blue: #1d4ed8; --hue-blue-bg: #eff6ff;
+    --hue-red: #b91c1c; --hue-red-bg: #fef2f2;
+    --hue-green: #047857; --hue-green-bg: #ecfdf5;
+    --hue-violet: #5b21b6; --hue-violet-bg: #f5f3ff;
+    --hue-pink: #be185d; --hue-pink-bg: #fdf2f8;
+    --hue-cyan: #0e7490; --hue-cyan-bg: #ecfeff;
+    --hue-orange: #c2410c; --hue-orange-bg: #fff7ed;
+    --hue-slate: #475569; --hue-slate-bg: #f1f5f9;
+    /* Bảng màu nền: muốn làm giao diện tối thì định nghĩa lại các biến trong khối này */
+    --amber-100: #fef3c7;
+    --amber-200: #fde68a;
+    --amber-300: #fcd34d;
+    --amber-50: #fffbeb;
+    --amber-700: #b45309;
+    --amber-800: #92400e;
+    --black: #000;
+    --blue-600: #2563eb;
+    --emerald-100: #d1fae5;
+    --emerald-200: #a7f3d0;
+    --emerald-300: #6ee7b7;
+    --emerald-50: #ecfdf5;
+    --emerald-600: #059669;
+    --emerald-700: #047857;
+    --emerald-800: #065f46;
+    --emerald-900: #03543f;
+    --emerald-soft: #def7ec;
+    --emerald-soft-border: #bcf0da;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #cbd0d8;
+    --gray-400: #9ca3af;
+    --gray-50: #f9fafb;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-chip: #e8ecf1;
+    --green-100: #dcfce7;
+    --green-700: #15803d;
+    --heat-0: #eceff4;
+    --indigo-100: #e0e7ff;
+    --indigo-200: #c7d2fe;
+    --indigo-25: #f8faff;
+    --indigo-300: #a5b4fc;
+    --indigo-50: #eef2ff;
+    --indigo-500: #6366f1;
+    --indigo-600: #4f46e5;
+    --indigo-700: #4338ca;
+    --indigo-800: #3730a3;
+    --indigo-900: #312e81;
+    --indigo-muted: #dbe0ee;
+    --orange-200: #fed7aa;
+    --orange-600: #ea580c;
+    --orange-800: #9a3412;
+    --red-100: #fee2e2;
+    --red-200: #fecaca;
+    --red-50: #fef2f2;
+    --red-700: #b91c1c;
+    --red-800: #991b1b;
+    --scrim: rgba(15,23,42,.5);
+    --shadow-1: rgba(15,23,42,.08);
+    --shadow-2: rgba(15,23,42,.10);
+    --shadow-3: rgba(15,23,42,.16);
+    --shadow-doc: rgba(0,0,0,.05);
+    --shadow-fab: rgba(79,70,229,.4);
+    --shadow-toast: rgba(0,0,0,.3);
+    --sky-100: #e0f2fe;
+    --sky-200: #bae6fd;
+    --sky-300: #7dd3fc;
+    --sky-700: #0369a1;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-300: #cbd5e1;
+    --slate-400: #94a3b8;
+    --slate-500: #64748b;
+    --slate-800: #1e293b;
+    --violet-100: #ede9fe;
+    --violet-200: #ddd6fe;
+    --violet-50: #f5f3ff;
+    --violet-800: #5b21b6;
+    --violet-900: #4c1d95;
+    --green-200: #bbf7d0;
+    --yellow-100: #fef9c3;
+    --yellow-200: #fef08a;
+    --yellow-300: #fde047;
+    --yellow-800: #854d0e;
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; }
@@ -36,7 +128,7 @@
     display: flex; align-items: center; gap: 16px;
   }
   .brand { display: flex; align-items: center; gap: 10px; flex: none; }
-  .logo { width: 34px; height: 34px; border-radius: 10px; background: #eef2ff; border: 1px solid #c7d2fe; color: #4338ca; display: grid; place-items: center; flex: none; }
+  .logo { width: 34px; height: 34px; border-radius: 10px; background: var(--indigo-50); border: 1px solid var(--indigo-200); color: var(--indigo-700); display: grid; place-items: center; flex: none; }
   .logo svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .brand h1 { margin: 0; font-size: 15px; font-weight: 700; white-space: nowrap; }
   .search { position: relative; flex: 1; max-width: 560px; margin: 0 auto 0 8px; }
@@ -52,25 +144,24 @@
     display: inline-flex; align-items: center; gap: 6px; font-weight: 500; font-size: 14px; white-space: nowrap;
   }
   .btn:hover { background: var(--soft); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .btn.primary:hover { background: var(--accent-hover); }
   .btn:disabled { opacity: .55; cursor: default; }
   .btn:disabled:hover { background: var(--surface); }
   .btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   /* Bảng màu ngữ nghĩa cho thanh trên: Thu thập (chàm đậm, nút chính) · Ghi nhanh (hổ phách) · Thống kê (xanh trời) · Đồng bộ (xanh lá; vàng khi có việc chờ, đỏ khi lỗi) */
-  #quickBtn { background: #fef3c7; border-color: #fde68a; color: #92400e; }
-  #quickBtn:hover { background: #fde68a; }
-  #statsBtn { background: #e0f2fe; border-color: #bae6fd; color: #0369a1; }
-  #statsBtn:hover { background: #bae6fd; }
-  #syncTopBtn { background: #dcfce7; border-color: #bbf7d0; color: #15803d; }
-  #syncTopBtn:hover { background: #bbf7d0; }
+  #quickBtn { background: var(--amber-100); border-color: var(--amber-200); color: var(--amber-800); }
+  #quickBtn:hover { background: var(--amber-200); }
+  #statsBtn, #syncTopBtn { background: var(--btn-bg); border-color: var(--btn-border); color: var(--btn-text); }
+  #statsBtn:hover { background: var(--sky-100); border-color: var(--sky-200); color: var(--sky-700); }
+  #syncTopBtn:hover { background: var(--green-100); border-color: var(--green-200); color: var(--green-700); }
 
   .menu { position: relative; }
   .menu > summary { list-style: none; }
   .menu > summary::-webkit-details-marker { display: none; }
   .menu-pop {
     position: absolute; right: 0; top: calc(100% + 6px); width: 264px; background: var(--surface);
-    border: 1px solid var(--border); border-radius: 14px; padding: 6px; box-shadow: 0 12px 32px rgba(15,23,42,.16);
+    border: 1px solid var(--border); border-radius: 14px; padding: 6px; box-shadow: 0 12px 32px var(--shadow-3);
     max-height: calc(100vh - 76px); overflow-y: auto;
   }
   .menu-pop > button, .menu-pop .mk > summary {
@@ -80,20 +171,20 @@
   .menu-pop > button:hover, .menu-pop .mk > summary:hover { background: var(--accent-soft); }
   .menu-pop .mk > summary::-webkit-details-marker { display: none; }
   /* Biểu tượng nằm trong ô vuông bo góc, màu theo nhóm như thanh trên */
-  .mi { width: 26px; height: 26px; border-radius: 8px; flex: none; display: grid; place-items: center; background: #eef2ff; color: #4338ca; }
+  .mi { width: 26px; height: 26px; border-radius: 8px; flex: none; display: grid; place-items: center; background: var(--indigo-50); color: var(--indigo-700); }
   .mi svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .mi.sky { background: #e0f2fe; color: #0369a1; }
-  .mi.amber { background: #fef3c7; color: #92400e; }
-  .mi.green { background: #dcfce7; color: #15803d; }
-  .mi.red { background: #fee2e2; color: #991b1b; }
+  .mi.sky { background: var(--sky-100); color: var(--sky-700); }
+  .mi.amber { background: var(--amber-100); color: var(--amber-800); }
+  .mi.green { background: var(--green-100); color: var(--green-700); }
+  .mi.red { background: var(--red-100); color: var(--red-800); }
   .mi.gray { background: var(--soft); color: var(--muted); }
-  .menu-pop .danger { color: #991b1b; }
-  .menu-pop .danger:hover { background: #fef2f2; }
+  .menu-pop .danger { color: var(--red-800); }
+  .menu-pop .danger:hover { background: var(--red-50); }
   .menu-pop hr { border: 0; border-top: 1px solid var(--border); margin: 5px 4px; }
   .menu-label { padding: 4px 8px 2px; font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
   #syncStatus { margin: 2px 4px 4px; padding: 4px 8px; border-radius: 8px; font-size: 12px; color: var(--muted); background: var(--soft); display: flex; align-items: center; gap: 6px; }
   #syncStatus::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
-  #syncStatus.ok { color: #047857; background: #ecfdf5; } #syncStatus.warn { color: #92400e; background: #fffbeb; } #syncStatus.err { color: #991b1b; background: #fef2f2; }
+  #syncStatus.ok { color: var(--emerald-700); background: var(--emerald-50); } #syncStatus.warn { color: var(--amber-800); background: var(--amber-50); } #syncStatus.err { color: var(--red-800); background: var(--red-50); }
   #syncStatus.link { cursor: pointer; text-decoration: underline; }
   .keys { display: grid; grid-template-columns: auto 1fr; gap: 5px 10px; align-items: center; padding: 4px 8px 6px 44px; font-size: 12px; color: var(--muted); }
   .keys kbd { justify-self: start; white-space: nowrap; }
@@ -103,9 +194,9 @@
   /* ---------- Bố cục 3 cột: trang cố định, từng cột cuộn riêng ---------- */
   .app { flex: 1; min-height: 0; display: grid; grid-template-columns: 292px 350px minmax(0, 1fr); }
   .col-topics, .col-list, .col-detail { min-height: 0; overflow-y: auto; }
-  .col-topics { padding: 14px 10px; background: #f1f5f9; border-right: 1px solid var(--border); }
-  .col-list { background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; }
-  .col-detail { background: var(--panel); padding: 24px 28px 48px; }
+  .col-topics { padding: 14px 10px; background: var(--side-bg); color: var(--side-text); border-right: 1px solid var(--side-bg); }
+  .col-list { background: var(--list-bg); border-right: 2px solid var(--list-line); display: flex; flex-direction: column; }
+  .col-detail { background: var(--read-bg); padding: 24px 28px 48px; }
 
   /* Thu/phóng cột (chỉ khi đủ rộng cho bố cục nhiều cột) */
   @media (min-width: 1100px) {
@@ -124,11 +215,11 @@
   .topics-head { display: flex; align-items: center; justify-content: space-between; margin: 0 4px 8px 0; }
 
   /* Thanh cuộn mỏng */
-  * { scrollbar-width: thin; scrollbar-color: #cbd0d8 transparent; }
+  * { scrollbar-width: thin; scrollbar-color: var(--gray-300) transparent; }
   ::-webkit-scrollbar { width: 8px; height: 8px; }
   ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: #cbd0d8; border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
-  ::-webkit-scrollbar-thumb:hover { background: #9ca3af; background-clip: content-box; }
+  ::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gray-400); background-clip: content-box; }
 
   .col-topics h2 { margin: 2px 10px 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
   .topic-btn {
@@ -136,7 +227,7 @@
     display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--muted);
   }
   .topic-btn:hover { background: var(--hover); }
-  .topic-btn.on { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(15,23,42,.08); }
+  .topic-btn.on { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px var(--shadow-1); }
   .topic-btn span:first-child { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; line-height: 1.3; }
   .topic-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .count { font-size: 12px; color: var(--faint); font-weight: 400; }
@@ -169,99 +260,99 @@
   .kid-chip.off { color: var(--faint); cursor: default; }
   .st-topic.plain { grid-template-columns: 1fr; }
   .kid-chip b { font-weight: 600; }
-  .list-head { position: sticky; top: 0; z-index: 2; background: var(--panel); padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  .list-head { position: sticky; top: 0; z-index: 2; background: var(--list-head); color: var(--on-accent); padding: 10px 14px; border-bottom: 1px solid var(--list-head); }
+  .list-head .meta, .list-head .rv-count, .list-head .count { color: var(--list-head-text); }
+  .list-head .topic-select { color: var(--text); }
   .topic-select { display: none; width: 100%; margin-bottom: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; font-size: 15px; }
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 13px; color: var(--muted); min-height: 24px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; background: #e8ecf1; color: var(--text); border: 0; border-radius: 99px; padding: 2px 10px; font-size: 12px; font-weight: 500; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--gray-chip); color: var(--text); border: 0; border-radius: 99px; padding: 2px 10px; font-size: 12px; font-weight: 500; }
   .chip:hover { background: var(--border); }
 
   .item {
-    display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--border);
-    border-left: 3px solid var(--c, transparent); padding: 8px 12px 8px 10px; position: relative;
+    display: block; width: calc(100% - 16px); margin: 8px 8px 0; text-align: left; background: var(--surface); border: 1px solid var(--card-line);
+    border-left: 5px solid var(--c, var(--accent)); border-radius: 10px; padding: 8px 12px 8px 10px; position: relative; color: var(--ink);
   }
+  .list-head ~ * { flex: none; }
   /* Màu theo chuyên đề: --c (đậm, dùng cho chữ và viền) và --bg (nền nhạt) đặt trên từng thẻ */
   .item:hover { background: var(--bg, var(--hover)); }
-  .item.sel { background: color-mix(in srgb, var(--c, #2563eb) 9%, #fff); border-left-color: var(--c, #2563eb); box-shadow: 0 1px 3px rgba(15,23,42,.10); z-index: 1; }
-  .item.sel .t { color: var(--c, #312e81); }
+  .item.sel { background: color-mix(in srgb, var(--c, var(--blue-600)) 10%, var(--surface)); border-color: var(--c, var(--blue-600)); box-shadow: 0 1px 3px var(--shadow-2); z-index: 1; }
+  .item.sel .t { color: var(--c, var(--indigo-900)); }
   .item .mt.tc { color: var(--c); background: var(--bg); border-radius: 99px; padding: 0 7px; font-weight: 600; }
   .item .t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 600; font-size: 13.5px; line-height: 1.3; }
-  .item .m { margin-top: 2px; display: flex; align-items: center; gap: 5px; font-size: 11px; line-height: 1.35; color: #7c8696; }
+  .item .m { margin-top: 2px; display: flex; align-items: center; gap: 5px; font-size: 11px; line-height: 1.35; color: var(--body); }
   .item .mt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
   .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); flex: none; }
+  .tdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin: 0 6px 1px 2px; }
+  .tdot.child { margin-left: 16px; background: transparent; box-shadow: inset 0 0 0 2px var(--c); }
   .more { margin: 12px auto; display: block; }
   /* Nhóm trong danh sách: tiêu đề nhỏ dính ngay dưới đầu cột (--lh = chiều cao phần đầu cột, đặt bằng JS) */
-  .grp-h { display: flex; align-items: center; gap: 6px; width: 100%; text-align: left; background: var(--bg, #f1f5f9); border: 0; border-bottom: 1px solid var(--border); border-left: 3px solid var(--c, transparent);
-    padding: 6px 12px 6px 10px; position: sticky; top: var(--lh, 0px); z-index: 1; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--c, #1e293b); cursor: pointer; }
-  .grp-h:hover { background: color-mix(in srgb, var(--c, #94a3b8) 11%, #fff); }
+  .grp-h { display: flex; align-items: center; gap: 6px; width: 100%; text-align: left; background: var(--bg, var(--slate-100)); border: 0; border-bottom: 1px solid var(--border); border-left: 3px solid var(--c, transparent);
+    padding: 6px 12px 6px 10px; position: sticky; top: var(--lh, 0px); z-index: 1; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--c, var(--slate-800)); cursor: pointer; }
+  .grp-h:hover { background: color-mix(in srgb, var(--c, var(--slate-400)) 11%, var(--surface)); }
   .grp-h.static { cursor: default; }
-  .grp-h.static:hover { background: var(--bg, #f1f5f9); }
-  .grp-h .gc { width: 10px; flex: none; color: var(--c, #64748b); }
+  .grp-h.static:hover { background: var(--bg, var(--slate-100)); }
+  .grp-h .gc { width: 10px; flex: none; color: var(--c, var(--slate-500)); }
   .grp-h .gn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .grp-h .gcount { font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 11px; color: var(--c, #64748b); white-space: nowrap; }
-  .pill .pd { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--c, #94a3b8); margin-right: 6px; vertical-align: 1px; }
+  .grp-h .gcount { font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 11px; color: var(--c, var(--slate-500)); white-space: nowrap; }
+  .pill .pd { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--slate-400)); margin-right: 6px; vertical-align: 1px; }
   .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
   .sw { width: 28px; height: 28px; border-radius: 50%; background: var(--bg); border: 2px solid var(--c); padding: 0; position: relative; }
   .sw.on::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--c); }
   .sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .grp .item { padding-left: 20px; }   /* thẻ thụt vào so với thanh nhóm */
+  .grp .item { width: calc(100% - 22px); margin-left: 14px; }   /* thẻ thụt vào so với thanh nhóm */
   .grp .more { margin: 6px auto 10px; }
   /* Nhóm con trong một chuyên đề (mục Tất cả): tiêu đề nhỏ hơn, không dính, thẻ thụt sâu hơn */
-  .grp-h.sub { position: static; background: color-mix(in srgb, var(--c, #94a3b8) 4%, #fff); padding: 5px 12px 5px 22px; font-size: 10.5px; letter-spacing: .05em; }
-  .grp-h.sub:hover { background: color-mix(in srgb, var(--c, #94a3b8) 9%, #fff); }
-  .grp-h.sub.static:hover { background: color-mix(in srgb, var(--c, #94a3b8) 4%, #fff); }
-  .sub-grp .item { padding-left: 30px; }
+  .grp-h.sub { position: static; background: color-mix(in srgb, var(--c, var(--slate-400)) 4%, var(--surface)); padding: 5px 12px 5px 22px; font-size: 10.5px; letter-spacing: .05em; }
+  .grp-h.sub:hover { background: color-mix(in srgb, var(--c, var(--slate-400)) 9%, var(--surface)); }
+  .grp-h.sub.static:hover { background: color-mix(in srgb, var(--c, var(--slate-400)) 4%, var(--surface)); }
+  .sub-grp .item { width: calc(100% - 30px); margin-left: 22px; }
+  .grp:not([hidden]) { padding-bottom: 8px; }
   .empty { padding: 40px 18px; text-align: center; color: var(--faint); font-size: 14px; }
 
   /* ---------- Khung đọc chi tiết ---------- */
-  .doc { --bar: 3px; --gut: 18px; --pad: 14px; max-width: 960px; margin: 0 auto; padding: 0 40px 36px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 25px -4px rgba(0,0,0,.05); }
+  .doc { --bar: 3px; --gut: 18px; --pad: 14px; max-width: 960px; margin: 0 auto; padding: 0 40px 36px; background: var(--surface); border: 1px solid var(--slate-200); border-radius: 16px; box-shadow: 0 4px 25px -4px var(--shadow-doc); }
   .doc-bar {
     position: sticky; top: -24px; z-index: 3; display: flex; align-items: center; gap: 8px; min-height: 56px;   /* -24px = phần đệm trên của .col-detail */
-    margin: 0 -32px 6px; padding: 8px 32px 0; border-radius: 16px 16px 0 0; background: #fff; border-bottom: 1px solid transparent;
+    margin: 0 -32px 6px; padding: 8px 32px 0; border-radius: 16px 16px 0 0; background: var(--surface); border-bottom: 1px solid transparent;
   }
   .doc-bar.scrolled { border-bottom-color: var(--border); }
   .bar-title { display: none; flex: 1; min-width: 0; font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .doc-bar.scrolled .bar-title { display: block; }
   .doc-bar.scrolled .sp { display: none; }
-  .doc blockquote.clamp { max-height: calc(1.7em * 3 + .7em); overflow: hidden; -webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent); }
+  .doc blockquote.clamp { max-height: calc(1.7em * 3 + .7em); overflow: hidden; -webkit-mask-image: linear-gradient(var(--black) 65%, transparent); mask-image: linear-gradient(var(--black) 65%, transparent); }
   .more-link { background: none; border: 0; padding: 6px 0 0; font-size: 13px; color: var(--accent); }
   .more-link:hover { text-decoration: underline; }
   .sp { flex: 1; }
   .back { display: none; background: none; border: 0; padding: 6px 0; color: var(--muted); font-size: 14px; }
-  .acts { display: flex; gap: 6px; }
-  .acts button { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid #e2e8f0; padding: 5px 10px; border-radius: 8px; color: var(--muted); font-size: 13px; }
-  .acts button:hover { background: #fff; color: #4f46e5; border-color: #a5b4fc; }
+  .acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; min-width: 0; }
+  .acts button { display: inline-flex; align-items: center; gap: 6px; background: var(--btn-bg); border: 1px solid var(--btn-border); padding: 5px 10px; border-radius: 8px; color: var(--btn-text); font-size: 13px; white-space: nowrap; }
+  .acts button:hover { background: var(--btn-hover); border-color: var(--btn-border-hover); }
   .acts button svg { width: 15px; height: 15px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   @media (max-width: 520px) { .acts button span { display: none; } .acts button { padding: 6px 8px; } }
-  .acts .ok-btn { background: #ecfdf5; border-color: #a7f3d0; color: #047857; font-weight: 600; }
-  .acts .ok-btn:hover { background: #d1fae5; border-color: #6ee7b7; color: #065f46; }
-  /* Thanh nút của bài viết: phối màu theo nhóm chức năng (trung tính · xuất · rèn luyện · bỏ duyệt · sửa · xóa) */
-  .acts .focus-btn, .acts [data-act="copy"] { background: #f1f5f9; border-color: #e2e8f0; color: #334155; }
-  .acts .focus-btn:hover, .acts [data-act="copy"]:hover { background: #e2e8f0; border-color: #cbd5e1; color: #1e293b; }
-  .acts [data-act="share"] { background: #dcfce7; border-color: #bbf7d0; color: #166534; }
-  .acts [data-act="share"]:hover { background: #bbf7d0; border-color: #86efac; color: #14532d; }
-  .acts .train-btn, .acts [data-act="unenroll"] { background: #eef2ff; border-color: #4338ca; color: #4338ca; font-weight: 600; }
-  .acts .train-btn:hover, .acts [data-act="unenroll"]:hover { background: #e0e7ff; border-color: #3730a3; color: #3730a3; }
-  .acts [data-act="unapprove"] { background: #fef9c3; border-color: #fef08a; color: #854d0e; }
-  .acts [data-act="unapprove"]:hover { background: #fef08a; border-color: #fde047; color: #713f12; }
-  .acts [data-act="edit"] { background: #e0f2fe; border-color: #bae6fd; color: #0369a1; }
-  .acts [data-act="edit"]:hover { background: #bae6fd; border-color: #7dd3fc; color: #075985; }
-  .acts .danger { background: #fee2e2; border-color: #fecaca; color: #991b1b; }
-  .acts .danger:hover { background: #fecaca; border-color: #fca5a5; color: #7f1d1d; }
+  .acts .ok-btn { background: var(--emerald-50); border-color: var(--emerald-200); color: var(--emerald-700); font-weight: 600; }
+  .acts .ok-btn:hover { background: var(--emerald-100); border-color: var(--emerald-300); color: var(--emerald-800); }
+  /* Thanh nút của bài viết: mặc định trung tính; chỉ giữ màu cho Duyệt, Bỏ duyệt, rèn luyện và Xóa */
+  .acts .train-btn, .acts [data-act="unenroll"] { border-color: var(--indigo-200); color: var(--indigo-700); font-weight: 600; }
+  .acts .train-btn:hover, .acts [data-act="unenroll"]:hover { background: var(--indigo-50); border-color: var(--indigo-300); }
+  .acts [data-act="unapprove"] { background: var(--yellow-100); border-color: var(--yellow-200); color: var(--yellow-800); }
+  .acts [data-act="unapprove"]:hover { background: var(--yellow-200); border-color: var(--yellow-300); }
+  .acts .danger { background: transparent; border-color: transparent; color: var(--red-700); }
+  .acts .danger:hover { background: var(--red-100); border-color: var(--red-200); }
   button.badge { cursor: pointer; font: inherit; font-size: 12px; font-weight: 600; }
-  button.badge:hover { background: #fef3c7; border-color: #fcd34d; }
-  .chip-review { background: #e0e7ff; color: #3730a3; }
-  .chip-review:hover { background: #c7d2fe; }
-  .chip-review.on { background: var(--accent); color: #fff; }
+  button.badge:hover { background: var(--amber-100); border-color: var(--amber-300); }
+  .chip-review { background: var(--indigo-100); color: var(--indigo-800); }
+  .chip-review:hover { background: var(--indigo-200); }
+  .chip-review.on { background: var(--accent); color: var(--on-accent); }
   .rv-count { font-size: 13px; color: var(--muted); white-space: nowrap; margin-right: 6px; }
-  .rv-cover { margin-top: 20px; padding: 32px 20px; border: 2px dashed #c7d2fe; border-radius: 12px; background: #f8faff; text-align: center; color: var(--muted); }
+  .rv-cover { margin-top: 20px; padding: 32px 20px; border: 2px dashed var(--indigo-200); border-radius: 12px; background: var(--indigo-25); text-align: center; color: var(--muted); }
   .rv-cover p { margin: 0 0 14px; font-size: 15px; }
   .rv-grade { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
   .rv-grade .btn { flex: 1; min-width: 160px; justify-content: center; flex-direction: column; gap: 2px; padding: 10px 14px; font-size: 15px; font-weight: 600; }
   .rv-grade small { font-size: 12px; font-weight: 400; opacity: .85; }
-  .rv-yes { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
-  .rv-yes:hover { background: #d1fae5; }
-  .rv-no { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
-  .rv-no:hover { background: #fee2e2; }
+  .rv-yes { background: var(--emerald-50); border-color: var(--emerald-200); color: var(--emerald-700); }
+  .rv-yes:hover { background: var(--emerald-100); }
+  .rv-no { background: var(--red-50); border-color: var(--red-200); color: var(--red-700); }
+  .rv-no:hover { background: var(--red-100); }
   .greet { margin-top: 70px; text-align: center; }
   .greet h2 { font-size: 26px; margin: 0 0 10px; }
   .greet p { margin: 6px 0; font-size: 16px; color: var(--muted); }
@@ -271,15 +362,15 @@
   .greet .hint { margin-top: 18px; font-size: 13px; color: var(--faint); }
   .rv-done { margin-top: 60px; text-align: center; color: var(--muted); }
   .rv-done h2 { color: var(--text); margin-bottom: 8px; }
-  .st-streak { display: flex; align-items: center; gap: 16px; padding: 14px 16px; background: #eef2ff; border-radius: 12px; margin-top: 4px; }
-  .st-streak b { font-size: 34px; line-height: 1; color: #3730a3; }
+  .st-streak { display: flex; align-items: center; gap: 16px; padding: 14px 16px; background: var(--indigo-50); border-radius: 12px; margin-top: 4px; }
+  .st-streak b { font-size: 34px; line-height: 1; color: var(--indigo-800); }
   .st-streak small { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
   .st-days { display: flex; gap: 6px; margin-left: auto; }
   .st-day { display: grid; justify-items: center; gap: 3px; font-size: 11px; color: var(--faint); }
-  .st-day i { width: 16px; height: 16px; border-radius: 50%; background: #dbe0ee; }
+  .st-day i { width: 16px; height: 16px; border-radius: 50%; background: var(--indigo-muted); }
   .st-day.on i { background: var(--accent); }
   .st-day.today { color: var(--accent); font-weight: 700; }
-  .st-day.today i { box-shadow: 0 0 0 2px #eef2ff, 0 0 0 4px var(--accent); }
+  .st-day.today i { box-shadow: 0 0 0 2px var(--indigo-50), 0 0 0 4px var(--accent); }
   .st-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 10px; margin-top: 12px; }
   .st-num { padding: 12px; border: 1px solid var(--border); border-radius: 12px; text-align: center; }
   .st-num b { display: block; font-size: 26px; line-height: 1.2; }
@@ -288,7 +379,7 @@
   .st-num.due b { color: var(--accent); }
   .st-h { margin: 18px 0 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
   .st-bar { height: 10px; background: var(--soft); border-radius: 99px; overflow: hidden; }
-  .st-bar span { display: block; height: 100%; background: #c7d2fe; border-radius: 99px; }
+  .st-bar span { display: block; height: 100%; background: var(--indigo-200); border-radius: 99px; }
   .st-bar span i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
   @media (max-width: 640px) {
     .st-topic { grid-template-columns: 1fr; gap: 8px; }
@@ -302,43 +393,43 @@
   .st-topic .tm b { color: var(--text); }
   .st-topic .lb { font-size: 11px; color: var(--faint); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
   .st-chips { display: flex; flex-wrap: wrap; gap: 4px; }
-  .st-chip { font-size: 12px; background: #eef2ff; color: #3730a3; border-radius: 99px; padding: 1px 9px; white-space: nowrap; }
+  .st-chip { font-size: 12px; background: var(--indigo-50); color: var(--indigo-800); border-radius: 99px; padding: 1px 9px; white-space: nowrap; }
   .st-chip.none { background: var(--soft); color: var(--muted); }
   .st-next { font-size: 13px; }
-  .st-next.today { color: #047857; font-weight: 600; }
+  .st-next.today { color: var(--emerald-700); font-weight: 600; }
   .st-topic .btn { padding: 5px 12px; font-size: 13px; white-space: nowrap; }
   .st-note { margin: 8px 0 0; font-size: 12px; color: var(--faint); }
   /* Thống kê: nhịp học (hôm nay, chuỗi, lịch 12 tuần, thời gian, mốc) */
-  .pl-hero { display: flex; align-items: center; gap: 18px; padding: 16px 18px; margin-top: 4px; border-radius: 16px; border: 1px solid #c7d2fe; background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%); }
+  .pl-hero { display: flex; align-items: center; gap: 18px; padding: 16px 18px; margin-top: 4px; border-radius: 16px; border: 1px solid var(--indigo-200); background: linear-gradient(135deg, var(--indigo-50) 0%, var(--sky-100) 100%); }
   .pl-ring { position: relative; width: 84px; height: 84px; flex: none; }
   .pl-ring > svg { width: 84px; height: 84px; transform: rotate(-90deg); fill: none; stroke-width: 9; stroke-linecap: round; }
-  .pl-ring .trk { stroke: #fff; }
-  .pl-ring .bar { stroke: #4f46e5; }
-  .pl-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 18px; color: #3730a3; }
+  .pl-ring .trk { stroke: var(--surface); }
+  .pl-ring .bar { stroke: var(--indigo-600); }
+  .pl-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 18px; color: var(--indigo-800); }
   .pl-ring b svg { width: 30px; height: 30px; stroke: currentColor; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-  .pl-ring.done .bar { stroke: #059669; }
-  .pl-ring.done b { color: #047857; }
+  .pl-ring.done .bar { stroke: var(--emerald-600); }
+  .pl-ring.done b { color: var(--emerald-700); }
   .pl-main { flex: 1; min-width: 0; }
   .pl-streak { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--body); }
-  .pl-streak svg { width: 26px; height: 26px; stroke: #ea580c; fill: #fed7aa; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .pl-streak.zero svg { stroke: #94a3b8; fill: #e2e8f0; }
-  .pl-streak b { font-size: 30px; line-height: 1; color: #9a3412; }
-  .pl-streak.zero b { color: #64748b; }
+  .pl-streak svg { width: 26px; height: 26px; stroke: var(--orange-600); fill: var(--orange-200); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .pl-streak.zero svg { stroke: var(--slate-400); fill: var(--slate-200); }
+  .pl-streak b { font-size: 30px; line-height: 1; color: var(--orange-800); }
+  .pl-streak.zero b { color: var(--slate-500); }
   .pl-msg { margin: 4px 0 0; font-size: 13px; color: var(--body); }
   .pl-today { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .pl-chip { font-size: 12px; background: #fff; border: 1px solid #c7d2fe; border-radius: 99px; padding: 2px 9px; color: #3730a3; white-space: nowrap; }
+  .pl-chip { font-size: 12px; background: var(--surface); border: 1px solid var(--indigo-200); border-radius: 99px; padding: 2px 9px; color: var(--indigo-800); white-space: nowrap; }
   .pl-goal { margin-top: 8px; font-size: 12px; color: var(--muted); }
-  .pl-goal select { font: inherit; font-size: 12px; border: 1px solid var(--border); border-radius: 6px; padding: 1px 2px; background: #fff; }
+  .pl-goal select { font: inherit; font-size: 12px; border: 1px solid var(--border); border-radius: 6px; padding: 1px 2px; background: var(--surface); }
   .pl-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; margin-top: 12px; }
-  .pl-k { --kbg: #eef2ff; --kb: #c7d2fe; --kc: #3730a3; background: var(--kbg); border: 1px solid var(--kb); border-radius: 12px; padding: 11px 13px; }
-  .pl-k.green { --kbg: #ecfdf5; --kb: #a7f3d0; --kc: #047857; }
-  .pl-k.amber { --kbg: #fffbeb; --kb: #fde68a; --kc: #92400e; }
-  .pl-k.sky { --kbg: #e0f2fe; --kb: #bae6fd; --kc: #0369a1; }
-  .pl-k.violet { --kbg: #f5f3ff; --kb: #ddd6fe; --kc: #5b21b6; }
+  .pl-k { --kbg: var(--indigo-50); --kb: var(--indigo-200); --kc: var(--indigo-800); background: var(--kbg); border: 1px solid var(--kb); border-radius: 12px; padding: 11px 13px; }
+  .pl-k.green { --kbg: var(--emerald-50); --kb: var(--emerald-200); --kc: var(--emerald-700); }
+  .pl-k.amber { --kbg: var(--amber-50); --kb: var(--amber-200); --kc: var(--amber-800); }
+  .pl-k.sky { --kbg: var(--sky-100); --kb: var(--sky-200); --kc: var(--sky-700); }
+  .pl-k.violet { --kbg: var(--violet-50); --kb: var(--violet-200); --kc: var(--violet-800); }
   .pl-k b { display: block; font-size: 26px; line-height: 1.2; color: var(--kc); }
   .pl-k span { font-size: 12px; font-weight: 600; color: var(--kc); }
   .pl-k small { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; }
-  .pl-card { margin-top: 12px; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; background: #fff; }
+  .pl-card { margin-top: 12px; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; background: var(--surface); }
   .pl-ct { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: var(--body); display: flex; justify-content: space-between; gap: 8px; }
   .pl-ct small { font-weight: 400; color: var(--faint); }
   .pl-cmp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -346,29 +437,29 @@
   .pl-cmp b { font-size: 20px; }
   .pl-cmp > div > span:not(.dl) { display: block; font-size: 12px; color: var(--muted); }
   .dl { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 600; border-radius: 99px; padding: 0 7px; vertical-align: 3px; background: var(--soft); color: var(--muted); }
-  .dl.up { background: #dcfce7; color: #15803d; }
+  .dl.up { background: var(--green-100); color: var(--green-700); }
   .pl-charts { display: grid; grid-template-columns: auto 1fr; gap: 12px; margin-top: 12px; }
   .pl-charts .pl-card { margin-top: 0; }
   .pl-heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 15px); grid-auto-columns: 15px; gap: 3px; }
-  .pl-cell { border-radius: 4px; background: #eceff4; }
-  .pl-cell.l1 { background: #c7d2fe; } .pl-cell.l2 { background: #a5b4fc; } .pl-cell.l3 { background: #6366f1; } .pl-cell.l4 { background: #4338ca; }
+  .pl-cell { border-radius: 4px; background: var(--heat-0); }
+  .pl-cell.l1 { background: var(--indigo-200); } .pl-cell.l2 { background: var(--indigo-300); } .pl-cell.l3 { background: var(--indigo-500); } .pl-cell.l4 { background: var(--indigo-700); }
   .pl-cell.ph { background: transparent; }
-  .pl-cell.today { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--accent); }
+  .pl-cell.today { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--accent); }
   .pl-leg { display: flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 11px; color: var(--faint); }
   .pl-leg i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
   .pl-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; height: 138px; }
   .pl-b { display: flex; flex-direction: column; align-items: center; min-width: 0; font-size: 11px; color: var(--muted); gap: 3px; }
   .pl-bw { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
-  .pl-bw i { display: block; width: 70%; max-width: 34px; min-height: 3px; border-radius: 6px 6px 3px 3px; background: #7dd3fc; }
-  .pl-b.today i { background: #4f46e5; }
+  .pl-bw i { display: block; width: 70%; max-width: 34px; min-height: 3px; border-radius: 6px 6px 3px 3px; background: var(--sky-300); }
+  .pl-b.today i { background: var(--indigo-600); }
   .pl-b.today .d { color: var(--accent); font-weight: 700; }
   .pl-b .n { color: var(--faint); min-height: 14px; }
   .pl-badges { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pl-bd { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 4px 10px; border-radius: 99px; border: 1px solid #fde68a; background: #fffbeb; color: #92400e; }
+  .pl-bd { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--amber-200); background: var(--amber-50); color: var(--amber-800); }
   .pl-bd svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .pl-bd.off { background: var(--soft); border-color: var(--border); color: var(--faint); }
-  .st-topic { --tc: #4f46e5; border-left: 4px solid var(--tc); background: color-mix(in srgb, var(--tc) 5%, #fff); }
-  .st-share { height: 5px; border-radius: 99px; margin-top: 6px; overflow: hidden; background: color-mix(in srgb, var(--tc) 15%, #fff); }
+  .st-topic { --tc: var(--indigo-600); border-left: 4px solid var(--tc); background: color-mix(in srgb, var(--tc) 5%, var(--surface)); }
+  .st-share { height: 5px; border-radius: 99px; margin-top: 6px; overflow: hidden; background: color-mix(in srgb, var(--tc) 15%, var(--surface)); }
   .st-share i { display: block; height: 100%; border-radius: 99px; background: var(--tc); }
   @media (max-width: 700px) {
     .pl-hero { flex-wrap: wrap; }
@@ -378,13 +469,13 @@
   .doc-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--faint); flex-wrap: wrap; }
   .doc-meta time { margin-left: auto; }
   .pill { display: inline-block; font-size: 12px; font-weight: 600; color: var(--muted); background: var(--soft); border-radius: 99px; padding: 2px 10px; }
-  .badge { font-size: 12px; font-weight: 600; color: #b45309; background: #fffbeb; border: 1px solid #fde68a; border-radius: 99px; padding: 1px 10px; }
+  .badge { font-size: 12px; font-weight: 600; color: var(--amber-700); background: var(--amber-50); border: 1px solid var(--amber-200); border-radius: 99px; padding: 1px 10px; }
   .doc h2 { margin: 10px 0 0; font-size: 22px; line-height: 1.3; }
   /* Một trục lề trái duy nhất: thanh viền của Ý hiểu và Trích dẫn nằm trong khoảng đệm bên trái (lề âm), nên chữ bên trong
      thẳng hàng với tiêu đề, thẻ và nguồn. Cùng độ dày viền (--bar), cùng khoảng đệm (--gut). */
   .take {
     margin: 18px calc(-1 * var(--pad)) 0 calc(-1 * var(--gut)); padding: 14px var(--pad) 14px calc(var(--gut) - var(--bar));
-    background: #e0e7ff; color: #1e293b; border-left: var(--bar) solid #3730a3;
+    background: var(--core-bg); color: var(--slate-800); border-left: var(--bar) solid var(--c, var(--accent));
     border-radius: 8px; font-size: 16px; line-height: 1.65;
   }
   /* Mỗi dòng là một khối; dòng có dấu đầu dòng (-, a), 1.) là lưới hai cột nên chữ rớt dòng thẳng hàng với chữ dòng đầu (thụt lề treo) */
@@ -397,22 +488,51 @@
   .ln .mk { text-align: left; }
   .sec { margin: 24px 0 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
   .doc blockquote {
-    margin: 0 0 0 calc(-1 * var(--gut)); padding: 2px 0 2px calc(var(--gut) - var(--bar)); border-left: var(--bar) solid #cbd5e1;
+    margin: 0 0 0 calc(-1 * var(--gut)); padding: 2px 0 2px calc(var(--gut) - var(--bar)); border-left: var(--bar) solid var(--slate-300);
     color: var(--body); font-size: 14.5px; line-height: 1.7;
   }
   .tags { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .tags-label { font-size: 12px; color: var(--faint); margin-right: 2px; }
-  .badge.ok { color: #03543f; background: #def7ec; border-color: #bcf0da; }
-  .badge.mute { color: #374151; background: #f3f4f6; border-color: #e5e7eb; font-weight: 500; }
-  .badge.rev { color: #4338ca; background: #eef2ff; border-color: #c7d2fe; }
-  .tag { background: #f5f3ff; border: 0; border-radius: 6px; padding: 3px 8px; font-size: 12px; color: #5b21b6; }
-  .tag:hover { background: #ede9fe; color: #4c1d95; }
+  .badge.ok { color: var(--emerald-900); background: var(--emerald-soft); border-color: var(--emerald-soft-border); }
+  .badge.mute { color: var(--gray-700); background: var(--gray-100); border-color: var(--gray-200); font-weight: 500; }
+  .badge.rev { color: var(--indigo-700); background: var(--indigo-50); border-color: var(--indigo-200); }
+  .tag { background: var(--violet-50); border: 0; border-radius: 6px; padding: 3px 8px; font-size: 12px; color: var(--violet-800); }
+  .tag:hover { background: var(--violet-100); color: var(--violet-900); }
   .src { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); display: flex; gap: 6px; align-items: flex-start; overflow-wrap: anywhere; }
   .src a { color: inherit; }
   .ico { width: 14px; height: 14px; margin-top: 3px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linejoin: round; }
 
+  /* ---------- Cột chuyên đề nền đậm: đổi màu chữ và dùng sắc sáng cho chấm chuyên đề ---------- */
+  .col-topics {
+    --hue-amber: #fbbf24; --hue-blue: #60a5fa; --hue-red: #f87171; --hue-green: #34d399; --hue-violet: #c4b5fd;
+    --hue-pink: #f9a8d4; --hue-cyan: #22d3ee; --hue-orange: #fb923c; --hue-slate: #cbd5e1;
+    scrollbar-color: var(--side-hover) transparent;
+  }
+  .col-topics h2, .col-topics .sub-h, .col-topics .count, .col-topics .caret, .col-topics .icon-btn { color: var(--side-faint); }
+  .col-topics .topic-btn { color: var(--side-text); }
+  .col-topics .topic-btn:hover, .col-topics .caret:hover, .col-topics .icon-btn:hover { background: var(--side-hover); color: var(--on-accent); }
+  .col-topics .topic-btn.on { background: var(--side-on); color: var(--on-accent); box-shadow: none; }
+  .col-topics .topic-btn.on .count { color: var(--on-accent); }
+  .col-topics .topic-btn.on .tdot { box-shadow: 0 0 0 1.5px var(--on-accent); }
+
+  /* ---------- Cột đọc: chữ đậm hơn, nút rõ màu, khối nội dung có nền ---------- */
+  .col-detail .doc { border-color: var(--card-line); border-top: 5px solid var(--c, var(--accent)); }
+  .col-detail .doc h2 { color: var(--ink); }
+  .col-detail .take { color: var(--ink); }
+  .col-detail .sec { color: var(--gray-700); }
+  .col-detail .doc blockquote { background: var(--quote-bg); border-left-color: var(--quote-bar); color: var(--gray-800); border-radius: 8px; padding-top: 10px; padding-bottom: 10px; padding-right: var(--pad); margin-right: calc(-1 * var(--pad)); }
+  .col-detail .acts button { background: var(--indigo-50); border-color: var(--indigo-300); color: var(--indigo-800); font-weight: 600; }
+  .col-detail .acts button:hover { background: var(--indigo-100); }
+  .col-detail .acts .ok-btn { background: var(--emerald-700); border-color: var(--emerald-700); color: var(--on-accent); }
+  .col-detail .acts .ok-btn:hover { background: var(--emerald-800); }
+  .col-detail .acts .train-btn { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .col-detail .acts .train-btn:hover { background: var(--accent-hover); }
+  .col-detail .acts [data-act="unapprove"] { background: var(--yellow-200); border-color: var(--yellow-300); color: var(--yellow-800); }
+  .col-detail .acts .danger { background: var(--red-100); border-color: var(--red-200); color: var(--red-800); }
+  .col-detail .acts .danger:hover { background: var(--red-200); }
+
   /* ---------- Hộp thoại ---------- */
-  .modal { position: fixed; inset: 0; z-index: 50; background: rgba(15,23,42,.5); display: flex; align-items: flex-end; justify-content: center; }
+  .modal { position: fixed; inset: 0; z-index: 50; background: var(--scrim); display: flex; align-items: flex-end; justify-content: center; }
   @media (min-width: 640px) { .modal { align-items: center; padding: 16px; } }
   .sheet {
     background: var(--surface); width: 100%; max-width: 560px; max-height: 94vh; overflow: auto;
@@ -440,18 +560,18 @@
   .help ol.steps li { margin: 4px 0; }
   .help .seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
   .help textarea { width: 100%; background: var(--soft); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; font: 12.5px/1.45 ui-monospace, Consolas, monospace; resize: vertical; }
-  .preview .cut { margin: 0 0 8px; padding: 7px 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; color: #92400e; line-height: 1.45; }
-  .preview .cut .linkbtn { color: #92400e; font-weight: 600; }
+  .preview .cut { margin: 0 0 8px; padding: 7px 10px; background: var(--amber-50); border: 1px solid var(--amber-200); border-radius: 8px; color: var(--amber-800); line-height: 1.45; }
+  .preview .cut .linkbtn { color: var(--amber-800); font-weight: 600; }
   .linkbtn { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font: inherit; font-size: 13px; }
 
   /* ---------- Màn khóa ---------- */
   .quick-text { width: 100%; min-height: 150px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font: inherit; font-size: 16px; line-height: 1.5; resize: vertical; }
   .quick-text:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
-  .fab { display: none; position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 52px; height: 52px; border-radius: 50%; background: var(--accent); border: 0; box-shadow: 0 4px 14px rgba(79,70,229,.4); z-index: 40; align-items: center; justify-content: center; padding: 0; }
-  .fab svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .fab { display: none; position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 52px; height: 52px; border-radius: 50%; background: var(--accent); border: 0; box-shadow: 0 4px 14px var(--shadow-fab); z-index: 40; align-items: center; justify-content: center; padding: 0; }
+  .fab svg { width: 22px; height: 22px; stroke: var(--surface); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   @media (max-width: 767px) { .fab { display: flex; } }
   .gate { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: grid; place-items: center; padding: 16px; }
-  .gate-card { width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px 24px; text-align: center; box-shadow: 0 8px 30px rgba(15,23,42,.08); }
+  .gate-card { width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px 24px; text-align: center; box-shadow: 0 8px 30px var(--shadow-1); }
   .gate-card .logo { margin: 0 auto 12px; width: 44px; height: 44px; border-radius: 12px; }
   .gate-card .logo svg { width: 26px; height: 26px; }
   .gate-card h2 { margin: 0 0 4px; font-size: 20px; }
@@ -462,10 +582,10 @@
   body.locked .top, body.locked .app { visibility: hidden; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .btn.spin svg { animation: spin 1s linear infinite; }
-  #syncTopBtn.sync-warn { background: #fef3c7; border-color: #fde68a; color: #92400e; }
-  #syncTopBtn.sync-warn:hover { background: #fde68a; }
-  #syncTopBtn.sync-err { background: #fee2e2; border-color: #fecaca; color: #b91c1c; }
-  #syncTopBtn.sync-err:hover { background: #fecaca; }
+  #syncTopBtn.sync-warn { background: var(--amber-100); border-color: var(--amber-200); color: var(--amber-800); }
+  #syncTopBtn.sync-warn:hover { background: var(--amber-200); }
+  #syncTopBtn.sync-err { background: var(--red-100); border-color: var(--red-200); color: var(--red-700); }
+  #syncTopBtn.sync-err:hover { background: var(--red-200); }
   .gh-guide { margin-top: 10px; font-size: 13px; color: var(--muted); }
   .gh-guide summary { cursor: pointer; color: var(--accent); }
   .gh-guide ol { margin: 6px 0 0; padding-left: 20px; }
@@ -488,7 +608,7 @@
   .att-n small { color: var(--faint); white-space: nowrap; }
   .att-b { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 7px; }
   .att-b .btn { justify-content: center; min-height: 40px; padding: 6px 0; gap: 2px; font-size: 12px; text-decoration: none; color: var(--text); }
-  .att-b .att-del { color: #991b1b; }
+  .att-b .att-del { color: var(--red-800); }
   .att-add summary { cursor: pointer; font-size: 13px; color: var(--muted); padding: 8px 0; min-height: 36px; }
   .att-add summary b { color: var(--accent); }
   .att-pick { width: 100%; justify-content: center; min-height: 44px; white-space: normal; overflow-wrap: anywhere; }
@@ -500,10 +620,10 @@
 
   #toast {
     position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 80;
-    background: #1f2937; color: #f9fafb; border-radius: 12px; padding: 10px 14px; font-size: 14px;
-    display: flex; gap: 12px; align-items: center; max-width: calc(100vw - 32px); box-shadow: 0 8px 24px rgba(0,0,0,.3);
+    background: var(--gray-800); color: var(--gray-50); border-radius: 12px; padding: 10px 14px; font-size: 14px;
+    display: flex; gap: 12px; align-items: center; max-width: calc(100vw - 32px); box-shadow: 0 8px 24px var(--shadow-toast);
   }
-  #toast button { background: none; border: 0; color: #a5b4fc; font-weight: 600; padding: 0; }
+  #toast button { background: none; border: 0; color: var(--indigo-300); font-weight: 600; padding: 0; }
 
   /* ---------- Co giãn ---------- */
   @media (max-width: 1099px) {
@@ -532,6 +652,9 @@
     .head-actions .btn { padding: 7px 9px; }
     #quickBtn { display: none; }
     .search, .search input { min-width: 0; }
+    .top { flex-wrap: wrap; row-gap: 8px; }
+    .head-actions { margin-left: auto; }
+    .search { order: 3; flex: 1 0 100%; max-width: none; margin: 0; }
     .col-list, .col-detail { min-width: 0; }
     .back { white-space: nowrap; flex: none; }
     .acts { flex: 0 1 auto; min-width: 0; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
@@ -872,8 +995,8 @@
     <h4 style="margin-top:4px">Nạp ghi chú từ NotebookLM, từng bước</h4>
     <ol class="steps">
       <li>Trong NotebookLM, tạo notebook và thêm nguồn đầy đủ (văn bản luật, sách, bài báo).</li>
-      <li><b>Pháp luật và Sách:</b> chọn <b>Bước 1 · Khảo sát</b> bên dưới, bấm <b>Sao chép prompt</b>, sửa dòng tên văn bản hoặc tài liệu rồi dán vào NotebookLM. Bạn nhận cấu trúc, trọng tâm và danh mục chia thành các <b>lô</b> (mỗi lô tối đa 5 mục, mỗi lô một dòng <b>PHẠM VI</b>). <b>Báo chí:</b> bỏ qua bước này.</li>
-      <li>Đọc danh mục, bỏ mục không cần. Chọn <b>Bước 2 · Trích xuất JSON</b>, sao chép, thay dòng <b>PHẠM VI</b> bằng dòng của <b>một lô</b>, dán vào NotebookLM, rồi bấm <b>Copy</b> mảng JSON.</li>
+      <li><b>Pháp luật và Sách:</b> chọn <b>Bước 1 · Khảo sát</b> bên dưới, bấm <b>Sao chép prompt</b>, sửa dòng tên văn bản hoặc tài liệu rồi dán vào NotebookLM. Bạn nhận cấu trúc, trọng tâm và danh mục chia thành các <b>lô</b> (mỗi lô tối đa 5 mục, mỗi lô một dòng <b>PHẠM VI</b>), kèm một dòng <b>CHUYÊN ĐỀ</b> dùng cho mọi lô. <b>Báo chí:</b> bỏ qua bước này.</li>
+      <li>Đọc danh mục, bỏ mục không cần. Chọn <b>Bước 2 · Trích xuất JSON</b>, sao chép, thay dòng <b>CHUYÊN ĐỀ</b> và dòng <b>PHẠM VI</b> bằng dòng ở Bước 1 (mỗi lượt <b>một lô</b>), dán vào NotebookLM, rồi bấm <b>Copy</b> khối JSON.</li>
       <li>Quay lại đây: menu <b>⋯ → Nhập ghi chú</b>, dán vào ô, xem trước dòng “Sẽ thêm N”, bấm <b>Nhập</b>. Nếu JSON bị cắt dở, app vẫn nhập các ghi chú hoàn chỉnh và có nút <b>Sao chép câu lệnh tiếp tục</b>.</li>
       <li>Lặp lại Bước 2 cho các lô còn lại.</li>
       <li>Mở mục <b>Chưa duyệt</b>, đọc và đối chiếu nguyên văn, bấm <b>Sửa</b> nếu cần, rồi <b>Duyệt</b> (phím <kbd>D</kbd>).</li>
@@ -1215,9 +1338,9 @@
   // ---------- Màu theo chuyên đề (theo chuyên đề mẹ; chủ đề con dùng chung màu mẹ) ----------
   // Mỗi màu hai token: c (đậm: chữ, viền, chấm) và bg (nền nhạt). Chữ c trên nền bg đạt độ tương phản từ 4,8 trở lên.
   const HUES = {
-    amber: { c: '#92400e', bg: '#fffbeb' }, blue: { c: '#1d4ed8', bg: '#eff6ff' }, red: { c: '#b91c1c', bg: '#fef2f2' },
-    green: { c: '#047857', bg: '#ecfdf5' }, violet: { c: '#5b21b6', bg: '#f5f3ff' }, pink: { c: '#be185d', bg: '#fdf2f8' },
-    cyan: { c: '#0e7490', bg: '#ecfeff' }, orange: { c: '#c2410c', bg: '#fff7ed' }, slate: { c: '#475569', bg: '#f1f5f9' }
+    amber: { c: 'var(--hue-amber)', bg: 'var(--hue-amber-bg)' }, blue: { c: 'var(--hue-blue)', bg: 'var(--hue-blue-bg)' }, red: { c: 'var(--hue-red)', bg: 'var(--hue-red-bg)' },
+    green: { c: 'var(--hue-green)', bg: 'var(--hue-green-bg)' }, violet: { c: 'var(--hue-violet)', bg: 'var(--hue-violet-bg)' }, pink: { c: 'var(--hue-pink)', bg: 'var(--hue-pink-bg)' },
+    cyan: { c: 'var(--hue-cyan)', bg: 'var(--hue-cyan-bg)' }, orange: { c: 'var(--hue-orange)', bg: 'var(--hue-orange-bg)' }, slate: { c: 'var(--hue-slate)', bg: 'var(--hue-slate-bg)' }
   };
   const HUE_NAMES = { amber: 'Hổ phách', blue: 'Xanh dương', red: 'Đỏ gạch', green: 'Xanh ngọc', violet: 'Tím', pink: 'Hồng', cyan: 'Xanh lơ', orange: 'Cam', slate: 'Xám' };
   const FIXED_HUE = { 'hop thu den': 'amber', 'lap trinh web': 'blue', 'to chuc dang, dang vien': 'red', 'van de phap luat': 'green' };
@@ -1235,6 +1358,8 @@
   }
   const topicHue = t => HUES[hueKey(t)] || HUES.slate;
   const hueStyle = t => { const h = topicHue(t); return `--c:${h.c};--bg:${h.bg}`; };
+  // Chấm màu 8px đứng trước tên ở cột Chuyên đề, cùng màu với nhóm ở cột danh sách (chủ đề con: chấm rỗng)
+  const topicDot = (t, child) => `<i class="tdot${child ? ' child' : ''}" style="${hueStyle(t)}" aria-hidden="true"></i>`;
   const topicLabel = sel => sel.endsWith('/') ? sel.slice(0, -1) + ' / Tổng quan' : prettyTopic(sel);
   // Dùng đúng cách viết đã có cho cả đường dẫn lẫn phần Mẹ ("kien thuc/Con" -> "Kiến thức/Con")
   // childMatch (khi nhập từ AI): chỉ có tên con thì xếp vào đường dẫn đầy đủ nếu có đúng MỘT chủ đề con trùng tên
@@ -1371,12 +1496,12 @@
       (dueN ? row('<span class="caret-sp"></span>', act('review', '🔁', 'Đến hạn', dueN, state.review)) : '');
 
     const tree = sorted.map(g => {
-      if (!g.kids.length) return row('<span class="caret-sp"></span>', btn(g.name, '📁', g.name, g.total, g.due), pen(g.name));
+      if (!g.kids.length) return row('<span class="caret-sp"></span>', btn(g.name, topicDot(g.name), g.name, g.total, g.due), pen(g.name));
       const open = !folded.has(g.name);
       const caret = `<button type="button" class="caret" data-fold="${esc(g.name)}" aria-expanded="${open}" aria-label="${open ? 'Thu gọn' : 'Mở rộng'} ${esc(g.name)}">${open ? '▾' : '▸'}</button>`;
-      const kids = (g.own ? row('', btn(g.name + '/', '📄', 'Tổng quan', g.own, dueBy[g.name] || 0)) : '') +
-        g.kids.sort((a, b) => a.name.localeCompare(b.name, 'vi')).map(k => row('', btn(k.path, '📄', k.name, k.n, k.due), pen(k.path))).join('');
-      return row(caret, btn(g.name, '📁', g.name, g.total, g.due), pen(g.name)) + (open ? `<div class="tp-kids">${kids}</div>` : '');
+      const kids = (g.own ? row('', btn(g.name + '/', topicDot(g.name, true), 'Tổng quan', g.own, dueBy[g.name] || 0)) : '') +
+        g.kids.sort((a, b) => a.name.localeCompare(b.name, 'vi')).map(k => row('', btn(k.path, topicDot(g.name, true), k.name, k.n, k.due), pen(k.path))).join('');
+      return row(caret, btn(g.name, topicDot(g.name), g.name, g.total, g.due), pen(g.name)) + (open ? `<div class="tp-kids">${kids}</div>` : '');
     }).join('');
 
     $('topicList').innerHTML = row('<span class="caret-sp"></span>', btn('all', '', 'Tất cả ghi chú', list.length, 0)) + quick + tree;
@@ -1439,7 +1564,7 @@
     const src = !n.source ? '' : URL_RE.test(n.source.trim())
       ? `<a href="${esc(n.source.trim())}" target="_blank" rel="noopener noreferrer">${esc(n.source.trim())}</a>`
       : esc(n.source);
-    return `<div class="doc" data-id="${esc(n.id)}">
+    return `<div class="doc" data-id="${esc(n.id)}" style="${hueStyle(n.topic)}">
       <div class="doc-bar" id="docBar">
         <button type="button" class="back" data-act="back">&larr; Danh sách</button>
         <span class="bar-title">${esc(n.title)}</span>
@@ -1457,7 +1582,7 @@
       </div>
       <div class="doc-meta"><span class="pill" style="${hueStyle(n.topic)}"><i class="pd"></i>${esc(prettyTopic(n.topic))}</span>${draft ? '<button type="button" class="badge" data-act="approve" title="Bấm để duyệt (phím D)">Chưa duyệt ✓</button>' : '<span class="badge ok">Đã duyệt ✓</span>'}${draft ? '' : inReview(n) ? `<span class="badge rev" title="Đang rèn luyện; lần kế tiếp vào ngày này">Rèn luyện · ${fmtDay(review[n.id].due)}</span>` : '<span class="badge mute" title="Chưa bật rèn luyện. Bấm Bật rèn luyện (phím R) khi muốn ghi nhớ bài này">Tra cứu</span>'}${parseTags(n.tags).includes(MISSING_TAG) ? '<span class="badge" title="Nguồn không có nguyên văn điều luật">Thiếu nguyên văn</span>' : ''}<time>${fmtDate(n.created_at)}</time></div>
       <h2>${esc(n.title)}</h2>
-      <div class="take">${takeHtml(n.takeaway)}</div>
+      <div class="take" style="${hueStyle(n.topic)}">${takeHtml(n.takeaway)}</div>
       ${n.raw_excerpt ? `<h3 class="sec">Trích dẫn</h3>${excerptHtml(n)}` : ''}
       ${tags ? `<div class="tags"><span class="tags-label">Thẻ:</span>${tags}</div>` : ''}
       ${src ? `<div class="src">${SRC_ICON}<span>${src}</span></div>` : ''}
@@ -1615,14 +1740,14 @@
     const src = !n.source ? '' : URL_RE.test(n.source.trim())
       ? `<a href="${esc(n.source.trim())}" target="_blank" rel="noopener noreferrer">${esc(n.source.trim())}</a>` : esc(n.source);
     const back = !state.flip ? `<div class="rv-cover"><p>Nhớ lại ý chính của ghi chú này, rồi lật để đối chiếu.</p><button type="button" class="btn primary" data-act="flip">Lật xem <kbd>Space</kbd></button></div>`
-      : `<div class="take">${takeHtml(n.takeaway)}</div>
+      : `<div class="take" style="${hueStyle(n.topic)}">${takeHtml(n.takeaway)}</div>
       ${n.raw_excerpt ? `<h3 class="sec">Trích dẫn</h3>${excerptHtml(n)}` : ''}
       ${src ? `<div class="src">${SRC_ICON}<span>${src}</span></div>` : ''}
       <div class="rv-grade">
         <button type="button" class="btn rv-yes" data-act="grade-yes"><span><kbd>1</kbd> Đã nhớ</span><small>gặp lại sau ${days} ngày</small></button>
         <button type="button" class="btn rv-no" data-act="grade-no"><span><kbd>2</kbd> Chưa nhớ</span><small>gặp lại ngày mai</small></button>
       </div>`;
-    return `<div class="doc" data-id="${esc(n.id)}">
+    return `<div class="doc" data-id="${esc(n.id)}" style="${hueStyle(n.topic)}">
       <div class="doc-bar" id="docBar">
         <button type="button" class="back" data-act="back">&larr; Danh sách</button>
         <span class="bar-title">${esc(n.title)}</span>
@@ -1761,7 +1886,7 @@
     week.forEach(([d, inf]) => bars.push(`<div class="pl-b${d === day ? ' today' : ''}" title="${fmtDay(d)}: ${fmtDur(inf.s)}"><span>${inf.s >= 30 ? Math.round(inf.s / 60) || '<1' : ''}</span><div class="pl-bw"><i style="height:${Math.max(2, Math.round(inf.s / 60 / maxMin * 100))}%"></i></div><span class="d">${names[new Date(d + 'T12:00:00').getDay()]}</span><span class="n">${inf.a ? '+' + inf.a : ''}</span></div>`));
     const charts = `<div class="pl-charts">
       <div class="pl-card"><p class="pl-ct">12 tuần gần đây</p><div class="pl-heat">${heatCells}</div>
-        <div class="pl-leg">Ít <i class="pl-cell" style="background:#eceff4"></i><i style="background:#c7d2fe"></i><i style="background:#a5b4fc"></i><i style="background:#6366f1"></i><i style="background:#4338ca"></i> Nhiều</div></div>
+        <div class="pl-leg">Ít <i class="pl-cell" style="background:var(--heat-0)"></i><i style="background:var(--indigo-200)"></i><i style="background:var(--indigo-300)"></i><i style="background:var(--indigo-500)"></i><i style="background:var(--indigo-700)"></i> Nhiều</div></div>
       <div class="pl-card"><p class="pl-ct">Số phút mỗi ngày <small>số dưới cột: ghi chú thêm</small></p>
         <div class="pl-bars">${bars.join('')}</div>
         ${anyTime ? '' : '<p class="st-note">Thời gian bắt đầu được ghi từ lần mở app này.</p>'}</div></div>`;
@@ -2495,7 +2620,7 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
     return '<!doctype html>\n<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
       + `<title>${esc(n.title)}</title><style>${css}</style></head><body><main>`
       + `<p class="topic">${esc(prettyTopic(n.topic))}</p><h1>${esc(n.title)}</h1>`
-      + `<div class="take">${takeHtml(n.takeaway)}</div>`
+      + `<div class="take" style="${hueStyle(n.topic)}">${takeHtml(n.takeaway)}</div>`
       + (opt.excerpt && n.raw_excerpt ? `<h2>Trích dẫn</h2><blockquote>${linesHtml(n.raw_excerpt, false)}</blockquote>` : '')
       + src
       + '</main></body></html>';
@@ -2890,7 +3015,9 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
 
   // Nhận JSON dán từ Gemini (có thể kèm khung ```json) hoặc file sao lưu của chính app.
   function parseImportData(text) {
-    const t = text.trim().replace(/^```[a-z]*\s*/i, '').replace(/```\s*$/, '').trim();
+    const MORE_RE = /\n[^\n"{}]{0,8}CÒN TIẾP[^\n"{}]{0,80}$/i;   // AI báo còn mục chưa xuất (dòng cuối, ngoài khối JSON)
+    const raw = text.trim(), more = MORE_RE.test(raw);
+    const t = raw.replace(MORE_RE, '').trim().replace(/^```[a-z]*\s*/i, '').replace(/```\s*$/, '').trim();
     const broken = new Error('JSON không hợp lệ hoặc bị cắt dở. Hãy yêu cầu AI trả lời ít mục hơn mỗi lượt (3 đến 5 mục).');
     let v, cut = null;
     try { v = JSON.parse(t); } catch (e) {
@@ -2914,7 +3041,7 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
       return x;
     });
     const obj = v && !Array.isArray(v) ? v : {};
-    return { arr, review: obj.review && typeof obj.review === 'object' ? obj.review : null, counts: obj.review_counts && typeof obj.review_counts === 'object' ? obj.review_counts : null, activity: Array.isArray(obj.activity) ? obj.activity : [], daily: obj.daily && typeof obj.daily === 'object' ? obj.daily : null, cut };
+    return { arr, review: obj.review && typeof obj.review === 'object' ? obj.review : null, counts: obj.review_counts && typeof obj.review_counts === 'object' ? obj.review_counts : null, activity: Array.isArray(obj.activity) ? obj.activity : [], daily: obj.daily && typeof obj.daily === 'object' ? obj.daily : null, cut, more };
   }
   const parseImportText = text => parseImportData(text).arr;
 
@@ -3016,7 +3143,14 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
     return plan;
   }
 
-  let contText = '';   // câu lệnh "tiếp tục" khi JSON bị cắt
+  let contText = '';   // câu lệnh "tiếp tục" khi JSON bị cắt hoặc AI báo CÒN TIẾP
+  function continueText(arr) {
+    const last = arr[arr.length - 1] || {};
+    const title = String(last.title || '').replace(CITE_RE, '').trim(), topic = String(last.topic || '').trim();
+    return `Tiếp tục: chỉ xuất từ mục ngay SAU mục có tiêu đề “${title || 'cuối cùng ở trên'}”. KHÔNG lặp lại mục đó hay bất kỳ mục nào trước đó. `
+      + `Giữ nguyên phạm vi, quy tắc và cấu trúc JSON 6 trường như trên` + (topic ? `, dùng đúng "topic": "${topic}"` : '') + '. '
+      + 'Chỉ trả về một khối ```json ... ``` chứa mảng JSON mới, tối đa 5 mục. Nếu vẫn còn mục chưa xuất, ghi "CÒN TIẾP" ở dòng riêng bên ngoài khối; nếu đã hết, trả về [].';
+  }
   function previewImport() {
     const el = $('importPreview'), btn = $('doImport');
     btn.disabled = true; btn.textContent = 'Nhập'; el.className = 'preview';
@@ -3025,7 +3159,7 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
     try {
       const extra = parseImportData($('importText').value);
       const plan = planImport(extra.arr, $('overwrite').checked, $('fixTopic').value);
-      if (extra.cut) contText = `Tiếp tục từ sau ghi chú “${extra.cut.last || 'cuối cùng ở trên'}”: giữ nguyên phạm vi, quy tắc và định dạng JSON như trên, chỉ trả về phần còn lại dưới dạng một mảng JSON mới hợp lệ (tối đa 5 ghi chú).`;
+      if (extra.cut || extra.more) contText = continueText(extra.arr);
       const changes = [...plan.add, ...plan.replace, ...plan.update];
       const total = changes.length;
       const parts = [`Sẽ thêm ${plan.add.length}`];
@@ -3036,7 +3170,7 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
       if ($('fixTopic').value) parts.push(`gán chung vào “${prettyTopic($('fixTopic').value)}”`);
       if (plan.bad) parts.push(`loại ${plan.bad} mục thiếu tiêu đề hoặc nội dung cốt lõi`);
       const titles = changes.slice(0, 6).map(n => `<li>${esc(n.title)}</li>`).join('');
-      el.innerHTML = (extra.cut ? `<p class="cut"><b>JSON bị cắt dở.</b> Nhận được ${extra.cut.kept} ghi chú hoàn chỉnh, đã bỏ phần dở dang sau “${esc(extra.cut.last || '…')}”. Nhập phần này trước, rồi hỏi AI tiếp phần còn lại. <button type="button" class="linkbtn" id="copyCont">Sao chép câu lệnh tiếp tục</button></p>` : '') +
+      el.innerHTML = (extra.cut ? `<p class="cut"><b>JSON bị cắt dở.</b> Nhận được ${extra.cut.kept} ghi chú hoàn chỉnh, đã bỏ phần dở dang sau “${esc(extra.cut.last || '…')}”. Nhập phần này trước, rồi hỏi AI tiếp phần còn lại. <button type="button" class="linkbtn" id="copyCont">Sao chép câu lệnh tiếp tục</button></p>` : extra.more ? `<p class="cut"><b>AI báo CÒN TIẾP.</b> Nhập phần này trước, rồi hỏi AI phần còn lại. <button type="button" class="linkbtn" id="copyCont">Sao chép câu lệnh tiếp tục</button></p>` : '') +
         `<strong>${esc(parts.join(' · '))}.</strong>` +
         (plan.drafts ? ` ${plan.drafts} ghi chú sẽ được gắn thẻ “${DRAFT_TAG}”.` : '') +
         (plan.cites ? ` Đã tự bỏ ${plan.cites} số trích dẫn kiểu [1].` : '') +
@@ -3067,7 +3201,7 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
   }
 
   // ---------- Hướng dẫn nhanh + prompt mẫu ----------
-  const HELP_PROMPTS = {"law1": "Chỉ dựa vào các nguồn đã có trong notebook này. Hãy khảo sát văn bản sau để lập danh mục các điều cần ghi nhớ.\n\nVĂN BẢN: [ví dụ: Luật Bảo vệ bí mật nhà nước 2018]\n\nTrả lời bằng tiếng Việt, KHÔNG dùng JSON, gồm 4 phần:\n1. CẤU TRÚC: văn bản gồm những chương hoặc nhóm nội dung nào (mỗi nhóm một dòng: tên chương, phạm vi Điều, nội dung chính). Mục tiêu điều chỉnh bao trùm là gì (1 đến 2 câu).\n2. TRỌNG TÂM CẦN NẮM: những quy định then chốt mà người thực thi bắt buộc phải nắm vững (nêu Điều và Khoản, kèm lý do ngắn).\n3. DỄ VI PHẠM: các hành vi bị nghiêm cấm, điểm dễ vi phạm, chế tài hoặc ngoại lệ đặc thù (nêu Điều và Khoản).\n4. DANH MỤC NẠP VÀO KHO: chọn những điều đáng ghi nhớ nhất, sắp theo thứ tự trong văn bản, chia thành các LÔ, mỗi lô TỐI ĐA 5 điều. Mỗi lô viết đúng một dòng theo mẫu dưới đây để tôi dán sang bước sau:\n   LÔ 1 - PHẠM VI: Điều 5, Điều 6, Điều 7 (một cụm ngắn nêu chủ đề của lô)\n   LÔ 2 - PHẠM VI: ...\n\nQuy tắc: chỉ dùng nội dung có trong nguồn, không tự thêm điều luật hay ví dụ. KHÔNG chèn số trích dẫn kiểu [1], [2]. Nếu nguồn chỉ có bản tóm tắt hoặc bình luận mà không có toàn văn điều luật, hãy nói rõ ở cuối câu trả lời.", "book1": "Chỉ dựa vào các nguồn đã có trong notebook này. Hãy khảo sát tài liệu sau để lập danh mục các ý đáng ghi nhớ.\n\nTÀI LIỆU: [ví dụ: tên cuốn sách hoặc tên báo cáo]\n\nTrả lời bằng tiếng Việt, KHÔNG dùng JSON, gồm 4 phần:\n1. LUẬN ĐỀ VÀ CẤU TRÚC: mục đích cốt lõi và luận đề xuyên suốt của tác phẩm; tác phẩm chia thành những phần hoặc chương nào (mỗi dòng một phần, kèm ý chính).\n2. KHÁI NIỆM VÀ MÔ HÌNH CỐT LÕI: các khái niệm, mô hình, nguyên lý tác giả đưa ra (mỗi mục một dòng: tên, chương hoặc phần, một câu giải thích).\n3. LUẬN ĐIỂM ĐÁNG CHÚ Ý: những luận điểm phản trực giác hoặc chỉnh lại nhận thức sai phổ biến, và các nguyên tắc hành động áp dụng được ngay.\n4. DANH MỤC NẠP VÀO KHO: chọn 5 đến 10 ý đắt giá nhất, chia thành các LÔ, mỗi lô TỐI ĐA 5 ý. Mỗi lô viết đúng một dòng theo mẫu dưới đây để tôi dán sang bước sau:\n   LÔ 1 - PHẠM VI: Chương 2, khái niệm X; Chương 3, mô hình Y\n   LÔ 2 - PHẠM VI: ...\n\nQuy tắc: chỉ dùng nội dung có trong nguồn, không dùng kiến thức bên ngoài, không bịa số trang. KHÔNG chèn số trích dẫn kiểu [1], [2].", "law": "Chỉ dựa vào các nguồn đã có trong notebook này, hãy tạo ghi chú pháp luật cho phạm vi sau.\n\nPHẠM VI: [dán dòng PHẠM VI của một lô ở Bước 1, ví dụ: Điều 5, Điều 6, Điều 7 của Luật Bảo vệ bí mật nhà nước]\n\nQUY TẮC\n1. Chỉ dùng nội dung có trong nguồn của notebook. Không dùng kiến thức bên ngoài, không tự thêm điều luật hay ví dụ. Nếu không tìm thấy phạm vi này trong nguồn, trả về mảng rỗng [].\n2. Mỗi ghi chú ứng với MỘT điều (hoặc một khoản quan trọng nếu điều quá dài).\n3. Trả về DUY NHẤT một mảng JSON hợp lệ, không bọc trong ```, không viết thêm chữ nào ngoài mảng. KHÔNG chèn số trích dẫn kiểu [1], [2] vào bất kỳ chỗ nào trong nội dung.\n4. Mỗi phần tử có đúng 6 trường kiểu chuỗi:\n   - \"topic\": dạng \"Chuyên đề/Chủ đề con\" (đúng một dấu /, tối đa 2 cấp, ví dụ \"Kiến thức pháp luật/Bí mật nhà nước\"). Chuyên đề CHỌN TRONG DANH SÁCH: [điền các chuyên đề của bạn, ví dụ: Kiến thức pháp luật, Sách, Tin tức]. Chủ đề con là lĩnh vực pháp luật, ngắn gọn (ví dụ: Bí mật nhà nước, Dân sự, Lao động). Nếu không hợp chuyên đề nào thì chỉ ghi chủ đề con, không dùng dấu /.\n   - \"title\": dạng \"Điều X – Tên điều\" (hoặc \"Điều X khoản Y – ...\" nếu tách khoản).\n   - \"takeaway\": nội dung cốt lõi bằng tiếng Việt, ĐÚNG 3 gạch đầu dòng theo thứ tự từ tổng quan đến chi tiết, mỗi dòng bắt đầu bằng \"- \", ngăn cách bằng ký tự \\n:\n     \"- TỔNG QUAN: mục đích và phạm vi bao trùm của điều luật, trong 1 câu\"\n     \"- CỐT LÕI CẦN NHỚ: hành vi bị cấm / điều kiện bắt buộc / thẩm quyền / mốc thời hạn then chốt (ngắn gọn, ngăn cách bằng dấu chấm phẩy)\"\n     \"- LƯU Ý / HỆ QUẢ: ngoại lệ hoặc chế tài xử lý vi phạm (nếu nguồn không nêu thì ghi: không nêu)\"\n     Chỉ diễn giải nội dung có trong nguồn, không thêm ý kiến. Giữ đúng 3 nhãn viết hoa ở đầu mỗi dòng.\n   - \"raw_excerpt\": CHÉP NGUYÊN VĂN điều/khoản từ nguồn, từng chữ, không tóm tắt, không sửa. Giữ xuống dòng bằng \\n. Chỉ chép từ chính văn bản luật. KHÔNG chép phần bình luận, tóm tắt hay tiêu đề viết tắt của tài liệu khác làm nguyên văn. Nếu các nguồn trong notebook không có toàn văn điều đó (chỉ có tóm tắt hoặc bình luận), ghi đúng chuỗi \"[không có nguyên văn trong nguồn]\" và vẫn viết \"takeaway\" dựa trên những gì nguồn nói.\n   - \"source\": \"Tên văn bản, số hiệu, Điều X, khoản Y, năm ban hành\" (lấy đúng thông tin ghi trong nguồn).\n   - \"tags\": từ khóa viết thường, cách nhau dấu phẩy. TỐI ĐA 3 thẻ thường: \"pháp luật\" và 1–2 từ khóa nội dung khác tên chủ đề. KHÔNG ghi tên chủ đề (giá trị \"topic\") làm thẻ và không ghi \"chưa duyệt\" (app tự gắn). Ngoài ra, thêm \"cần kiểm tra hiệu lực\" nếu nguồn không cho biết văn bản còn hiệu lực hay không, và \"thiếu nguyên văn\" nếu \"raw_excerpt\" là \"[không có nguyên văn trong nguồn]\".\n5. Đảm bảo JSON hợp lệ: dấu nháy kép trong nội dung phải viết \\\" và xuống dòng viết \\n.", "book": "Chỉ dựa vào các nguồn đã có trong notebook này, hãy tạo ghi chú đọc sách cho phạm vi sau.\n\nPHẠM VI: [dán dòng PHẠM VI của một lô ở Bước 1, ví dụ: Chương 3 của cuốn \"Tên sách\", khái niệm X]\nCHỦ ĐỀ GỢI Ý (nếu có): [ví dụ: Quản trị, Kỹ năng, Kinh tế]\n\nQUY TẮC\n1. Chỉ dùng nội dung có trong nguồn của notebook. Không dùng kiến thức bên ngoài và không bịa số trang. Nếu nguồn không cho biết số trang thì ghi \"[trang ?]\" (hoặc tên chương nếu có). Nếu không tìm thấy phạm vi này trong nguồn, trả về mảng rỗng [].\n2. Mỗi ghi chú chứa MỘT ý hoặc khái niệm. Chỉ chọn những ý đáng nhớ nhất của phạm vi, tối đa 5 ghi chú mỗi lượt.\n3. Trả về DUY NHẤT một mảng JSON hợp lệ, không bọc trong ```, không viết thêm chữ nào ngoài mảng. KHÔNG chèn số trích dẫn kiểu [1], [2] vào bất kỳ chỗ nào trong nội dung.\n4. Mỗi phần tử có đúng 6 trường kiểu chuỗi:\n   - \"topic\": dạng \"Chuyên đề/Chủ đề con\" (đúng một dấu /, tối đa 2 cấp, ví dụ \"Sách/Quản trị\"). Chuyên đề CHỌN TRONG DANH SÁCH: [điền các chuyên đề của bạn, ví dụ: Sách, Kiến thức pháp luật, Tin tức]. Chủ đề con là chủ đề chính ngắn gọn. Nếu không hợp chuyên đề nào thì chỉ ghi chủ đề con, không dùng dấu /.\n   - \"title\": ý chính của ghi chú trong một câu ngắn, đừng chỉ chép tên chương.\n   - \"takeaway\": ĐÚNG 3 gạch đầu dòng theo thứ tự từ tổng quan đến chi tiết, mỗi dòng bắt đầu bằng \"- \", ngăn cách bằng \\n:\n     \"- TỔNG QUAN: bản chất ý tưởng cốt lõi của tác giả, trong 1 câu\"\n     \"- ĐIỂM SÁNG CẦN NHỚ: nguyên lý hoặc luận điểm đắt giá nhất\"\n     \"- VẬN DỤNG: cách áp dụng cụ thể vào công việc hoặc cuộc sống, rút ra từ chính nội dung nguồn (nếu nguồn không nêu thì ghi: không nêu)\"\n     Diễn đạt lại bằng lời của bạn, không chép lại đoạn dài. Giữ đúng 3 nhãn viết hoa ở đầu mỗi dòng.\n   - \"raw_excerpt\": MỘT đoạn ngắn (1–3 câu) chép nguyên văn từ nguồn làm bằng chứng cho ghi chú.\n   - \"source\": \"Tên sách, tác giả, tr. [số trang]\" (lấy đúng thông tin có trong nguồn).\n   - \"tags\": từ khóa viết thường, cách nhau dấu phẩy. TỐI ĐA 3 thẻ thường: \"sách\" và 1–2 từ khóa nội dung khác tên chủ đề. KHÔNG ghi tên chủ đề (giá trị \"topic\") làm thẻ và không ghi \"chưa duyệt\" (app tự gắn).\n5. Đảm bảo JSON hợp lệ: dấu nháy kép trong nội dung phải viết \\\" và xuống dòng viết \\n.", "news": "Chỉ dựa vào các nguồn đã có trong notebook này, hãy tạo ghi chú tin tức cho phạm vi sau.\n\nPHẠM VI: [ví dụ: bài \"Tiêu đề bài báo\" / tất cả bài về chủ đề X trong notebook]\n\nQUY TẮC\n1. Chỉ dùng nội dung có trong nguồn của notebook. Không bổ sung bối cảnh, số liệu hay đánh giá từ kiến thức bên ngoài. Con số, tên người, tên tổ chức phải khớp nguồn. Nếu không tìm thấy phạm vi này trong nguồn, trả về mảng rỗng [].\n2. Mỗi bài báo tạo MỘT ghi chú (bài rất dài và có nhiều chủ đề thì tối đa 3 ghi chú). Mỗi lượt xử lý tối đa 5 bài.\n3. Trả về DUY NHẤT một mảng JSON hợp lệ, không bọc trong ```, không viết thêm chữ nào ngoài mảng. KHÔNG chèn số trích dẫn kiểu [1], [2] vào bất kỳ chỗ nào trong nội dung.\n4. Mỗi phần tử có đúng 6 trường kiểu chuỗi:\n   - \"topic\": dạng \"Chuyên đề/Chủ đề con\" (đúng một dấu /, tối đa 2 cấp, ví dụ \"Tin tức/Kinh tế\"). Chuyên đề CHỌN TRONG DANH SÁCH: [điền các chuyên đề của bạn, ví dụ: Kiến thức pháp luật, Sách, Tin tức]. Chủ đề con là lĩnh vực ngắn gọn (ví dụ: Kinh tế, Chính sách, Công nghệ, Xã hội, Quốc tế). Nếu không hợp chuyên đề nào thì chỉ ghi chủ đề con, không dùng dấu /.\n   - \"title\": sự việc chính trong một câu ngắn.\n   - \"takeaway\": ĐÚNG 3 gạch đầu dòng theo thứ tự từ tổng quan đến chi tiết, mỗi dòng bắt đầu bằng \"- \", ngăn cách bằng \\n:\n     \"- TỔNG QUAN: sự kiện chính: ai, làm gì, khi nào, con số then chốt (chỉ nêu dữ kiện có trong bài)\"\n     \"- TÁC ĐỘNG CẦN NHỚ: ý nghĩa chính sách, tác động xã hội / kinh tế mà bài nêu ra\"\n     \"- THEO DÕI: diễn biến tiếp theo mà bài đề cập (nếu bài không nói thì ghi: không nêu)\"\n     Phân biệt rõ dữ kiện với ý kiến của người được trích dẫn hoặc của tác giả bài viết. Giữ đúng 3 nhãn viết hoa ở đầu mỗi dòng.\n   - \"raw_excerpt\": 1–2 câu then chốt chép nguyên văn từ bài.\n   - \"source\": \"Tên báo, ngày đăng (dd/mm/yyyy), link nếu nguồn có\". Ngày đăng rất quan trọng, nếu nguồn không cho biết thì ghi \"[ngày ?]\".\n   - \"tags\": từ khóa viết thường, cách nhau dấu phẩy. TỐI ĐA 3 thẻ thường: \"báo chí\" và năm đăng nếu biết (ví dụ \"2026\"). KHÔNG ghi tên chủ đề (giá trị \"topic\") làm thẻ và không ghi \"chưa duyệt\" (app tự gắn).\n5. Đảm bảo JSON hợp lệ: dấu nháy kép trong nội dung phải viết \\\" và xuống dòng viết \\n."};
+  const HELP_PROMPTS = {"law1": "Chỉ dựa vào các nguồn đã có trong notebook này. Hãy khảo sát văn bản sau để lập danh mục các điều cần ghi nhớ.\n\nVĂN BẢN: [ví dụ: Luật Bảo vệ bí mật nhà nước 2018]\n\nTrả lời bằng tiếng Việt, KHÔNG dùng JSON, ngắn gọn, đúng 4 phần sau và không thêm phần nào khác:\n\n1. TỔNG QUAN VÀ CẤU TRÚC: mục tiêu điều chỉnh (1–2 câu), rồi mỗi chương hoặc nhóm nội dung một dòng (tên chương, phạm vi Điều, nội dung chính).\n2. CHUYÊN ĐỀ: đề xuất ĐÚNG MỘT tên chuyên đề dùng chung cho mọi lô, viết trên một dòng:\n   CHUYÊN ĐỀ: Chuyên đề mẹ / Chủ đề con\n   (ví dụ: \"Kiến thức pháp luật / Bí mật nhà nước\"). Chuyên đề mẹ chọn trong danh sách: [điền các chuyên đề của bạn, ví dụ: Kiến thức pháp luật, Sách, Tin tức]. Chủ đề con ngắn gọn, không chứa dấu /.\n3. TRỌNG TÂM VÀ DỄ VI PHẠM: quy định then chốt, hành vi bị cấm, chế tài, ngoại lệ (mỗi ý một dòng, nêu Điều và Khoản).\n4. DANH MỤC CHIA LÔ: chọn những điều đáng ghi nhớ nhất, theo thứ tự trong văn bản, mỗi lô TỐI ĐA 5 điều. Viết đúng theo mẫu:\n   LÔ 1\n   PHẠM VI: Điều 5, Điều 6, Điều 7 của <tên văn bản> (chủ đề của lô)\n   LÔ 2\n   PHẠM VI: ...\n\nQuy tắc: chỉ dùng nội dung có trong nguồn, không tự thêm điều luật hay ví dụ. KHÔNG chèn ký hiệu trích dẫn kiểu [1], [2], [3]. Nếu nguồn chỉ có bản tóm tắt mà không có toàn văn điều luật, hãy nói rõ ở cuối câu trả lời.", "book1": "Chỉ dựa vào các nguồn đã có trong notebook này. Hãy khảo sát tài liệu sau để lập danh mục các ý cần ghi nhớ.\n\nTÀI LIỆU: [ví dụ: tên cuốn sách hoặc tên báo cáo]\n\nTrả lời bằng tiếng Việt, KHÔNG dùng JSON, ngắn gọn, đúng 4 phần sau và không thêm phần nào khác:\n\n1. TỔNG QUAN VÀ CẤU TRÚC: luận đề xuyên suốt (1–2 câu), rồi mỗi phần hoặc chương một dòng (tên, ý chính).\n2. CHUYÊN ĐỀ: đề xuất ĐÚNG MỘT tên chuyên đề dùng chung cho mọi lô, viết trên một dòng:\n   CHUYÊN ĐỀ: Chuyên đề mẹ / Chủ đề con\n   (ví dụ: \"Sách / Quản trị\"). Chuyên đề mẹ chọn trong danh sách: [điền các chuyên đề của bạn, ví dụ: Kiến thức pháp luật, Sách, Tin tức]. Chủ đề con ngắn gọn, không chứa dấu /.\n3. KHÁI NIỆM VÀ LUẬN ĐIỂM ĐÁNG CHÚ Ý: khái niệm, mô hình, nguyên tắc hành động (mỗi mục một dòng, nêu chương hoặc phần).\n4. DANH MỤC CHIA LÔ: chọn những ý đắt giá nhất, mỗi lô TỐI ĐA 5 ý. Viết đúng theo mẫu:\n   LÔ 1\n   PHẠM VI: Chương 2, khái niệm X; Chương 3, mô hình Y (của <tên tài liệu>)\n   LÔ 2\n   PHẠM VI: ...\n\nQuy tắc: chỉ dùng nội dung có trong nguồn, không tự thêm kiến thức bên ngoài, không bịa số trang. KHÔNG chèn ký hiệu trích dẫn kiểu [1], [2], [3].", "law": "Chỉ dựa vào các nguồn đã có trong notebook này, hãy tạo ghi chú pháp luật cho phạm vi sau.\n\nCHUYÊN ĐỀ: [dán dòng CHUYÊN ĐỀ đã thống nhất ở Bước 1, ví dụ: Kiến thức pháp luật / Bí mật nhà nước]\nPHẠM VI: [dán dòng PHẠM VI của một lô ở Bước 1, ví dụ: Điều 5, Điều 6, Điều 7 của Luật Bảo vệ bí mật nhà nước]\n\nĐỊNH DẠNG TRẢ LỜI (bắt buộc)\n- Chỉ trả về MỘT khối ```json ... ``` duy nhất, bên trong là một mảng JSON hợp lệ. Không lời chào, không giải thích, không viết gì ngoài khối đó (trừ chữ CÒN TIẾP nói ở cuối).\n- KHÔNG chèn ký hiệu trích dẫn kiểu [1], [2], [3] vào bất kỳ trường nào.\n- Dấu nháy kép trong nội dung viết \\\" và xuống dòng viết \\n.\n\nNỘI DUNG\n- Chỉ dùng nội dung có trong nguồn, không dùng kiến thức bên ngoài, không bịa số liệu hay số trang. Không tìm thấy phạm vi này thì trả về [].\n- Mỗi mục ứng với MỘT điều (hoặc một khoản quan trọng nếu điều quá dài). Mỗi lượt tối đa 5 mục.\n\nMỗi mục có đúng 6 trường kiểu chuỗi:\n- \"topic\": giữ ĐÚNG tên ở dòng CHUYÊN ĐỀ phía trên (dạng \"Chuyên đề mẹ / Chủ đề con\"), giống nhau ở mọi mục và mọi lô. Chỉ khi dòng đó chưa điền: chọn chuyên đề mẹ trong danh sách: [điền các chuyên đề của bạn, ví dụ: Kiến thức pháp luật, Sách, Tin tức] và một chủ đề con ngắn gọn.\n- \"title\": dạng \"Điều X – Tên điều\" (hoặc \"Điều X khoản Y – ...\"), tối đa 20 từ.\n- \"takeaway\": ĐÚNG 3 dòng theo khuôn, ngăn cách bằng \\n, giữ nguyên 3 nhãn viết hoa:\n    \"- TỔNG QUAN: mục đích và phạm vi của điều luật, trong 1 câu\"\n    \"- ĐIỂM SÁNG CẦN NHỚ: hành vi bị cấm, điều kiện bắt buộc, thẩm quyền, mốc thời hạn then chốt (ngăn cách bằng dấu chấm phẩy)\"\n    \"- VẬN DỤNG: việc người thực thi phải làm hoặc tránh, kèm ngoại lệ, chế tài nếu nguồn có nêu\"\n- \"raw_excerpt\": trích NGUYÊN VĂN câu hoặc khoản then chốt nhất (ngắn gọn, khoảng 1–5 câu), đúng từng chữ từ chính văn bản luật, không tóm tắt, không chép lời bình luận. Nếu nguồn không có toàn văn thì ghi đúng \"[không có nguyên văn trong nguồn]\".\n- \"source\": \"Tên văn bản, số hiệu, Điều X, khoản Y, năm ban hành\". Nguồn không ghi số trang thì ghi tên mục hoặc phần; KHÔNG ghi \"[trang ?]\".\n- \"tags\": 2–4 thẻ ngắn, chữ thường, trong một chuỗi phân tách bằng dấu phẩy, gồm \"pháp luật\" và 1–3 từ khóa nội dung. Không lặp tên chuyên đề, không ghi \"chưa duyệt\" (app tự gắn). Nếu nguồn không cho biết văn bản còn hiệu lực hay không, thêm \"cần kiểm tra hiệu lực\"; nếu thiếu nguyên văn, thêm \"thiếu nguyên văn\" (tính trong tối đa 4 thẻ).\n\nNẾU DÀI QUÁ: khi số mục vượt quá độ dài một lần trả lời, hãy dừng sau mục hoàn chỉnh gần nhất, đóng mảng JSON và khối ```, rồi ghi \"CÒN TIẾP\" ở dòng riêng bên ngoài khối.", "book": "Chỉ dựa vào các nguồn đã có trong notebook này, hãy tạo ghi chú đọc sách cho phạm vi sau.\n\nCHUYÊN ĐỀ: [dán dòng CHUYÊN ĐỀ đã thống nhất ở Bước 1, ví dụ: Sách / Quản trị]\nPHẠM VI: [dán dòng PHẠM VI của một lô ở Bước 1, ví dụ: Chương 3 của cuốn \"Tên sách\", khái niệm X]\n\nĐỊNH DẠNG TRẢ LỜI (bắt buộc)\n- Chỉ trả về MỘT khối ```json ... ``` duy nhất, bên trong là một mảng JSON hợp lệ. Không lời chào, không giải thích, không viết gì ngoài khối đó (trừ chữ CÒN TIẾP nói ở cuối).\n- KHÔNG chèn ký hiệu trích dẫn kiểu [1], [2], [3] vào bất kỳ trường nào.\n- Dấu nháy kép trong nội dung viết \\\" và xuống dòng viết \\n.\n\nNỘI DUNG\n- Chỉ dùng nội dung có trong nguồn, không dùng kiến thức bên ngoài, không bịa số liệu hay số trang. Không tìm thấy phạm vi này thì trả về [].\n- Mỗi mục chứa MỘT ý hoặc khái niệm đáng nhớ. Mỗi lượt tối đa 5 mục.\n\nMỗi mục có đúng 6 trường kiểu chuỗi:\n- \"topic\": giữ ĐÚNG tên ở dòng CHUYÊN ĐỀ phía trên (dạng \"Chuyên đề mẹ / Chủ đề con\"), giống nhau ở mọi mục và mọi lô. Chỉ khi dòng đó chưa điền: chọn chuyên đề mẹ trong danh sách: [điền các chuyên đề của bạn, ví dụ: Kiến thức pháp luật, Sách, Tin tức] và một chủ đề con ngắn gọn.\n- \"title\": ý chính trong một câu ngắn, tối đa 20 từ, không chỉ chép tên chương.\n- \"takeaway\": ĐÚNG 3 dòng theo khuôn, ngăn cách bằng \\n, giữ nguyên 3 nhãn viết hoa:\n    \"- TỔNG QUAN: bản chất ý tưởng của tác giả, trong 1 câu\"\n    \"- ĐIỂM SÁNG CẦN NHỚ: nguyên lý hoặc luận điểm đắt giá nhất\"\n    \"- VẬN DỤNG: cách áp dụng cụ thể, rút ra từ nội dung nguồn (nguồn không nêu thì ghi: không nêu)\"\n- \"raw_excerpt\": MỘT đoạn ngắn (1–3 câu) chép nguyên văn từ nguồn làm bằng chứng.\n- \"source\": \"Tên sách, tác giả, chương/mục, trang\" (lấy đúng thông tin trong nguồn). Nguồn không ghi số trang thì ghi tên mục hoặc phần; KHÔNG ghi \"[trang ?]\".\n- \"tags\": 2–4 thẻ ngắn, chữ thường, trong một chuỗi phân tách bằng dấu phẩy, gồm \"sách\" và 1–3 từ khóa nội dung. Không lặp tên chuyên đề, không ghi \"chưa duyệt\" (app tự gắn).\n\nNẾU DÀI QUÁ: khi số mục vượt quá độ dài một lần trả lời, hãy dừng sau mục hoàn chỉnh gần nhất, đóng mảng JSON và khối ```, rồi ghi \"CÒN TIẾP\" ở dòng riêng bên ngoài khối.", "news": "Chỉ dựa vào các nguồn đã có trong notebook này, hãy tạo ghi chú tin tức cho phạm vi sau.\n\nCHUYÊN ĐỀ: [ví dụ: Tin tức / Kinh tế; để nguyên dòng này nếu muốn AI tự chọn]\nPHẠM VI: [ví dụ: bài \"Tiêu đề bài báo\" / tất cả bài về chủ đề X trong notebook]\n\nĐỊNH DẠNG TRẢ LỜI (bắt buộc)\n- Chỉ trả về MỘT khối ```json ... ``` duy nhất, bên trong là một mảng JSON hợp lệ. Không lời chào, không giải thích, không viết gì ngoài khối đó (trừ chữ CÒN TIẾP nói ở cuối).\n- KHÔNG chèn ký hiệu trích dẫn kiểu [1], [2], [3] vào bất kỳ trường nào.\n- Dấu nháy kép trong nội dung viết \\\" và xuống dòng viết \\n.\n\nNỘI DUNG\n- Chỉ dùng nội dung có trong nguồn, không dùng kiến thức bên ngoài, không bịa số liệu hay số trang. Không tìm thấy phạm vi này thì trả về [].\n- Mỗi bài báo tạo MỘT mục (bài dài, nhiều chủ đề thì tối đa 3 mục). Phân biệt rõ dữ kiện với ý kiến của người được trích dẫn. Mỗi lượt tối đa 5 mục.\n\nMỗi mục có đúng 6 trường kiểu chuỗi:\n- \"topic\": dạng \"Chuyên đề mẹ / Chủ đề con\". Nếu dòng CHUYÊN ĐỀ ở trên đã điền thì giữ đúng tên đó cho mọi mục; nếu chưa, chọn chuyên đề mẹ trong danh sách: [điền các chuyên đề của bạn, ví dụ: Kiến thức pháp luật, Sách, Tin tức] và một chủ đề con ngắn gọn.\n- \"title\": sự việc chính trong một câu ngắn, tối đa 20 từ.\n- \"takeaway\": ĐÚNG 3 dòng theo khuôn, ngăn cách bằng \\n, giữ nguyên 3 nhãn viết hoa:\n    \"- TỔNG QUAN: ai, làm gì, khi nào, con số then chốt (chỉ nêu dữ kiện có trong bài)\"\n    \"- ĐIỂM SÁNG CẦN NHỚ: ý nghĩa chính sách, tác động xã hội, kinh tế mà bài nêu ra\"\n    \"- VẬN DỤNG: việc cần theo dõi hoặc áp dụng theo bài (bài không nói thì ghi: không nêu)\"\n- \"raw_excerpt\": 1–2 câu then chốt chép nguyên văn từ bài.\n- \"source\": \"Tên báo, ngày đăng (dd/mm/yyyy), tên bài hoặc mục, link nếu nguồn có\" (không có ngày thì ghi \"không rõ ngày\"). Nguồn không ghi số trang thì ghi tên mục hoặc phần; KHÔNG ghi \"[trang ?]\".\n- \"tags\": 2–4 thẻ ngắn, chữ thường, trong một chuỗi phân tách bằng dấu phẩy, gồm \"báo chí\" và 1–3 từ khóa nội dung. Không lặp tên chuyên đề, không ghi \"chưa duyệt\" (app tự gắn).\n\nNẾU DÀI QUÁ: khi số mục vượt quá độ dài một lần trả lời, hãy dừng sau mục hoàn chỉnh gần nhất, đóng mảng JSON và khối ```, rồi ghi \"CÒN TIẾP\" ở dòng riêng bên ngoài khối."};
   let helpKind = 'law', helpStage = 1;
   // Điền sẵn danh sách chuyên đề thật của bạn vào dòng "[điền các chuyên đề của bạn, ...]" (chỉ có ở prompt Bước 2)
   function helpPromptText(key) {
@@ -3084,9 +3218,9 @@ OK = đổi tất cả · Hủy = giữ “${canon}”.`)) return canon;
     });
     $('helpPrompt').value = helpPromptText(helpStage === 1 ? kind + '1' : kind);
     const has = active().length > 0;
-    $('helpNote').textContent = kind === 'news' ? 'Báo chí chỉ cần một bước: sửa dòng PHẠM VI rồi dán vào NotebookLM.'
-      : helpStage === 1 ? 'Bước 1: sửa dòng ' + (kind === 'law' ? 'VĂN BẢN' : 'TÀI LIỆU') + ' rồi dán vào NotebookLM. Kết quả có danh mục chia thành các lô; mỗi lô một dòng PHẠM VI.'
-      : (has ? 'Bước 2: danh sách chuyên đề đã lấy từ kho của bạn. Thay dòng PHẠM VI bằng dòng của một lô ở Bước 1.' : 'Bước 2: kho còn trống nên dòng chuyên đề là ví dụ; hãy sửa theo ý bạn, và thay dòng PHẠM VI bằng dòng của một lô ở Bước 1.');
+    $('helpNote').textContent = kind === 'news' ? 'Báo chí chỉ cần một bước: sửa dòng PHẠM VI (và CHUYÊN ĐỀ nếu muốn cố định) rồi dán vào NotebookLM.'
+      : helpStage === 1 ? 'Bước 1: sửa dòng ' + (kind === 'law' ? 'VĂN BẢN' : 'TÀI LIỆU') + ' rồi dán vào NotebookLM. Kết quả có một dòng CHUYÊN ĐỀ và danh mục chia lô, mỗi lô một dòng PHẠM VI.'
+      : (has ? 'Bước 2: danh sách chuyên đề đã lấy từ kho của bạn. Thay dòng CHUYÊN ĐỀ và PHẠM VI bằng dòng lấy từ Bước 1.' : 'Bước 2: kho còn trống nên dòng chuyên đề là ví dụ; hãy sửa theo ý bạn, và thay dòng PHẠM VI bằng dòng của một lô ở Bước 1.');
   }
   function openHelp() {
     $('menu').open = false;
